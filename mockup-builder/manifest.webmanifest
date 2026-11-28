@@ -1,0 +1,20 @@
+{
+  "name": "Mohamed Sherif — Mockup Builder",
+  "short_name": "Mockup Builder",
+  "description": "برومبتات موكابات احترافية لكل نقطة تواصل، مع ملفات بروجكت جاهزة لـ ChatGPT وGemini.",
+  "id": "/mockup-builder/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FB2203",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["design", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
