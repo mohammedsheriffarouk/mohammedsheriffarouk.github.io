@@ -12,7 +12,7 @@
 
 ## Tools
 - [Free Digital Products](https://mohamed-sherif.com/digital-products/): every free tool by Mohamed Sherif in one place.
-- [Mockup Builder](https://mohamed-sherif.com/mockup-builder/): a free tool that turns any logo into mockup prompts for ChatGPT, Gemini and Midjourney across every brand touch point.
+- [Mockup Builder](https://mohamed-sherif.com/mockup-builder/): turns any logo into mockup prompts for ChatGPT, Gemini and Midjourney across every brand touch point; one industry is free to try, the full version (EGP 499) unlocks with a license key.
 - [Dieline Lab](https://mohamed-sherif.com/dieline-lab/): a free tool for print-ready dielines (stationery and packaging), product mockups and spec boards, exported as SVG, PDF, EPS, DXF and PNG.
 
 ## More
