@@ -39,7 +39,7 @@ img{display:block;max-width:100%}a{color:inherit}p{margin:0}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}.nav ul a{font-size:13px;text-decoration:none;white-space:nowrap}.nav ul a:hover{color:var(--red-text)}
 .nav .cta{background:var(--black);color:#fff;height:36px;padding:0 16px;border:0;border-radius:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s var(--ease);white-space:nowrap}
 .nav .cta:hover{background:var(--red)}
-.nav .cta.on{background:transparent;color:var(--ink);border:1px solid var(--line);cursor:default}
+.nav .cta.on{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:760px){.nav ul{display:none}}
 /* sections */
 section{padding:var(--sy) 0}
@@ -167,6 +167,7 @@ footer.f .bot{margin-top:40px;font-size:12px;color:var(--on-dark-muted);line-hei
 .cust input{background:#111;color:#fff;border:1px solid #444;min-height:44px}.cust input.on{border-color:var(--red)}
 .res .br{margin-top:12px}.res details .br{margin-top:0;border-top:0}
 .br .r.neg b{color:var(--red)}
+.lr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.lr span{color:var(--muted)}.lr b{font-family:'Noto Sans',var(--sans);font-variant-numeric:tabular-nums}
 .wide-in{width:min(640px,92vw)}.dhr{display:flex;justify-content:space-between;align-items:center}
 .pi .act{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.pi .act input{max-width:180px;min-height:38px;font-size:14px}
 .pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -326,11 +327,21 @@ dialog .row{gap:12px;margin-top:20px}
   <div class="df"><button class="btn bl" id="resetCfg" type="button">استرجاع الأصل</button><button class="btn bd" id="doneSet" type="button">تمام</button></div>
 </aside>
 
-<dialog id="licDlg" aria-labelledby="licT"><div class="in">
+<dialog id="licDlg" aria-labelledby="licT"><div class="in" id="licOn" hidden>
+  <p class="k" style="color:var(--red-text)">Full version</p>
+  <h3>النسخة الكاملة متفعّلة</h3>
+  <div class="lr"><span>المفتاح</span><b id="licMask" dir="ltr"></b></div>
+  <div class="lr"><span>الأجهزة</span><b id="licDev"></b></div>
+  <p class="err" id="licOffErr" role="alert"></p>
+  <button class="btn bl" id="licOff" type="button" style="width:100%;margin-top:16px">ألغي التفعيل من الجهاز ده</button>
+  <p class="small" style="margin-top:8px">عشان تفضّي مكان لجهاز تاني. تقدر تفعّله تاني بنفس المفتاح في أي وقت.</p>
+  <button class="btn bd" id="licDone" type="button" style="width:100%;margin-top:16px">تمام</button>
+</div><div class="in" id="licIn">
   <h3 id="licT">تفعيل النسخة الكاملة</h3>
   <p>اكتب مفتاح الترخيص اللي وصلك بعد الشراء. بيفتح كل المجالات ونقاط التلامس.</p>
   <label class="flabel" for="licKey">مفتاح الترخيص</label>
   <input type="text" id="licKey" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX-XXXX-XXXX" style="text-align:left;font-family:'Noto Sans',var(--sans)">
+  <p class="hint">مش لازم تكتب الشُرَط، ومش فارق الحروف كبيرة ولا صغيرة.</p>
   <p class="err" id="licErr" role="alert"></p>
   <div class="row"><button class="btn bd" id="licGo" type="button">فعّل</button><a class="go" id="licBuy" href="#" target="_blank" rel="noopener" hidden>اشترِ المفتاح</a><button class="go" id="licX" type="button" style="margin-inline-start:auto">إلغاء</button></div>
 </div></dialog>
@@ -343,7 +354,7 @@ dialog .row{gap:12px;margin-top:20px}
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"500 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30f"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"500 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30g"};
 /*GATE-END*/
 
 /*DATA-START*/
@@ -466,18 +477,20 @@ async function callWorker(path,body){
  try{const r=await fetch(GATE.WORKER_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,json:j}}
  catch(e){return {ok:false,status:0,json:{error:'network'}}}
 }
-const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح وصل لأقصى عدد أجهزة ('+GATE.DEVICES+'). كلّمني لو محتاج تصفّر الأجهزة.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'اكتب المفتاح الأول.'};
+const normKey=k=>{const s=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return /^MS[A-Z0-9]{12}$/.test(s)?`MS-${s.slice(2,6)}-${s.slice(6,10)}-${s.slice(10,14)}`:s};
+const keyOk=k=>/^MS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k);
+const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح وصل لأقصى عدد أجهزة ('+GATE.DEVICES+'). كلّمني لو محتاج تصفّر الأجهزة.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'المفتاح ناقص أو فيه حرف غلط. لازم 12 حرف ورقم بعد MS.'};
 async function activate(key){
  const r=await callWorker('/activate',{key,device:deviceId()});
  if(!r.ok) return {ok:false,error:LIC_ERR[r.json.error]||'حصلت مشكلة. جرّب تاني.'};
- store.set(KEY_LIC,{key,payload:r.json.payload,v:r.json.v,checked:Date.now()});loadLicense();return {ok:true};
+ store.set(KEY_LIC,{key,payload:r.json.payload,v:r.json.v,devices:r.json.devices,max:r.json.max,checked:Date.now()});loadLicense();return {ok:true};
 }
 async function revalidate(){
  const l=lic(); if(!l||GATE.FULL) return;
  if(Date.now()-(l.checked||0)<GATE.REVALIDATE_DAYS*864e5) return;
  const r=await callWorker('/verify',{key:l.key,device:deviceId(),have:l.v});
  if(r.status===0) return; /* offline: keep working */
- if(r.ok){const n={key:l.key,payload:r.json.payload||l.payload,v:r.json.v||l.v,checked:Date.now()};store.set(KEY_LIC,n);loadLicense();renderAll()}
+ if(r.ok){const n={key:l.key,payload:r.json.payload||l.payload,v:r.json.v||l.v,devices:r.json.devices??l.devices,max:r.json.max??l.max,checked:Date.now()};store.set(KEY_LIC,n);loadLicense();renderAll()}
  else if(r.status===403||r.status===404||r.status===409){store.del(KEY_LIC);PAID=null;renderAll();toast('المفتاح مبقاش صالح. رجعت للنسخة المجانية.')}
 }
 
@@ -657,7 +670,9 @@ addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>4),{passiv
 /* ---------- license dialog ---------- */
 const dlg=$('#licDlg');
 function openLic(){
- if(PAID){toast('النسخة الكاملة مفعّلة على الجهاز ده.');return}
+ $('#licOn').hidden=!PAID;$('#licIn').hidden=!!PAID;
+ if(PAID){const l=lic()||{},k=l.key||'';$('#licMask').textContent=k.length===17?k.slice(0,7)+'-••••-'+k.slice(13):k;$('#licDev').textContent=l.devices?`${l.devices} من ${l.max||GATE.DEVICES}`:`لحد ${GATE.DEVICES} أجهزة`;$('#licOffErr').textContent='';
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');return}
  $('#licErr').textContent='';$('#licKey').value='';
  const b=$('#licBuy');if(GATE.BUY_URL){b.href=GATE.BUY_URL;b.hidden=false;b.textContent='اشترِ المفتاح'+(GATE.PRICE?' · '+GATE.PRICE:'')}else b.hidden=true;
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
@@ -666,11 +681,20 @@ function openLic(){
 $('#licBtn').onclick=openLic;
 $('#licX').onclick=()=>dlg.close();
 $('#licGo').onclick=async()=>{
- const key=$('#licKey').value.trim().toUpperCase();if(!key){$('#licErr').textContent=LIC_ERR.bad_request;return}
+ const key=normKey($('#licKey').value);if(!keyOk(key)){$('#licErr').textContent=key?LIC_ERR.bad_request:'اكتب المفتاح الأول.';return}
  const g=$('#licGo');g.disabled=true;g.textContent='بتحقق…';
  const r=await activate(key);g.disabled=false;g.textContent='فعّل';
  if(!r.ok){$('#licErr').textContent=r.error;return}
  dlg.close();renderAll();toast('اتفعّلت النسخة الكاملة.');
+};
+$('#licDone').onclick=()=>dlg.close();
+$('#licOff').onclick=async()=>{
+ const l=lic();if(!l)return;
+ if(!confirm('تلغي التفعيل من الجهاز ده؟ هترجع للنسخة المجانية هنا، ومشاريعك وإعداداتك هتفضل زي ما هي.'))return;
+ const b=$('#licOff');b.disabled=true;b.textContent='بلغي…';
+ const r=await callWorker('/deactivate',{key:l.key,device:deviceId()});b.disabled=false;b.textContent='ألغي التفعيل من الجهاز ده';
+ if(!r.ok&&r.status!==404){$('#licOffErr').textContent=r.status===0?LIC_ERR.network:'حصلت مشكلة. جرّب تاني.';return}
+ store.del(KEY_LIC);PAID=null;dlg.close();renderAll();toast('اتلغى التفعيل من الجهاز ده.');
 };
 $('#licKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#licGo').click()});
 
