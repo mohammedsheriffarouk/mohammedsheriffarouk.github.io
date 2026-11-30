@@ -354,7 +354,7 @@ dialog .row{gap:12px;margin-top:20px}
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"500 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30g"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"500 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30h"};
 /*GATE-END*/
 
 /*DATA-START*/
@@ -479,7 +479,7 @@ async function callWorker(path,body){
 }
 const normKey=k=>{const s=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return /^MS[A-Z0-9]{12}$/.test(s)?`MS-${s.slice(2,6)}-${s.slice(6,10)}-${s.slice(10,14)}`:s};
 const keyOk=k=>/^MS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k);
-const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح وصل لأقصى عدد أجهزة ('+GATE.DEVICES+'). كلّمني لو محتاج تصفّر الأجهزة.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'المفتاح ناقص أو فيه حرف غلط. لازم 12 حرف ورقم بعد MS.'};
+const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح متفعّل على '+GATE.DEVICES+' أجهزة. ألغي التفعيل من جهاز منهم، أو كلّمني أصفّره.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'المفتاح ناقص أو فيه حرف غلط. لازم 12 حرف ورقم بعد MS.'};
 async function activate(key){
  const r=await callWorker('/activate',{key,device:deviceId()});
  if(!r.ok) return {ok:false,error:LIC_ERR[r.json.error]||'حصلت مشكلة. جرّب تاني.'};
