@@ -152,9 +152,8 @@ footer.f .bot{margin-top:40px;font-size:12px;color:var(--on-dark-muted);line-hei
 @media(max-width:734px){footer.f .cols{grid-template-columns:1fr}}
 /* drawer + dialog */
 .back{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:40}.back.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(520px,94vw);background:var(--white);border-inline-end:1px solid var(--line);transform:translateX(-100%);transition:transform .3s var(--ease);z-index:50;display:flex;flex-direction:column}
-[dir=rtl] .drawer{transform:translateX(100%);inset-inline-start:auto;inset-inline-end:0;border-inline-end:0;border-inline-start:1px solid var(--line)}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;bottom:0;right:0;left:auto;width:min(520px,94vw);background:var(--white);border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s;z-index:50;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s var(--ease),visibility 0s}
 .dh{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .dh h2{font-size:24px;font-weight:600;line-height:1.4}.dh p{font-size:13px;color:var(--muted)}
 .x{width:44px;height:44px;border:1px solid var(--line);background:var(--white);font:inherit;font-size:18px;cursor:pointer;border-radius:0;flex:none}.x:hover{border-color:var(--ink)}
@@ -297,7 +296,7 @@ dialog .row{gap:12px;margin-top:20px}
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30b"};
 /*GATE-END*/
 
 /*DATA-START*/
