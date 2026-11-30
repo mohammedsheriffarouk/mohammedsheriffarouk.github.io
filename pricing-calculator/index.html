@@ -66,7 +66,7 @@ h3{font-size:var(--fs-t);line-height:1.4;font-weight:600;margin:0 0 10px}
 .hero .row{justify-content:center;margin-top:32px}
 /* tool */
 .tool{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:start}
-@media(max-width:960px){.tool{grid-template-columns:1fr}}
+@media(max-width:960px){.tool{grid-template-columns:minmax(0,1fr)}}.tool>*{min-width:0}
 .panel{background:var(--white);padding:32px}.panel+.panel{margin-top:var(--gap)}
 @media(max-width:734px){.panel{padding:24px 20px}}
 .k{font-family:"Noto Sans",var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -150,6 +150,26 @@ footer.f .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:va
 footer.f .cols b{display:block;font-size:12px;font-weight:600;margin-bottom:8px}footer.f .cols a{display:block;color:var(--on-dark-muted);font-size:14px;text-decoration:none;line-height:2.2}footer.f .cols a:hover{color:#fff}
 footer.f .bot{margin-top:40px;font-size:12px;color:var(--on-dark-muted);line-height:1.8}
 @media(max-width:734px){footer.f .cols{grid-template-columns:1fr}}
+/* projects + pricing additions */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end;background:var(--white);padding:20px 32px;margin-bottom:var(--gap)}
+.proj label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.proj .pa{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.proj .btn{min-height:44px;font-size:15px;padding:0 18px}
+.proj .ps{font-size:13px;color:var(--muted);white-space:nowrap}.proj .ps.dirty{color:var(--red-text)}
+@media(max-width:960px){.proj{grid-template-columns:1fr 1fr}.proj .pa{grid-column:1/-1}}@media(max-width:734px){.proj{grid-template-columns:1fr;padding:20px}}
+.calc{font-size:14px;line-height:1.9;color:var(--body);background:var(--grey);padding:12px 14px;margin-top:4px;font-variant-numeric:tabular-nums}.calc b{color:var(--ink)}
+.res .why{font-size:14px;color:var(--on-dark-muted);margin:0 0 18px;line-height:1.7}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pk{appearance:none;text-align:start;border:1px solid #444;background:transparent;color:#fff;font:inherit;padding:12px 14px;border-radius:0;cursor:pointer;transition:border-color .25s var(--ease)}
+.pk:hover{border-color:#fff}.pk.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.pk .l{display:block;font-size:12px;color:var(--on-dark-muted);font-weight:600;margin-bottom:2px}.pk .v{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}.pk .s{display:block;font-size:12px;color:var(--on-dark-muted);margin-top:2px}
+.cust{margin-bottom:8px}.cust label{display:block;font-size:12px;color:var(--on-dark-muted);margin-bottom:6px}
+.cust input{background:#111;color:#fff;border:1px solid #444;min-height:44px}.cust input.on{border-color:var(--red)}
+.res .br{margin-top:12px}.res details .br{margin-top:0;border-top:0}
+.br .r.neg b{color:var(--red)}
+.wide-in{width:min(640px,92vw)}.dhr{display:flex;justify-content:space-between;align-items:center}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pi .n{font-weight:600}.pi .m{font-size:13px;color:var(--muted)}.pi .a{display:flex;gap:14px}.pi .a .go{min-height:36px;font-size:14px}.pi.cur .n::after{content:" · مفتوح";color:var(--red-text);font-weight:400;font-size:13px}
+.bk{display:flex;gap:10px;flex-wrap:wrap}.bk .btn{min-height:40px;font-size:14px;padding:0 16px}
 /* drawer + dialog */
 .back{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:40}.back.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;right:0;left:auto;width:min(520px,94vw);background:var(--white);border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s;z-index:50;display:flex;flex-direction:column}
@@ -196,6 +216,11 @@ dialog .row{gap:12px;margin-top:20px}
 
 <section class="alt" id="tool"><div class="wide">
   <div class="hd"><h2>سعّر مشروعك</h2><p class="intro">أداة ليك انت كمصمم، مش بتطلع عروض للعميل. <br>الأرقام دي ملكك، وكل رقم فيها تقدر تعدّله.</p></div>
+  <div class="proj" id="projBar">
+    <div class="pf"><label for="pName">اسم المشروع</label><input type="text" id="pName" placeholder="مشروع بدون اسم" maxlength="80"></div>
+    <div class="pf"><label for="pClient">العميل</label><input type="text" id="pClient" placeholder="اختياري" maxlength="80"></div>
+    <div class="pa"><span class="ps" id="pState"></span><button class="btn bd" type="button" id="pSave">احفظ</button><button class="btn bl" type="button" id="pList">مشاريعي <span id="pCount"></span></button><button class="go" type="button" id="pNew">مشروع جديد</button></div>
+  </div>
   <div class="tool">
     <div>
       <div class="panel">
@@ -206,14 +231,16 @@ dialog .row{gap:12px;margin-top:20px}
       </div>
 
       <div class="panel">
-        <p class="k">02 · وقتك</p><h3>دخلك وسعر ساعتك</h3><p class="lead">بنستخدمه كحد أدنى: لو السعر أقل من وقتك هتتنبّه.</p>
+        <p class="k">02 · وقتك</p><h3>دخلك وسعر ساعتك</h3><p class="lead">منه بيطلع سعر التكلفة: أقل رقم يغطّي دخلك ومصاريفك.</p>
         <div class="field"><div class="opts" id="incMode" role="group" aria-label="طريقة الحساب"></div></div>
         <div id="incSal"><div class="row2">
-          <div class="field"><label for="i_sal">راتبك الشهري المستهدف (<span class="ic">EGP</span>)</label><input type="number" id="i_sal" inputmode="decimal"></div>
-          <div class="field"><label for="i_days">أيام الشغل شهريًا</label><input type="number" id="i_days" inputmode="decimal"></div></div>
-          <div class="field"><label for="i_hrs">ساعات الشغل يوميًا</label><input type="number" id="i_hrs" inputmode="decimal"></div></div>
-        <div id="incMan" hidden><div class="field"><label for="i_man">سعر ساعتك مباشرة (<span class="ic">EGP</span>)</label><input type="number" id="i_man" inputmode="decimal"></div></div>
-        <p class="hint" id="hourly"></p>
+          <div class="field"><label for="i_sal">دخلك الشهري المستهدف (<span class="ic">EGP</span>)</label><input type="number" id="i_sal" inputmode="decimal" min="0"></div>
+          <div class="field"><label for="i_exp">مصاريفك التشغيلية شهريًا (<span class="ic">EGP</span>)</label><input type="number" id="i_exp" inputmode="decimal" min="0"><p class="hint">برامج، إنترنت، أجهزة، مكان. بتتحسب مرة واحدة هنا بس.</p></div>
+          <div class="field"><label for="i_days">أيام الشغل شهريًا</label><input type="number" id="i_days" inputmode="decimal" min="0" max="31"></div>
+          <div class="field"><label for="i_hrs">ساعات الشغل يوميًا</label><input type="number" id="i_hrs" inputmode="decimal" min="0" max="24"></div></div>
+          <div class="field"><label for="i_bill">نسبة الوقت اللي بيتحاسب عليه (%)</label><input type="number" id="i_bill" inputmode="decimal" min="1" max="100"><p class="hint">مش كل ساعة شغل بتتباع: إدارة، تسويق، مراسلات. 60–80% رقم واقعي.</p></div></div>
+        <div id="incMan" hidden><div class="field"><label for="i_man">سعر ساعتك مباشرة (<span class="ic">EGP</span>)</label><input type="number" id="i_man" inputmode="decimal" min="0"><p class="hint">السعر اليدوي لازم يكون شامل مصاريفك التشغيلية.</p></div></div>
+        <p class="calc" id="hourly"></p>
       </div>
 
       <div class="panel">
@@ -223,23 +250,33 @@ dialog .row{gap:12px;margin-top:20px}
       </div>
 
       <div class="panel">
-        <p class="k">04 · النطاق</p><h3>شروط الشغل</h3><p class="lead">الكونسبتات والتعديلات والاستعجال وحقوق الاستخدام بتعدّل السعر.</p>
+        <p class="k">04 · النطاق</p><h3>شروط الشغل</h3><p class="lead">التعقيد والكونسبتات والتعديلات بتأثر على السعر والساعات. الاستعجال والحقوق بيأثروا على سعر السوق بس.</p>
+        <div class="field"><label>تعقيد المشروع</label><div class="opts" id="cx" role="group" aria-label="تعقيد المشروع"></div><p class="hint" id="cxHint"></p></div>
         <div class="row2">
           <div class="field"><label>عدد الكونسبتات</label><div class="stepper"><button type="button" data-st="concepts" data-d="-1" aria-label="أقل">−</button><div class="v" id="v_concepts">2</div><button type="button" data-st="concepts" data-d="1" aria-label="أكتر">+</button></div></div>
           <div class="field"><label>جولات التعديل</label><div class="stepper"><button type="button" data-st="revisions" data-d="-1" aria-label="أقل">−</button><div class="v" id="v_revisions">2</div><button type="button" data-st="revisions" data-d="1" aria-label="أكتر">+</button></div></div>
         </div>
         <div class="field"><label>مدة التسليم</label><div class="opts" id="tl" role="group" aria-label="مدة التسليم"></div></div>
         <div class="field"><label>حقوق الاستخدام</label><div class="opts" id="us" role="group" aria-label="حقوق الاستخدام"></div></div>
-        <div class="field"><label for="hrsOv">الساعات المتوقعة (اختياري)</label><input type="number" id="hrsOv" inputmode="decimal" placeholder="تلقائي من نقاط التلامس"><p class="hint" id="hrsAuto"></p></div>
+        <div class="row2">
+          <div class="field"><label for="hrsOv">الساعات المتوقعة (اختياري)</label><input type="number" id="hrsOv" inputmode="decimal" min="0" placeholder="تلقائي"><p class="hint" id="hrsAuto"></p></div>
+          <div class="field"><label for="durW">مدة المشروع بالأسابيع (اختياري)</label><input type="number" id="durW" inputmode="decimal" min="0" placeholder="مثلاً 3"><p class="hint">بنقارنها بطاقتك الشهرية.</p></div>
+          <div class="field"><label for="dExp">مصاريف المشروع المباشرة (<span class="cc">EGP</span>)</label><input type="number" id="dExp" inputmode="decimal" min="0" placeholder="0"><p class="hint">خاصة بالمشروع ده: طباعة، صور، خطوط مدفوعة.</p></div>
+          <div class="field"><label for="mPct">هامش الربح (%)</label><input type="number" id="mPct" inputmode="decimal" min="0" max="90"><p class="hint">نسبة من سعر البيع، مش زيادة على التكلفة.</p></div>
+        </div>
       </div>
     </div>
 
     <aside class="res" aria-live="polite">
-      <p class="k">السعر الموصى به</p>
+      <p class="k" id="rLbl">السعر النهائي</p>
       <div class="big" id="rBig"></div>
-      <div class="range" id="rRange"></div>
-      <div class="br" id="rBr"></div>
+      <p class="why" id="rWhy"></p>
+      <div class="pick" id="rPick" role="radiogroup" aria-label="اختار السعر"></div>
+      <div class="cust"><label for="fCust">أو اكتب سعرك (<span class="cc">EGP</span>)</label><input type="number" id="fCust" inputmode="decimal" min="0" placeholder="سعر يدوي"></div>
       <div id="rTc"></div>
+      <div class="br" id="rOut"></div>
+      <details id="rCost"><summary>حساب التكلفة</summary><div class="br" id="rCostBr"></div></details>
+      <details id="rMkt"><summary>حساب سعر السوق</summary><div class="br" id="rBr"></div></details>
       <details id="rDet"><summary>تفصيل كل نقطة</summary><div class="lines" id="rLines"></div></details>
       <div class="curs" id="curs" role="group" aria-label="العملة"></div>
       <div class="fx" id="fx"></div>
@@ -252,9 +289,9 @@ dialog .row{gap:12px;margin-top:20px}
 <section id="how"><div class="col">
   <div class="hd"><h2>إزاي بتحسب</h2><p class="intro">منطق بسيط تقدر تشوفه وتعدّله، مفيش صندوق أسود.</p></div>
   <div class="grid g3">
-    <div class="pr"><div class="n">01</div><h3>نقطة تلامس × سعر</h3><p class="small">كل نقطة ليها سعر أساسي (مستوى متوسط، سوق مصر، عميل صغير) وساعات تقديرية. كمية النقطة بتضرب سعرها.</p></div>
-    <div class="pr"><div class="n">02</div><h3>مضاعفات</h3><p class="small">المستوى × حجم العميل × السوق × المدة × الحقوق. بالإضافة لتعديل الكونسبتات وجولات المراجعة الزايدة.</p></div>
-    <div class="pr"><div class="n">03</div><h3>وقتك الأول</h3><p class="small">الساعات × سعر ساعتك بيطلّع حد أدنى. لو السعر الموصى به أقل منه، الأداة بتقولك بكام.</p></div>
+    <div class="pr"><div class="n">01</div><h3>سعر السوق</h3><p class="small">كل نقطة تلامس ليها سعر أساسي × كميتها، مضروب في المستوى والعميل والسوق والمدة والحقوق والتعقيد، ومعدّل بالكونسبتات والمراجعات.</p></div>
+    <div class="pr"><div class="n">02</div><h3>التكلفة + الربح</h3><p class="small">سعر ساعتك = (دخلك + مصاريفك) ÷ الساعات المدفوعة. التكلفة = الساعات × سعر ساعتك + مصاريف المشروع. سعر البيع = التكلفة ÷ (1 − هامش الربح).</p></div>
+    <div class="pr"><div class="n">03</div><h3>انت اللي بتختار</h3><p class="small">الرقمين قدامك جنب بعض. اختار واحد أو اكتب سعرك، والأداة بتحسب الربح والهامش وبتنبّهك لو نزلت تحت تكلفتك.</p></div>
   </div>
 </div></section>
 
@@ -262,7 +299,8 @@ dialog .row{gap:12px;margin-top:20px}
   <div class="hd"><h2>أسئلة</h2><p class="intro">الإجابات المختصرة قبل ما تبدأ.</p></div>
   <details class="q"><summary>الأرقام الافتراضية جاية منين؟</summary><p>هي نقطة بداية مبنية على منطق Brand Craft Program، مش أسعار سوق مؤكدة من مصدر خارجي. المفروض تظبطها من «تخصيص الأسعار» حسب شغلك وسوقك قبل ما تعتمد عليها.</p></details>
   <details class="q"><summary>بتطلع عرض سعر للعميل؟</summary><p>لا. الأداة ليك انت كمصمم عشان تسعّر شغلك وتفهم رقمك. مفيش تصدير ولا ملف يتبعت للعميل.</p></details>
-  <details class="q"><summary>شغلي بيتحفظ فين؟</summary><p>على جهازك في المتصفح بس. الإعدادات والاختيارات والمفتاح كلهم بيتخزّنوا هناك، ومبنبعتش بياناتك لأي حد.</p></details>
+  <details class="q"><summary>شغلي بيتحفظ فين؟</summary><p>على جهازك في المتصفح بس. الإعدادات والمشاريع والمفتاح كلهم بيتخزّنوا هناك، ومبنبعتش بياناتك لأي حد. من «تخصيص الأسعار» تقدر تنزّل نسخة احتياطية وترجّعها على جهاز تاني.</p></details>
+  <details class="q"><summary>إيه الفرق بين سعر السوق والتكلفة + الربح؟</summary><p>سعر السوق بيقيس قيمة الشغل عند عميل في سوقك. التكلفة + الربح بيقيس وقتك ومصاريفك. لو سعر السوق أقل من تكلفتك، المشروع ده بيخسّرك حتى لو العميل شايفه غالي.</p></details>
   <details class="q" id="faqFree"><summary>إيه الفرق بين النسخة المجانية والكاملة؟</summary><p id="faqFreeTxt"></p></details>
 </div></section>
 </main>
@@ -292,17 +330,73 @@ dialog .row{gap:12px;margin-top:20px}
   <p class="err" id="licErr" role="alert"></p>
   <div class="row"><button class="btn bd" id="licGo" type="button">فعّل</button><a class="go" id="licBuy" href="#" target="_blank" rel="noopener" hidden>اشترِ المفتاح</a><button class="go" id="licX" type="button" style="margin-inline-start:auto">إلغاء</button></div>
 </div></dialog>
+<dialog id="projDlg" aria-labelledby="projT"><div class="in wide-in">
+  <div class="dhr"><h3 id="projT">مشاريعي</h3><button class="go" id="projX" type="button">إغلاق</button></div>
+  <p class="small">محفوظة على الجهاز ده بس. خد نسخة احتياطية من «تخصيص الأسعار».</p>
+  <div id="projItems"></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30c"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30d"};
 /*GATE-END*/
 
 /*DATA-START*/
 const FIELDS=[{"id":"identity","label":"الهوية البصرية"},{"id":"strategy","label":"الاستراتيجية والتسمية"},{"id":"stationery","label":"المطبوعات المكتبية"},{"id":"social","label":"السوشيال ميديا"},{"id":"packaging","label":"التغليف"},{"id":"signage","label":"اللافتات والبيئة"},{"id":"collateral","label":"المطبوعات التسويقية"},{"id":"digital","label":"الويب والديجيتال"},{"id":"motion","label":"الموشن"}];
-const TOUCHPOINTS=[{"id":"id_logo","field":"identity","label":"الشعار الأساسي (3 اتجاهات مبدئية)","base":220,"hours":12},{"id":"id_submark","field":"identity","label":"الشعار الثانوي والعلامة المختصرة","base":70,"hours":4},{"id":"id_variants","field":"identity","label":"نسخ الشعار (ملوّن، أبيض، أسود، أفقي، رأسي)","base":60,"hours":3},{"id":"id_appicon","field":"identity","label":"أيقونة التطبيق وFavicon","base":40,"hours":2},{"id":"id_palette","field":"identity","label":"لوحة الألوان","base":70,"hours":3},{"id":"id_type","field":"identity","label":"نظام الخطوط (عربي ولاتيني)","base":80,"hours":4},{"id":"id_graphic","field":"identity","label":"العناصر الجرافيكية والأنماط (Patterns)","base":120,"hours":7},{"id":"id_icons","field":"identity","label":"أسلوب الأيقونات","base":90,"hours":5},{"id":"id_photo","field":"identity","label":"اتجاه التصوير والصور","base":60,"hours":3},{"id":"id_guide","field":"identity","label":"دليل استخدام الهوية (Brand Guidelines PDF)","base":400,"hours":15}];
+const TOUCHPOINTS=[{"id":"id_logo","field":"identity","label":"الشعار الأساسي (3 اتجاهات مبدئية)","base":220,"hours":12},{"id":"id_submark","field":"identity","label":"الشعار الثانوي والعلامة المختصرة","base":70,"hours":4},{"id":"id_variants","field":"identity","label":"نسخ الشعار (ملوّن، أبيض، أسود، أفقي، رأسي)","base":60,"hours":3},{"id":"id_appicon","field":"identity","label":"أيقونة التطبيق وFavicon","base":40,"hours":2},{"id":"id_palette","field":"identity","label":"لوحة الألوان","base":70,"hours":3},{"id":"id_type","field":"identity","label":"نظام الخطوط (عربي ولاتيني)","base":80,"hours":4},{"id":"id_graphic","field":"identity","label":"العناصر الجرافيكية والأنماط (Patterns)","base":120,"hours":7},{"id":"id_icons","field":"identity","label":"أسلوب الأيقونات","base":90,"hours":5},{"id":"id_photo","field":"identity","label":"اتجاه التصوير والصور","base":60,"hours":3},{"id":"id_construct","field":"identity","label":"بناء الشعار وشبكة الأبعاد (Construction Grid)","base":60,"hours":3},{"id":"id_responsive","field":"identity","label":"نظام الشعار المتجاوب (للأحجام الصغيرة والكبيرة)","base":50,"hours":3},{"id":"id_artdir","field":"identity","label":"التوجيه الفني (Art Direction / Moodboard)","base":90,"hours":5},{"id":"id_layout","field":"identity","label":"نظام التخطيط والشبكات (Layout System)","base":70,"hours":4},{"id":"id_guide_lite","field":"identity","label":"دليل مختصر (الشعار والألوان والخطوط)","base":120,"hours":6},{"id":"id_guide","field":"identity","label":"دليل استخدام الهوية (Brand Guidelines PDF)","base":400,"hours":15}];
 /*DATA-END*/
+
+/*ENGINE-START*/
+/* محرك الحساب: دوال نقية بدون DOM، ومختبرة في test/engine.test.mjs */
+const Engine=(()=>{
+ const num=(v,d=0)=>{v=Number(v);return Number.isFinite(v)?v:d};
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ /* ساعات مدفوعة = أيام × ساعات يومية × نسبة الوقت المدفوع
+    سعر الساعة = (الدخل المستهدف + المصاريف التشغيلية) ÷ الساعات المدفوعة */
+ function hourly(i){
+  i=i||{};
+  const income=Math.max(0,num(i.monthlySalary)),expenses=Math.max(0,num(i.monthlyExpenses));
+  const days=clamp(num(i.workDaysPerMonth),0,31),perDay=clamp(num(i.workHoursPerDay),0,24),pct=clamp(num(i.billablePct,100),0,100);
+  const totalHours=days*perDay,billable=totalHours*pct/100;
+  const auto=billable>0?(income+expenses)/billable:0,manual=Math.max(0,num(i.manualHourly));
+  const isManual=i.mode==='manual';
+  return {income,expenses,days,perDay,pct,totalHours,billable,auto,manual,rate:isManual?manual:auto,manualMode:isManual};
+ }
+ /* الكونسبتات والتعديلات: نسبة على السعر والساعات */
+ function scopeFactor(concepts,revisions,f){
+  concepts=Math.max(1,Math.round(num(concepts,2)));revisions=Math.max(0,Math.round(num(revisions,2)));f=f||{};
+  let cp=0;if(concepts>2)cp=num(f.conceptStepPct)/100*(concepts-2);else if(concepts===1)cp=-num(f.conceptSoloDiscountPct)/100;
+  const rp=revisions>2?num(f.revisionStepPct)/100*(revisions-2):0;
+  return {cp,rp,F:Math.max(.1,1+cp+rp)};
+ }
+ /* p.lines=[{base,hours,qty}] بنفس العملة؛ M=مضاعف السوق؛ F=الكونسبتات والتعديلات؛ cx=مضاعف التعقيد */
+ function quote(p){
+  p=p||{};const lines=Array.isArray(p.lines)?p.lines:[];
+  const M=Math.max(0,num(p.M,1)),F=Math.max(0,num(p.F,1)),cx=Math.max(0,num(p.cx,1));
+  const sub=lines.reduce((a,l)=>a+Math.max(0,num(l.base))*Math.max(0,num(l.qty,1)),0);
+  const market=sub*F*M*cx;
+  const autoHours=lines.reduce((a,l)=>a+Math.max(0,num(l.hours))*Math.max(0,num(l.qty,1)),0)*F*cx;
+  const ov=num(p.hoursOverride);const hours=ov>0?ov:autoHours;
+  const rate=Math.max(0,num(p.hourlyRate));
+  const labor=hours*rate;                 /* سعر الساعة شامل المصاريف التشغيلية، فمش بنضيفها تاني */
+  const direct=Math.max(0,num(p.directExpenses));
+  const cost=labor+direct;                /* = أقل سعر مستدام */
+  const marginPct=clamp(num(p.marginPct),0,90);
+  const costPlus=cost/(1-marginPct/100);  /* هامش ربح، مش Markup */
+  const custom=num(p.finalCustom);
+  let mode=p.finalMode==='cost'||p.finalMode==='custom'?p.finalMode:'market';
+  if(mode==='custom'&&!(custom>0))mode='market';
+  const final=mode==='cost'?costPlus:mode==='custom'?custom:market;
+  const profit=final-cost,margin=final>0?profit/final*100:0;
+  const rangeMin=market*num(p.rangeMinPct,100)/100,rangeMax=market*num(p.rangeMaxPct,100)/100;
+  let capacity=null;const weeks=num(p.durationWeeks),bm=Math.max(0,num(p.billablePerMonth));
+  if(weeks>0&&bm>0){const avail=bm*weeks/(52/12);capacity={weeks,available:avail,over:hours>avail}}
+  return {sub,market,rangeMin,rangeMax,autoHours,hours,rate,labor,direct,cost,minimum:cost,marginPct,costPlus,mode,final,profit,margin,belowCost:final+1e-9<cost,capacity};
+ }
+ return {hourly,scopeFactor,quote,num,clamp};
+})();
+/*ENGINE-END*/
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -310,7 +404,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const KEY_CFG='ms-pricing-config-v2',KEY_STATE='ms-pricing-state-v2',KEY_LIC='ms-pricing-license-v1',KEY_DEV='ms-pricing-device';
-const CURRENCIES=['EGP','SAR','AED','OMR','USD'];
+const BASE_CUR=['EGP','SAR','AED','OMR','USD'];
+const curList=()=>BASE_CUR.concat((CONFIG.customCur||[]).filter(c=>!BASE_CUR.includes(c)));
 const MARK='<polygon fill="{c}" points="22.32 0 43.21 20.96 25.76 40.32 22.32 0"/><polygon fill="{c}" points="43.21 50.68 43.21 .09 62.12 19.04 62.12 39.75 73.11 50.68 43.21 50.68"/><polygon fill="{c}" points="21.55 50.69 0 50.69 0 40.93 18.91 19.93 21.55 50.69"/>';
 const REG='M3.52,28.89c-.64,0-1.23-.15-1.77-.46-.54-.31-.96-.73-1.28-1.28-.32-.54-.47-1.15-.47-1.81s.16-1.26.47-1.8c.31-.54.74-.96,1.28-1.28.54-.31,1.13-.47,1.77-.47s1.24.16,1.78.47c.53.31.95.74,1.27,1.29.31.54.47,1.14.47,1.79s-.16,1.27-.47,1.81c-.31.54-.74.97-1.27,1.28-.53.31-1.12.46-1.78.46ZM3.52,28.12c.53,0,.99-.12,1.39-.35s.72-.56.95-.99c.23-.42.35-.9.35-1.44s-.12-1.01-.35-1.43c-.23-.42-.55-.74-.95-.98s-.86-.35-1.39-.35-.98.12-1.38.35c-.41.23-.72.56-.95.98-.23.42-.34.9-.34,1.43s.12,1,.35,1.42c.23.42.55.76.95,1s.86.36,1.37.36ZM2.28,26.94v-3.22h1.46c.33,0,.6.09.81.28.21.19.31.43.31.73,0,.19-.05.37-.15.53-.1.16-.25.29-.43.38l.75,1.3h-.87l-.62-1.15h-.45v1.15h-.81ZM3.58,24.35h-.5v.87h.48c.32,0,.48-.15.48-.45,0-.14-.04-.24-.12-.32-.08-.07-.19-.11-.34-.11Z';
 const logoSVG=(ink,red)=>`<svg viewBox="0 0 73.11 50.69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="${ink}" d="${REG}"/><g>${MARK.replace(/\{c\}/g,red)}</g></svg>`;
@@ -321,23 +416,28 @@ const DEFAULTS={
  clientSize:[{id:'personal',label:'مشروع شخصي / ستارت أب',mult:0.7},{id:'small',label:'شركة صغيرة',mult:1.0},{id:'medium',label:'شركة متوسطة',mult:1.5},{id:'corp',label:'شركة كبرى / مؤسسة',mult:2.5}],
  market:[{id:'egypt',label:'مصر',mult:1.0,defaultCur:'EGP'},{id:'gulf',label:'الخليج (السعودية / الإمارات / عمان / اليمن)',mult:1.8,defaultCur:'SAR'},{id:'intl',label:'دولي',mult:2.2,defaultCur:'USD'}],
  timeline:[{id:'extended',label:'مرن (بدون استعجال)',mult:0.9},{id:'standard',label:'قياسي',mult:1.0},{id:'rush',label:'مستعجل',mult:1.25},{id:'superrush',label:'مستعجل جدًا (48-72 ساعة)',mult:1.5}],
+ complexity:[{id:'low',label:'بسيط',mult:0.85},{id:'medium',label:'متوسط',mult:1.0},{id:'high',label:'معقد',mult:1.3}],
  usage:[{id:'small',label:'استخدام تجاري محدود',mult:1.0},{id:'full',label:'حقوق تجارية كاملة',mult:1.3},{id:'buyout',label:'تنازل كامل عن الحقوق',mult:1.8}],
- formula:{conceptStepPct:12,conceptSoloDiscountPct:10,revisionStepPct:8,rangeMinPct:85,rangeMaxPct:120},
+ formula:{conceptStepPct:12,conceptSoloDiscountPct:10,revisionStepPct:8,rangeMinPct:85,rangeMaxPct:120,marginPct:20},
  fx:{EGP:49,SAR:3.75,AED:3.67,OMR:0.385},
- income:{mode:'salary',currency:'EGP',monthlySalary:30000,workDaysPerMonth:22,workHoursPerDay:6,manualHourly:150},
+ income:{mode:'salary',currency:'EGP',monthlySalary:30000,monthlyExpenses:3000,workDaysPerMonth:22,workHoursPerDay:6,billablePct:75,manualHourly:150},
+ customCur:[],
  tpEdits:{},tpCustom:[],fieldEdits:{},fieldsCustom:[]
 };
 let CONFIG=clone(DEFAULTS);
 function mergeConfig(saved){
  const m=clone(DEFAULTS); if(!saved) return m;
- ['experience','clientSize','market','timeline','usage','tpCustom','fieldsCustom'].forEach(g=>{if(Array.isArray(saved[g])&&(saved[g].length||g==='tpCustom'||g==='fieldsCustom'))m[g]=saved[g]});
+ ['experience','clientSize','market','timeline','usage','complexity','tpCustom','fieldsCustom','customCur'].forEach(g=>{if(Array.isArray(saved[g])&&(saved[g].length||['tpCustom','fieldsCustom','customCur'].includes(g)))m[g]=saved[g]});
+ (m.customCur||[]).forEach(c=>{if(!(m.fx[c]>0))m.fx[c]=1});
  ['formula','fx','income','tpEdits','fieldEdits'].forEach(g=>{if(saved[g]&&typeof saved[g]==='object')m[g]=Object.assign({},m[g],saved[g])});
  return m;
 }
 CONFIG=mergeConfig(store.get(KEY_CFG));
 const persistCfg=()=>store.set(KEY_CFG,CONFIG);
 
-let state=Object.assign({exp:'mid',cs:'small',mk:'egypt',tl:'standard',us:'small',concepts:2,revisions:2,currency:'EGP',field:'identity',sel:{},hoursOv:null},store.get(KEY_STATE)||{});
+const PROJ_DEF={cs:'small',tl:'standard',us:'small',cx:'medium',concepts:2,revisions:2,sel:{},hoursOv:null,directExp:0,marginPct:null,durWeeks:null,finalMode:'market',finalCustom:null,projId:null,projName:'',projClient:'',projNotes:''};
+const PROJ_KEYS=Object.keys(PROJ_DEF).filter(k=>k!=='projId').concat(['exp','mk','currency','field']);
+let state=Object.assign({exp:'mid',mk:'egypt',currency:'EGP',field:'identity'},clone(PROJ_DEF),store.get(KEY_STATE)||{});
 const persistState=()=>store.set(KEY_STATE,state);
 
 /* ---------- license ---------- */
@@ -382,21 +482,22 @@ function allTP(){
 const pick=(arr,id)=>arr.find(x=>x.id===id)||arr[0];
 const rate=c=>c==='USD'?1:(CONFIG.fx[c]||1);
 const fmt=(n,c)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:(c||state.currency)==='OMR'?2:0});
-function hourlyUSD(){
- const i=CONFIG.income;let h=i.mode==='manual'?(i.manualHourly||0):(i.monthlySalary||0)/((i.workDaysPerMonth||1)*(i.workHoursPerDay||1));
- return h/rate(i.currency);
-}
+const hourInfo=()=>Engine.hourly(CONFIG.income);
+function hourlyUSD(){return hourInfo().rate/rate(CONFIG.income.currency)}
+const marginNow=()=>state.marginPct==null?CONFIG.formula.marginPct:state.marginPct;
 function compute(){
- const exp=pick(CONFIG.experience,state.exp),cs=pick(CONFIG.clientSize,state.cs),mk=pick(CONFIG.market,state.mk),tl=pick(CONFIG.timeline,state.tl),us=pick(CONFIG.usage,state.us),f=CONFIG.formula;
+ const exp=pick(CONFIG.experience,state.exp),cs=pick(CONFIG.clientSize,state.cs),mk=pick(CONFIG.market,state.mk),tl=pick(CONFIG.timeline,state.tl),us=pick(CONFIG.usage,state.us),cx=pick(CONFIG.complexity,state.cx),f=CONFIG.formula;
  const sel=allTP().filter(t=>state.sel[t.id]>0);
- const sub=sel.reduce((a,t)=>a+t.base*state.sel[t.id],0);
- let cp=0;if(state.concepts>2)cp=f.conceptStepPct/100*(state.concepts-2);else if(state.concepts===1)cp=-f.conceptSoloDiscountPct/100;
- const rp=state.revisions>2?f.revisionStepPct/100*(state.revisions-2):0;
- const F=Math.max(.1,1+cp+rp),M=exp.mult*cs.mult*mk.mult*tl.mult*us.mult;
- const autoHours=sel.reduce((a,t)=>a+(t.hours||0)*state.sel[t.id],0);
- const hours=state.hoursOv>0?state.hoursOv:autoHours;
- const fields=allFields().map(fl=>{const s=sel.filter(t=>t.field===fl.id);return {id:fl.id,label:fl.label,count:s.length,usd:s.reduce((a,t)=>a+t.base*state.sel[t.id],0)*F*M}}).filter(x=>x.count);
- return {sel,sub,F,M,cp,rp,total:sub*F*M,autoHours,hours,fields};
+ const {cp,rp,F}=Engine.scopeFactor(state.concepts,state.revisions,f);
+ const M=exp.mult*cs.mult*mk.mult*tl.mult*us.mult;
+ const hi=hourInfo();
+ /* المحرك بيشتغل بالدولار، والعرض بيحوّل للعملة المختارة */
+ const q=Engine.quote({lines:sel.map(t=>({base:t.base,hours:t.hours,qty:state.sel[t.id]})),M,F,cx:cx.mult,hourlyRate:hourlyUSD(),hoursOverride:state.hoursOv,
+  directExpenses:state.directExp,marginPct:marginNow(),finalMode:state.finalMode,finalCustom:state.finalCustom,rangeMinPct:f.rangeMinPct,rangeMaxPct:f.rangeMaxPct,
+  durationWeeks:state.durWeeks,billablePerMonth:hi.billable});
+ const PM=F*M*cx.mult;
+ const fields=allFields().map(fl=>{const s=sel.filter(t=>t.field===fl.id);return {id:fl.id,label:fl.label,count:s.length,usd:s.reduce((a,t)=>a+t.base*state.sel[t.id],0)*PM}}).filter(x=>x.count);
+ return Object.assign(q,{sel,F,M,PM,cp,rp,cxMult:cx.mult,total:q.market,fields,hi});
 }
 
 /* ---------- render ---------- */
@@ -408,7 +509,8 @@ function opts(el,items,key,after){
 function renderContext(){
  opts('#exp',CONFIG.experience,'exp');
  opts('#mk',CONFIG.market,'mk',id=>{const m=pick(CONFIG.market,id);if(m&&m.defaultCur)state.currency=m.defaultCur});
- opts('#cs',CONFIG.clientSize,'cs');opts('#tl',CONFIG.timeline,'tl');opts('#us',CONFIG.usage,'us');
+ opts('#cs',CONFIG.clientSize,'cs');opts('#tl',CONFIG.timeline,'tl');opts('#us',CONFIG.usage,'us');opts('#cx',CONFIG.complexity,'cx');
+ {const c=pick(CONFIG.complexity,state.cx),d=Math.round((c.mult-1)*100);$('#cxHint').textContent=d?`${d>0?'+':''}${d}% على السعر والساعات.`:'بدون تعديل على السعر والساعات.'}
  $('#v_concepts').textContent=state.concepts;$('#v_revisions').textContent=state.revisions;
 }
 function renderIncome(){
@@ -417,15 +519,20 @@ function renderIncome(){
  $('#incMode').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;i.mode=b.dataset.id;persistCfg();renderIncome();renderResult()};
  $('#incSal').hidden=i.mode!=='salary';$('#incMan').hidden=i.mode!=='manual';
  document.querySelectorAll('.ic').forEach(e=>e.textContent=i.currency);
- [['#i_sal','monthlySalary'],['#i_days','workDaysPerMonth'],['#i_hrs','workHoursPerDay'],['#i_man','manualHourly']].forEach(([s,k])=>{
-  const el=$(s);el.value=i[k];
-  el.oninput=()=>{const v=parseFloat(el.value);if(!isNaN(v))i[k]=v;i.currency=state.currency;hourlyHint();renderResult()};
+ [['#i_sal','monthlySalary'],['#i_exp','monthlyExpenses'],['#i_days','workDaysPerMonth'],['#i_hrs','workHoursPerDay'],['#i_bill','billablePct'],['#i_man','manualHourly']].forEach(([s,k])=>{
+  const el=$(s);el.value=i[k]??'';
+  el.oninput=()=>{const v=parseFloat(el.value);i[k]=isNaN(v)?0:Math.max(0,v);i.currency=state.currency;hourlyHint();renderResult()};
   el.onchange=()=>persistCfg();
  });
  hourlyHint();
 }
-function hourlyHint(){$('#hourly').textContent=`سعر ساعتك التقريبي: ${state.currency} ${fmt(hourlyUSD()*rate(state.currency))} / ساعة`}
-function tpPrice(t,q,r){return t.base*q*r.F*r.M*rate(state.currency)}
+function hourlyHint(){
+ const h=hourInfo(),c=state.currency,k=rate(c)/rate(CONFIG.income.currency),el=$('#hourly');
+ if(h.manualMode){el.innerHTML=h.manual>0?`سعر ساعتك: <b>${c} ${fmt(h.manual*k)}</b>`:'اكتب سعر ساعتك.';return}
+ if(!(h.billable>0)){el.innerHTML='كمّل أيام وساعات الشغل ونسبة الوقت المدفوع عشان نحسب سعر ساعتك.';return}
+ el.innerHTML=`${fmt(h.days)} يوم × ${fmt(h.perDay)} ساعة × ${fmt(h.pct)}% = <b>${fmt(h.billable)} ساعة مدفوعة</b> في الشهر<br>(${c} ${fmt(h.income*k)} دخل + ${c} ${fmt(h.expenses*k)} مصاريف) ÷ ${fmt(h.billable)} = <b>${c} ${fmt(h.auto*k)} / ساعة</b>`;
+}
+function tpPrice(t,q,r){return t.base*q*r.PM*rate(state.currency)}
 function renderTabs(){
  const fs=allFields();if(!fs.find(f=>f.id===state.field))state.field=fs[0].id;
  const tps=allTP();
@@ -461,32 +568,44 @@ $('#tplist').addEventListener('click',e=>{
 $('#tplist').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('tp')){e.preventDefault();toggleTP(e.target.dataset.id)}});
 
 function renderResult(){
- const r=compute(),c=state.currency,rt=rate(c),f=CONFIG.formula,total=r.total*rt;
- $('#rBig').innerHTML=r.sel.length?`<span class="cu">${c}</span>${fmt(total)}`:`<span class="cu">${c}</span>0`;
- $('#rRange').innerHTML=r.sel.length?`من <b>${c} ${fmt(total*f.rangeMinPct/100)}</b> إلى <b>${c} ${fmt(total*f.rangeMaxPct/100)}</b>`:'علّم على نقطة تلامس واحدة على الأقل.';
- const mult=[pick(CONFIG.experience,state.exp),pick(CONFIG.clientSize,state.cs),pick(CONFIG.market,state.mk),pick(CONFIG.timeline,state.tl),pick(CONFIG.usage,state.us)];
- const adj=(r.F-1)*100;
- $('#rBr').innerHTML=r.sel.length?r.fields.map(x=>`<div class="r"><span>${esc(x.label)} (${x.count})</span><b>${c} ${fmt(x.usd*rt)}</b></div>`).join('')
-  +`<div class="r"><span>المضاعف: مستوى × عميل × سوق × مدة × حقوق</span><b>×${r.M.toFixed(2)}</b></div>`
-  +(adj?`<div class="r"><span>تعديل الكونسبتات والمراجعات</span><b>${adj>0?'+':''}${Math.round(adj)}%</b></div>`:'')
-  +`<div class="r t"><span>الإجمالي</span><b>${c} ${fmt(total)}</b></div>`:'';
- const h=hourlyUSD(),floor=h*r.hours*rt;
- $('#rTc').innerHTML=(r.sel.length&&floor>0)?(r.total>=h*r.hours
-  ?`<div class="tc">السعر بيغطي وقتك: ${fmt(r.hours)} ساعة × ${c} ${fmt(h*rt)} = <b>${c} ${fmt(floor)}</b> كحد أدنى.</div>`
-  :`<div class="tc warn">السعر أقل من قيمة وقتك بـ <b>${c} ${fmt(floor-total)}</b>. الحد الأدنى بناءً على وقتك: <b>${c} ${fmt(floor)}</b>.</div>`):'';
- $('#hrsAuto').textContent=r.sel.length?`الساعات التلقائية من اللي اخترته: ${fmt(r.autoHours)} ساعة`:'';
- $('#rDet').hidden=!r.sel.length;
+ const r=compute(),c=state.currency,rt=rate(c),m=x=>`${c} ${fmt(x*rt)}`,has=r.sel.length>0;
+ document.querySelectorAll('.cc').forEach(e=>e.textContent=c);
+ const MODE={market:['سعر السوق','مبني على قيمة الشغل في سوقك: نقاط التلامس × المستوى والعميل والسوق والمدة والحقوق.'],cost:['التكلفة + الربح',`مبني على وقتك: ${fmt(r.hours)} ساعة بسعر ساعتك + مصاريف المشروع، بهامش ربح ${fmt(r.marginPct)}%.`],custom:['سعر يدوي','رقم انت حددته. التكلفة والربح محسوبين عليه تحت.']};
+ $('#rBig').innerHTML=`<span class="cu">${c}</span>${fmt((has||r.mode==='custom'?r.final:0)*rt)}`;
+ $('#rWhy').textContent=has?MODE[r.mode][1]:'علّم على نقطة تلامس واحدة على الأقل.';
+ $('#rPick').innerHTML=[['market',r.market,`من ${fmt(r.rangeMin*rt)} لـ ${fmt(r.rangeMax*rt)}`],['cost',r.costPlus,`تكلفة ${fmt(r.cost*rt)} + هامش ${fmt(r.marginPct)}%`]].map(([id,v,sub])=>
+  `<button type="button" class="pk${r.mode===id?' on':''}" role="radio" aria-checked="${r.mode===id}" data-mode="${id}"><span class="l">${MODE[id][0]}</span><span class="v">${m(v)}</span><span class="s">${has?sub:'—'}</span></button>`).join('');
+ const fc=$('#fCust');if(document.activeElement!==fc)fc.value=state.finalCustom>0?Math.round(state.finalCustom*rt*100)/100:'';fc.classList.toggle('on',r.mode==='custom');
+ const warn=[];
+ if(has&&r.belowCost)warn.push(`<div class="tc warn">السعر ده أقل من تكلفتك بـ <b>${m(r.cost-r.final)}</b>. أقل سعر مستدام: <b>${m(r.minimum)}</b>.</div>`);
+ else if(has&&r.mode!=='cost'&&r.final<r.costPlus)warn.push(`<div class="tc">السعر بيغطي تكلفتك، بس هامشك ${fmt(r.margin)}% بدل ${fmt(r.marginPct)}% اللي حددته.</div>`);
+ if(has&&r.rate<=0)warn.push(`<div class="tc">سعر ساعتك صفر، فالتكلفة متحسبة من المصاريف المباشرة بس. كمّل «دخلك وسعر ساعتك».</div>`);
+ if(has&&r.capacity&&r.capacity.over)warn.push(`<div class="tc warn">المشروع محتاج ${fmt(r.hours)} ساعة، وطاقتك في ${fmt(r.capacity.weeks)} أسبوع حوالي ${fmt(r.capacity.available)} ساعة مدفوعة. زوّد المدة أو اعتبره استعجال.</div>`);
+ $('#rTc').innerHTML=warn.join('');
+ const row=(l,v,cls)=>`<div class="r${cls?' '+cls:''}"><span>${l}</span><b>${v}</b></div>`;
+ $('#rOut').innerHTML=has?row('الإيراد (السعر النهائي)',m(r.final))+row('التكلفة التقديرية',m(r.cost))+row('الربح فوق التكلفة',m(r.profit),r.profit<0?'neg':'')+row('هامش الربح',`${fmt(r.margin)}%`,r.profit<0?'neg':'')+row('الساعات المتوقعة',`${fmt(r.hours)} ساعة`):'';
+ const manual=r.hi.manualMode;
+ $('#rCost').hidden=$('#rMkt').hidden=$('#rDet').hidden=!has;
+ $('#rCostBr').innerHTML=has?row(state.hoursOv>0?'الساعات (يدوي)':'الساعات (من النقاط × التعقيد × النطاق)',fmt(r.hours))+row('سعر ساعتك',m(r.rate))+row('قيمة الشغل',m(r.labor))+row('مصاريف المشروع المباشرة',m(r.direct))+row('أقل سعر مستدام (التكلفة)',m(r.minimum),'t')+row(`سعر البيع بهامش ${fmt(r.marginPct)}%`,m(r.costPlus))
+  +`<p class="small" style="color:var(--on-dark-muted);margin:8px 0 0">${manual?'سعر الساعة اليدوي المفروض يكون شامل مصاريفك التشغيلية.':'مصاريفك التشغيلية جوه سعر الساعة، فمش بتتضاف تاني.'} ولأن سعر الساعة فيه دخلك المستهدف، الربح هنا هو اللي فوق دخلك ومصاريفك، مش ربح محاسبي.</p>`:'';
+ const adj=(r.F-1)*100,cxd=(r.cxMult-1)*100;
+ $('#rBr').innerHTML=has?r.fields.map(x=>row(`${esc(x.label)} (${x.count})`,m(x.usd))).join('')
+  +row('المضاعف: مستوى × عميل × سوق × مدة × حقوق',`×${r.M.toFixed(2)}`)
+  +(cxd?row('التعقيد',`${cxd>0?'+':''}${Math.round(cxd)}%`):'')
+  +(adj?row('الكونسبتات والمراجعات',`${adj>0?'+':''}${Math.round(adj)}%`):'')
+  +row('سعر السوق',m(r.market),'t'):'';
+ $('#hrsAuto').textContent=has?`تلقائي: ${fmt(r.autoHours)} ساعة`:'';
  $('#rLines').innerHTML=r.sel.map(t=>`<div class="r"><span>${esc(t.label)}${state.sel[t.id]>1?' × '+state.sel[t.id]:''}</span><b>${fmt(tpPrice(t,state.sel[t.id],r))}</b></div>`).join('');
- $('#curs').innerHTML=CURRENCIES.map(x=>`<button type="button" class="cur${x===c?' on':''}" data-c="${x}" aria-pressed="${x===c}">${x}</button>`).join('');
- $('#fx').innerHTML=`<span>سعر الصرف مقابل الدولار (${c}):</span><input type="number" id="fxIn" step="0.01" value="${c==='USD'?1:CONFIG.fx[c]}" ${c==='USD'?'disabled':''} aria-label="سعر الصرف">`;
+ $('#curs').innerHTML=curList().map(x=>`<button type="button" class="cur${x===c?' on':''}" data-c="${esc(x)}" aria-pressed="${x===c}">${esc(x)}</button>`).join('');
+ $('#fx').innerHTML=`<span>سعر الصرف مقابل الدولار (${esc(c)}):</span><input type="number" id="fxIn" step="0.01" value="${c==='USD'?1:CONFIG.fx[c]}" ${c==='USD'?'disabled':''} aria-label="سعر الصرف">`;
  const fi=$('#fxIn');fi.oninput=()=>{const v=parseFloat(fi.value);if(!isNaN(v)&&v>0){CONFIG.fx[c]=v;persistCfg();hourlyHint();renderResultNumbers()}};
- hourlyHint();
+ hourlyHint();projStatus();
 }
 let _rn=0;function renderResultNumbers(){const fi=$('#fxIn');const v=fi&&fi.value;renderResult();const n=$('#fxIn');if(n&&v!==undefined){n.value=v;n.focus()}}
 $('#curs').addEventListener('click',e=>{const b=e.target.closest('.cur');if(!b)return;state.currency=b.dataset.c;persistState();renderAll()});
 
 function renderAll(){
- renderContext();renderIncome();renderTabs();renderList();renderResult();
+ renderContext();renderIncome();renderScopeInputs();renderProjFields();renderTabs();renderList();renderResult();
  const lb=$('#licBtn');
  if(GATE.FULL){lb.hidden=true}else{lb.hidden=false;lb.textContent=PAID?'النسخة الكاملة مفعّلة':'تفعيل النسخة الكاملة';lb.classList.toggle('on',!!PAID)}
  const free=allFields().filter(f=>!isLockedField(f.id)||GATE.FULL).map(f=>f.label);
@@ -499,9 +618,16 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-st="concepts"],[data-st="revisions"]');if(!b)return;
  const k=b.dataset.st,d=parseInt(b.dataset.d);state[k]=Math.max(k==='concepts'?1:0,Math.min(k==='concepts'?8:6,state[k]+d));persistState();renderContext();renderList();renderResult();
 });
-$('#hrsOv').value=state.hoursOv||'';
+const usdIn=(v)=>{v=parseFloat(v);return v>0?v/rate(state.currency):0};
+function renderScopeInputs(){const rt=rate(state.currency);$('#hrsOv').value=state.hoursOv||'';$('#durW').value=state.durWeeks||'';$('#dExp').value=state.directExp>0?Math.round(state.directExp*rt*100)/100:'';$('#mPct').value=marginNow()}
+$('#durW').oninput=e=>{const v=parseFloat(e.target.value);state.durWeeks=v>0?v:null;persistState();renderResult()};
+$('#dExp').oninput=e=>{state.directExp=usdIn(e.target.value);persistState();renderResult()};
+$('#mPct').oninput=e=>{const v=parseFloat(e.target.value);state.marginPct=isNaN(v)?null:Engine.clamp(v,0,90);persistState();renderResult()};
+$('#mPct').onchange=e=>{e.target.value=marginNow()};
+$('#fCust').oninput=e=>{const v=usdIn(e.target.value);state.finalCustom=v||null;state.finalMode=v?'custom':(state.finalMode==='custom'?'market':state.finalMode);persistState();renderResult()};
+$('#rPick').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;state.finalMode=b.dataset.mode;persistState();renderResult()});
 $('#hrsOv').oninput=e=>{const v=parseFloat(e.target.value);state.hoursOv=v>0?v:null;persistState();renderResult()};
-$('#clearSel').onclick=()=>{state.sel={};persistState();renderTabs();renderList();renderResult()};
+$('#clearSel').onclick=()=>{if(Object.keys(state.sel).length&&!confirm('تمسح كل نقاط التلامس اللي اخترتها؟'))return;state.sel={};persistState();renderTabs();renderList();renderResult()};
 addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>4),{passive:true});
 
 /* ---------- license dialog ---------- */
@@ -524,18 +650,97 @@ $('#licGo').onclick=async()=>{
 };
 $('#licKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#licGo').click()});
 
+
+/* ---------- projects ---------- */
+const KEY_PROJ='ms-pricing-projects-v1';
+let PROJECTS=(()=>{const p=store.get(KEY_PROJ);return Array.isArray(p)?p.filter(x=>x&&x.id&&x.data):[]})();
+const persistProj=()=>store.set(KEY_PROJ,PROJECTS);
+const snap=()=>{const d={};PROJ_KEYS.forEach(k=>d[k]=clone(state[k]??null));return d};
+const hasWork=()=>Object.keys(state.sel||{}).length>0;
+const sameAsSaved=()=>{const p=PROJECTS.find(x=>x.id===state.projId);return !!p&&JSON.stringify(p.data)===JSON.stringify(snap())};
+function projStatus(){
+ $('#pCount').textContent=PROJECTS.length?`(${PROJECTS.length})`:'';
+ const ps=$('#pState');let t='',d=false;
+ if(state.projId){d=!sameAsSaved();t=d?'فيه تعديلات مش محفوظة':'محفوظ'}else if(hasWork()){t='مش محفوظ';d=true}
+ ps.textContent=t;ps.className='ps'+(d?' dirty':'');
+}
+function renderProjFields(){const n=$('#pName'),c=$('#pClient');if(document.activeElement!==n)n.value=state.projName||'';if(document.activeElement!==c)c.value=state.projClient||''}
+$('#pName').oninput=e=>{state.projName=e.target.value;persistState();projStatus()};
+$('#pClient').oninput=e=>{state.projClient=e.target.value;persistState();projStatus()};
+const projSum=()=>{const r=compute();return {final:r.final,cost:r.cost,hours:r.hours,count:r.sel.length,currency:state.currency}};
+function saveProject(){
+ if(!hasWork())return toast('اختار نقطة تلامس واحدة على الأقل قبل الحفظ.');
+ if(!String(state.projName||'').trim()){state.projName='مشروع '+(PROJECTS.length+1);renderProjFields()}
+ const now=Date.now();let p=PROJECTS.find(x=>x.id===state.projId);
+ if(!p){p={id:'p_'+now.toString(36)+Math.random().toString(36).slice(2,6),created:now};PROJECTS.unshift(p);state.projId=p.id}
+ p.updated=now;p.data=snap();p.sum=projSum();persistProj();persistState();projStatus();toast('اتحفظ المشروع.');
+}
+const okToLeave=()=>!hasWork()||sameAsSaved()||confirm('فيه شغل مش محفوظ في المشروع الحالي. تكمّل وتسيبه؟');
+function newProject(){if(!okToLeave())return;state=Object.assign({exp:state.exp,mk:state.mk,currency:state.currency,field:state.field},clone(PROJ_DEF));persistState();renderAll();toast('مشروع جديد.')}
+function openProject(id){
+ const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+ if(id!==state.projId&&!okToLeave())return;
+ state=Object.assign({exp:'mid',mk:'egypt',currency:'EGP',field:'identity'},clone(PROJ_DEF),clone(p.data),{projId:p.id});
+ Object.keys(state.sel).forEach(k=>{if(!allTP().find(t=>t.id===k))delete state.sel[k]});
+ persistState();projDlg.close();renderAll();
+ const now=compute().final,was=p.sum&&p.sum.final;
+ toast(was&&Math.abs(now-was)/was>0.005?'اتفتح المشروع. الأسعار اتحسبت من جديد لأن الإعدادات اتغيّرت من وقت الحفظ.':'اتفتح المشروع.');
+}
+function dupProject(id){
+ const p=PROJECTS.find(x=>x.id===id);if(!p)return;const now=Date.now();
+ const c={id:'p_'+now.toString(36)+Math.random().toString(36).slice(2,6),created:now,updated:now,data:clone(p.data),sum:clone(p.sum)};
+ c.data.projName=(p.data.projName||'مشروع')+' (نسخة)';PROJECTS.splice(PROJECTS.indexOf(p),0,c);persistProj();renderProjList();projStatus();toast('اتعملت نسخة.');
+}
+function delProject(id){
+ const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+ if(!confirm(`تمسح «${p.data.projName||'مشروع'}»؟ مفيش رجوع.`))return;
+ PROJECTS=PROJECTS.filter(x=>x.id!==id);if(state.projId===id){state.projId=null;persistState()}persistProj();renderProjList();projStatus();toast('اتمسح المشروع.');
+}
+const projDlg=$('#projDlg');
+function renderProjList(){
+ const box=$('#projItems');
+ if(!PROJECTS.length){box.innerHTML='<p class="empty">لسه مفيش مشاريع محفوظة. اختار نقاط التلامس واضغط «احفظ».</p>';return}
+ box.innerHTML=PROJECTS.map(p=>{const d=p.data||{},s=p.sum||{},cur=s.currency||'USD';
+  return `<div class="pi${p.id===state.projId?' cur':''}"><div><div class="n">${esc(d.projName||'مشروع')}</div><div class="m">${d.projClient?esc(d.projClient)+' · ':''}${s.count||0} نقطة · ${fmt(s.hours||0)} ساعة · ${esc(cur)} ${fmt((s.final||0)*rate(cur),cur)} · ${new Date(p.updated||p.created).toLocaleDateString('ar-EG')}</div></div>
+  <div class="a"><button type="button" class="go" data-p="open" data-id="${esc(p.id)}">افتح</button><button type="button" class="go" data-p="dup" data-id="${esc(p.id)}">نسخة</button><button type="button" class="go" data-p="del" data-id="${esc(p.id)}">امسح</button></div></div>`}).join('');
+}
+$('#projItems').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;({open:openProject,dup:dupProject,del:delProject})[b.dataset.p](b.dataset.id)});
+$('#pSave').onclick=saveProject;$('#pNew').onclick=newProject;
+$('#pList').onclick=()=>{renderProjList();if(projDlg.showModal)projDlg.showModal();else projDlg.setAttribute('open','')};
+$('#projX').onclick=()=>projDlg.close();
+
 /* ---------- settings drawer ---------- */
 const drawer=$('#drawer'),back=$('#back');
 function openSet(){renderSettings();drawer.classList.add('open');back.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#closeSet').focus()}
 function closeSet(){drawer.classList.remove('open');back.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $('#openSet').onclick=openSet;$('#closeSet').onclick=closeSet;$('#doneSet').onclick=()=>{persistCfg();closeSet();renderAll()};back.onclick=closeSet;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeSet()});
+function exportBackup(){
+ const data={app:'ms-pricing',schema:1,exported:new Date().toISOString(),config:CONFIG,state,projects:PROJECTS};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=`pricing-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('اتنزّلت النسخة الاحتياطية.');
+}
+function validBackup(d){return d&&d.app==='ms-pricing'&&typeof d.config==='object'&&d.config&&(!d.projects||Array.isArray(d.projects))&&(!d.state||typeof d.state==='object')}
+$('#setBody').addEventListener('change',e=>{
+ if(e.target.id!=='bkFile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>5e6)return toast('الملف كبير جدًا.');
+ const rd=new FileReader();rd.onload=()=>{
+  let d;try{d=JSON.parse(rd.result)}catch(x){return toast('الملف مش JSON سليم.')}
+  if(!validBackup(d))return toast('الملف ده مش نسخة احتياطية من الحاسبة.');
+  const np=(d.projects||[]).filter(x=>x&&x.id&&x.data);
+  if(!confirm(`الملف فيه ${np.length} مشروع وإعداداتك. هيستبدل الإعدادات والمشاريع الحالية (${PROJECTS.length} مشروع) على الجهاز ده. تكمّل؟`))return;
+  store.set('ms-pricing-before-restore',{at:Date.now(),config:CONFIG,state,projects:PROJECTS});
+  CONFIG=mergeConfig(d.config);PROJECTS=np;if(d.state)state=Object.assign({exp:'mid',mk:'egypt',currency:'EGP',field:'identity'},clone(PROJ_DEF),d.state);
+  if(!curList().includes(state.currency))state.currency='USD';
+  persistCfg();persistProj();persistState();renderSettings();renderAll();toast('اترجّعت النسخة الاحتياطية.');
+ };rd.readAsText(f);
+},true);
 $('#resetCfg').onclick=()=>{if(!confirm('ترجّع كل الإعدادات (الأسعار والمضاعفات ونقاط التلامس اللي ضفتها) للأصل؟'))return;CONFIG=clone(DEFAULTS);persistCfg();renderSettings();renderAll();toast('اترجّعت الإعدادات الأصلية.')};
-const GROUPS=[['experience','مضاعف مستوى الخبرة'],['clientSize','مضاعف حجم العميل'],['market','مضاعف السوق والعملة الافتراضية'],['timeline','مضاعف مدة التسليم'],['usage','مضاعف حقوق الاستخدام']];
+const GROUPS=[['experience','مضاعف مستوى الخبرة'],['clientSize','مضاعف حجم العميل'],['market','مضاعف السوق والعملة الافتراضية'],['timeline','مضاعف مدة التسليم'],['usage','مضاعف حقوق الاستخدام'],['complexity','مضاعف التعقيد (على السعر والساعات)']];
 function groupEditor(g){
  const items=CONFIG[g],mk=g==='market';
  return `<div class="cap"><span>الاسم</span><span class="nm">مضاعف</span>${mk?'<span style="width:76px;text-align:center">عملة</span>':''}<span style="width:40px"></span></div>`+items.map(i=>
-  `<div class="ir"><input class="lb" type="text" data-g="${g}" data-id="${esc(i.id)}" data-k="label" value="${esc(i.label)}" aria-label="الاسم"><input class="nm" type="number" step="0.05" data-g="${g}" data-id="${esc(i.id)}" data-k="mult" value="${i.mult}" aria-label="مضاعف">${mk?`<select data-g="${g}" data-id="${esc(i.id)}" data-k="defaultCur" aria-label="العملة">${CURRENCIES.map(c=>`<option${i.defaultCur===c?' selected':''}>${c}</option>`).join('')}</select>`:''}<button class="dx" type="button" data-del-g="${g}" data-id="${esc(i.id)}" aria-label="حذف">✕</button></div>`).join('')
+  `<div class="ir"><input class="lb" type="text" data-g="${g}" data-id="${esc(i.id)}" data-k="label" value="${esc(i.label)}" aria-label="الاسم"><input class="nm" type="number" step="0.05" data-g="${g}" data-id="${esc(i.id)}" data-k="mult" value="${i.mult}" aria-label="مضاعف">${mk?`<select data-g="${g}" data-id="${esc(i.id)}" data-k="defaultCur" aria-label="العملة">${curList().map(c=>`<option${i.defaultCur===c?' selected':''}>${esc(c)}</option>`).join('')}</select>`:''}<button class="dx" type="button" data-del-g="${g}" data-id="${esc(i.id)}" aria-label="حذف">✕</button></div>`).join('')
   +`<div class="ir add"><input class="lb" type="text" id="n_${g}_l" placeholder="اسم جديد"><input class="nm" type="number" step="0.05" id="n_${g}_m" placeholder="1.0"><button class="ad" type="button" data-add-g="${g}">+ إضافة</button></div>`;
 }
 function tpEditor(){
@@ -553,8 +758,10 @@ function renderSettings(){
  const f=CONFIG.formula;
  $('#setBody').innerHTML=`<div class="sg"><h4>نقاط التلامس (السعر بالدولار لمستوى متوسط + سوق مصر + عميل صغير)</h4>${tpEditor()}</div>`
  +GROUPS.map(([g,t])=>`<div class="sg"><h4>${t}</h4>${groupEditor(g)}</div>`).join('')
- +`<div class="sg"><h4>منطق الحساب</h4>${[['conceptStepPct','زيادة % لكل كونسبت بعد أول 2'],['conceptSoloDiscountPct','خصم % لو كونسبت واحد'],['revisionStepPct','زيادة % لكل جولة تعديل بعد أول 2'],['rangeMinPct','حد أدنى للرينج %'],['rangeMaxPct','حد أقصى للرينج %']].map(([k,l])=>`<div class="srow"><span>${l}</span><input type="number" data-f="${k}" value="${f[k]}"></div>`).join('')}</div>`
- +`<div class="sg"><h4>أسعار الصرف (مقابل 1 دولار)</h4>${CURRENCIES.filter(c=>c!=='USD').map(c=>`<div class="srow"><span>${c}</span><input type="number" step="0.01" data-fx="${c}" value="${CONFIG.fx[c]}"></div>`).join('')}</div>`;
+ +`<div class="sg"><h4>منطق الحساب</h4>${[['conceptStepPct','زيادة % لكل كونسبت بعد أول 2'],['conceptSoloDiscountPct','خصم % لو كونسبت واحد'],['revisionStepPct','زيادة % لكل جولة تعديل بعد أول 2'],['rangeMinPct','حد أدنى للرينج %'],['rangeMaxPct','حد أقصى للرينج %'],['marginPct','هامش الربح الافتراضي للمشاريع الجديدة %']].map(([k,l])=>`<div class="srow"><span>${l}</span><input type="number" data-f="${k}" value="${f[k]}"></div>`).join('')}</div>`
+ +`<div class="sg"><h4>العملات وأسعار الصرف (مقابل 1 دولار)</h4>${curList().filter(c=>c!=='USD').map(c=>`<div class="ir"><span class="lb">${esc(c)}</span><input class="nm" type="number" step="0.01" min="0" data-fx="${esc(c)}" value="${CONFIG.fx[c]}" aria-label="سعر الصرف">${BASE_CUR.includes(c)?'<span style="width:40px"></span>':`<button class="dx" type="button" data-del-cur="${esc(c)}" aria-label="حذف">✕</button>`}</div>`).join('')}
+  <div class="ir add"><input class="lb" type="text" id="ncur_c" maxlength="5" dir="ltr" placeholder="رمز العملة (KWD)"><input class="nm" type="number" step="0.01" min="0" id="ncur_r" placeholder="السعر"><button class="ad" type="button" id="addCur">+ عملة</button></div></div>`
+ +`<div class="sg"><h4>نسخة احتياطية</h4><p class="small">كل حاجة محفوظة على المتصفح ده بس. نزّل ملف بالإعدادات والمشاريع، ورجّعه على أي جهاز.</p><div class="bk"><button class="btn bd" type="button" id="bkOut">نزّل نسخة احتياطية</button><button class="btn bl" type="button" id="bkIn">استرجع من ملف</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div></div>`;
 }
 const sb=$('#setBody');
 sb.addEventListener('input',e=>{
@@ -570,11 +777,15 @@ sb.addEventListener('input',e=>{
 sb.addEventListener('change',e=>{persistCfg();if(e.target.dataset.k==='defaultCur'||e.target.dataset.g){/* no rerender needed */}renderTabs();renderList();renderResult()});
 sb.addEventListener('click',e=>{
  const d=e.target.closest('button');if(!d)return;const s=d.dataset;
- if(s.delG){if(CONFIG[s.delG].length<=1)return toast('لازم يفضل عنصر واحد على الأقل.');CONFIG[s.delG]=CONFIG[s.delG].filter(x=>x.id!==s.id);const key={experience:'exp',clientSize:'cs',market:'mk',timeline:'tl',usage:'us'}[s.delG];if(state[key]===s.id)state[key]=CONFIG[s.delG][0].id}
+ if(s.delG){if(CONFIG[s.delG].length<=1)return toast('لازم يفضل عنصر واحد على الأقل.');CONFIG[s.delG]=CONFIG[s.delG].filter(x=>x.id!==s.id);const key={experience:'exp',clientSize:'cs',market:'mk',timeline:'tl',usage:'us',complexity:'cx'}[s.delG];if(state[key]===s.id)state[key]=CONFIG[s.delG][0].id}
  else if(s.addG){const l=$('#n_'+s.addG+'_l').value.trim(),m=parseFloat($('#n_'+s.addG+'_m').value);if(!l||isNaN(m))return toast('اكتب الاسم والمضاعف.');const n={id:s.addG+'_'+Date.now(),label:l,mult:m};if(s.addG==='market')n.defaultCur='USD';CONFIG[s.addG].push(n)}
  else if(s.delTp){const c=CONFIG.tpCustom.findIndex(x=>x.id===s.delTp);if(c>-1)CONFIG.tpCustom.splice(c,1);else CONFIG.tpEdits[s.delTp]=Object.assign(CONFIG.tpEdits[s.delTp]||{},{deleted:true});delete state.sel[s.delTp]}
  else if(s.addTp){const l=$('#nt_'+s.addTp+'_l').value.trim(),b=parseFloat($('#nt_'+s.addTp+'_b').value),h=parseFloat($('#nt_'+s.addTp+'_h').value)||0;if(!l||isNaN(b))return toast('اكتب الاسم والسعر.');CONFIG.tpCustom.push({id:'c_'+Date.now(),field:s.addTp,label:l,base:b,hours:h,custom:true})}
  else if(d.id==='addField'){const l=$('#nf_l').value.trim();if(!l)return toast('اكتب اسم المجال.');CONFIG.fieldsCustom.push({id:'cf_'+Date.now(),label:l})}
+ else if(d.id==='addCur'){const c=$('#ncur_c').value.trim().toUpperCase(),r=parseFloat($('#ncur_r').value);if(!/^[A-Z]{2,5}$/.test(c))return toast('رمز العملة من 2 لـ 5 حروف إنجليزي.');if(curList().includes(c))return toast('العملة دي موجودة.');if(!(r>0))return toast('اكتب سعر صرف أكبر من صفر.');CONFIG.customCur.push(c);CONFIG.fx[c]=r}
+ else if(s.delCur){CONFIG.customCur=CONFIG.customCur.filter(x=>x!==s.delCur);delete CONFIG.fx[s.delCur];if(state.currency===s.delCur)state.currency='USD';CONFIG.market.forEach(m=>{if(m.defaultCur===s.delCur)m.defaultCur='USD'})}
+ else if(d.id==='bkOut'){exportBackup();return}
+ else if(d.id==='bkIn'){$('#bkFile').click();return}
  else if(s.delField){CONFIG.fieldsCustom=CONFIG.fieldsCustom.filter(x=>x.id!==s.delField);CONFIG.tpCustom=CONFIG.tpCustom.filter(t=>t.field!==s.delField);if(state.field===s.delField)state.field='identity'}
  else return;
  persistCfg();persistState();renderSettings();renderAll();
