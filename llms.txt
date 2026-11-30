@@ -13,7 +13,7 @@
 ## Tools
 - [Free Digital Products](https://mohamed-sherif.com/digital-products/): every free tool by Mohamed Sherif in one place.
 - [Mockup Builder](https://mohamed-sherif.com/mockup-builder/): turns any logo into mockup prompts for ChatGPT, Gemini and Midjourney across every brand touch point; one industry is free to try, the full version (EGP 499) unlocks with a license key.
-- [Pricing Calculator](https://mohamed-sherif.com/pricing-calculator/): a private pricing tool for branding designers; pick a field, tick the touch points you deliver, and it prices them by level, market (Egypt, Gulf, international) and hours; the identity field is free to try, the rest needs a license key.
+- [Pricing Calculator](https://mohamed-sherif.com/pricing-calculator/): a pricing tool for branding designers that shows the lowest price that won't lose you money (hours x hourly rate + project expenses) next to a reference price that calibrates to your past projects, with saved projects; the identity field is free to try, the rest needs a license key.
 - [Dieline Lab](https://mohamed-sherif.com/dieline-lab/): a free tool for print-ready dielines (stationery and packaging), product mockups and spec boards, exported as SVG, PDF, EPS, DXF and PNG.
 
 ## More

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة التسعير | Mohamed Sherif</title>
-<meta name="description" content="أداة للمصمم: اختار مجالك وعلّم على نقاط التلامس اللي هتسلّمها للعميل، وهي تسعّرها حسب مستواك وسوقك ووقتك.">
+<meta name="description" content="اعرف أقل سعر ميخسّركش، وشوف مشروعك كله قدامك: نقاط التلامس، والساعات، والتكلفة، والربح. أداة تسعير لمصممي البراندينج.">
 <link rel="canonical" href="https://mohamed-sherif.com/pricing-calculator/">
 <meta property="og:title" content="حاسبة التسعير | Mohamed Sherif">
-<meta property="og:description" content="سعّر شغلك كمصمم براندينج حسب مستواك وسوقك ووقتك، نقطة تلامس بنقطة.">
+<meta property="og:description" content="اعرف أقل سعر ميخسّركش، وشوف مشروعك كله قدامك.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamed-sherif.com/pricing-calculator/">
 <meta name="theme-color" content="#000000">
@@ -162,11 +162,13 @@ footer.f .bot{margin-top:40px;font-size:12px;color:var(--on-dark-muted);line-hei
 .pk{appearance:none;text-align:start;border:1px solid #444;background:transparent;color:#fff;font:inherit;padding:12px 14px;border-radius:0;cursor:pointer;transition:border-color .25s var(--ease)}
 .pk:hover{border-color:#fff}.pk.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .pk .l{display:block;font-size:12px;color:var(--on-dark-muted);font-weight:600;margin-bottom:2px}.pk .v{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}.pk .s{display:block;font-size:12px;color:var(--on-dark-muted);margin-top:2px}
+.cal{font-size:13px;color:var(--on-dark-muted);line-height:1.7;margin:0 0 14px}.cal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.cal input{margin-top:5px;accent-color:var(--red)}.cal b{color:#fff;font-weight:600}
 .cust{margin-bottom:8px}.cust label{display:block;font-size:12px;color:var(--on-dark-muted);margin-bottom:6px}
 .cust input{background:#111;color:#fff;border:1px solid #444;min-height:44px}.cust input.on{border-color:var(--red)}
 .res .br{margin-top:12px}.res details .br{margin-top:0;border-top:0}
 .br .r.neg b{color:var(--red)}
 .wide-in{width:min(640px,92vw)}.dhr{display:flex;justify-content:space-between;align-items:center}
+.pi .act{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.pi .act input{max-width:180px;min-height:38px;font-size:14px}
 .pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .pi .n{font-weight:600}.pi .m{font-size:13px;color:var(--muted)}.pi .a{display:flex;gap:14px}.pi .a .go{min-height:36px;font-size:14px}.pi.cur .n::after{content:" · مفتوح";color:var(--red-text);font-weight:400;font-size:13px}
 .bk{display:flex;gap:10px;flex-wrap:wrap}.bk .btn{min-height:40px;font-size:14px;padding:0 16px}
@@ -210,7 +212,7 @@ dialog .row{gap:12px;margin-top:20px}
 <section class="hero" id="top"><div class="col">
   <p class="eyebrow">Pricing Calculator</p>
   <h1>حاسبة التسعير</h1>
-  <p class="intro">اختار مجالك وعلّم على نقاط التلامس اللي هتسلّمها للعميل. <br>الأداة بتسعّرها حسب مستواك وسوقك ووقتك، وبتنبّهك لو السعر أقل من قيمة ساعاتك.</p>
+  <p class="intro">اعرف أقل سعر ميخسّركش، وشوف مشروعك كله قدامك: <br>نقاط التلامس، والساعات، والتكلفة، والربح.</p>
   <div class="row"><a class="btn bp" href="#tool">ابدأ التسعير</a><button class="btn bl" type="button" id="openSet">تخصيص الأسعار</button></div>
 </div></section>
 
@@ -250,7 +252,7 @@ dialog .row{gap:12px;margin-top:20px}
       </div>
 
       <div class="panel">
-        <p class="k">04 · النطاق</p><h3>شروط الشغل</h3><p class="lead">التعقيد والكونسبتات والتعديلات بتأثر على السعر والساعات. الاستعجال والحقوق بيأثروا على سعر السوق بس.</p>
+        <p class="k">04 · النطاق</p><h3>شروط الشغل</h3><p class="lead">التعقيد والكونسبتات والتعديلات بتأثر على السعر والساعات. الاستعجال والحقوق بيأثروا على السعر المرجعي بس.</p>
         <div class="field"><label>تعقيد المشروع</label><div class="opts" id="cx" role="group" aria-label="تعقيد المشروع"></div><p class="hint" id="cxHint"></p></div>
         <div class="row2">
           <div class="field"><label>عدد الكونسبتات</label><div class="stepper"><button type="button" data-st="concepts" data-d="-1" aria-label="أقل">−</button><div class="v" id="v_concepts">2</div><button type="button" data-st="concepts" data-d="1" aria-label="أكتر">+</button></div></div>
@@ -264,6 +266,7 @@ dialog .row{gap:12px;margin-top:20px}
           <div class="field"><label for="dExp">مصاريف المشروع المباشرة (<span class="cc">EGP</span>)</label><input type="number" id="dExp" inputmode="decimal" min="0" placeholder="0"><p class="hint">خاصة بالمشروع ده: طباعة، صور، خطوط مدفوعة.</p></div>
           <div class="field"><label for="mPct">هامش الربح (%)</label><input type="number" id="mPct" inputmode="decimal" min="0" max="90"><p class="hint">نسبة من سعر البيع، مش زيادة على التكلفة.</p></div>
         </div>
+        <div class="field"><label for="cVal">القيمة المتوقعة للمشروع عند العميل (<span class="cc">EGP</span>، اختياري)</label><input type="number" id="cVal" inputmode="decimal" min="0" placeholder="مثلاً الزيادة المتوقعة في مبيعاته في سنة"><p class="hint">البراندينج بيتقاس بأثره على شغل العميل، مش بعدد الملفات. الرقم ده بيوريك سعرك كنسبة من القيمة اللي بتقدمها، عشان تتكلم مع العميل عن النتيجة مش عن البنود.</p></div>
       </div>
     </div>
 
@@ -272,11 +275,12 @@ dialog .row{gap:12px;margin-top:20px}
       <div class="big" id="rBig"></div>
       <p class="why" id="rWhy"></p>
       <div class="pick" id="rPick" role="radiogroup" aria-label="اختار السعر"></div>
+      <div class="cal" id="rCal"></div>
       <div class="cust"><label for="fCust">أو اكتب سعرك (<span class="cc">EGP</span>)</label><input type="number" id="fCust" inputmode="decimal" min="0" placeholder="سعر يدوي"></div>
       <div id="rTc"></div>
       <div class="br" id="rOut"></div>
       <details id="rCost"><summary>حساب التكلفة</summary><div class="br" id="rCostBr"></div></details>
-      <details id="rMkt"><summary>حساب سعر السوق</summary><div class="br" id="rBr"></div></details>
+      <details id="rMkt"><summary>حساب السعر المرجعي</summary><div class="br" id="rBr"></div></details>
       <details id="rDet"><summary>تفصيل كل نقطة</summary><div class="lines" id="rLines"></div></details>
       <div class="curs" id="curs" role="group" aria-label="العملة"></div>
       <div class="fx" id="fx"></div>
@@ -289,18 +293,18 @@ dialog .row{gap:12px;margin-top:20px}
 <section id="how"><div class="col">
   <div class="hd"><h2>إزاي بتحسب</h2><p class="intro">منطق بسيط تقدر تشوفه وتعدّله، مفيش صندوق أسود.</p></div>
   <div class="grid g3">
-    <div class="pr"><div class="n">01</div><h3>سعر السوق</h3><p class="small">كل نقطة تلامس ليها سعر أساسي × كميتها، مضروب في المستوى والعميل والسوق والمدة والحقوق والتعقيد، ومعدّل بالكونسبتات والمراجعات.</p></div>
-    <div class="pr"><div class="n">02</div><h3>التكلفة + الربح</h3><p class="small">سعر ساعتك = (دخلك + مصاريفك) ÷ الساعات المدفوعة. التكلفة = الساعات × سعر ساعتك + مصاريف المشروع. سعر البيع = التكلفة ÷ (1 − هامش الربح).</p></div>
-    <div class="pr"><div class="n">03</div><h3>انت اللي بتختار</h3><p class="small">الرقمين قدامك جنب بعض. اختار واحد أو اكتب سعرك، والأداة بتحسب الربح والهامش وبتنبّهك لو نزلت تحت تكلفتك.</p></div>
+    <div class="pr"><div class="n">01</div><h3>أقل سعر ميخسّركش</h3><p class="small">سعر ساعتك = (دخلك + مصاريفك) ÷ الساعات المدفوعة. التكلفة = الساعات × سعر ساعتك + مصاريف المشروع. ده الخط اللي متنزلش تحته.</p></div>
+    <div class="pr"><div class="n">02</div><h3>مرجع بيتعلم منك</h3><p class="small">السعر المرجعي = نقاط التلامس × المستوى والعميل والسوق والمدة والحقوق والتعقيد. بيبدأ بأرقام مبدئية، وكل مشروع تسجّل سعره الفعلي بيظبطه على شغلك.</p></div>
+    <div class="pr"><div class="n">03</div><h3>انت اللي بتقرر</h3><p class="small">التكلفة + الربح والسعر المرجعي قدامك جنب بعض. اختار أو اكتب سعرك، وشوفه كنسبة من القيمة اللي المشروع هيعملها للعميل.</p></div>
   </div>
 </div></section>
 
 <section class="alt" id="faq"><div class="col">
   <div class="hd"><h2>أسئلة</h2><p class="intro">الإجابات المختصرة قبل ما تبدأ.</p></div>
-  <details class="q"><summary>الأرقام الافتراضية جاية منين؟</summary><p>هي نقطة بداية مبنية على منطق Brand Craft Program، مش أسعار سوق مؤكدة من مصدر خارجي. المفروض تظبطها من «تخصيص الأسعار» حسب شغلك وسوقك قبل ما تعتمد عليها.</p></details>
+  <details class="q"><summary>السعر المرجعي ده سعر السوق؟</summary><p>لا. هو نقطة بداية مبدئية، مش أسعار سوق مؤكدة من مصدر خارجي. الرقم اللي تقدر تعتمد عليه من أول يوم هو أقل سعر ميخسّركش، لأنه مبني على أرقامك انت. السعر المرجعي بيبقى أدق كل ما تحفظ مشاريع وتسجّل السعر اللي اتفقت عليه فعلًا، وتقدر كمان تعدّل أي رقم من «تخصيص الأسعار».</p></details>
   <details class="q"><summary>بتطلع عرض سعر للعميل؟</summary><p>لا. الأداة ليك انت كمصمم عشان تسعّر شغلك وتفهم رقمك. مفيش تصدير ولا ملف يتبعت للعميل.</p></details>
   <details class="q"><summary>شغلي بيتحفظ فين؟</summary><p>على جهازك في المتصفح بس. الإعدادات والمشاريع والمفتاح كلهم بيتخزّنوا هناك، ومبنبعتش بياناتك لأي حد. من «تخصيص الأسعار» تقدر تنزّل نسخة احتياطية وترجّعها على جهاز تاني.</p></details>
-  <details class="q"><summary>إيه الفرق بين سعر السوق والتكلفة + الربح؟</summary><p>سعر السوق بيقيس قيمة الشغل عند عميل في سوقك. التكلفة + الربح بيقيس وقتك ومصاريفك. لو سعر السوق أقل من تكلفتك، المشروع ده بيخسّرك حتى لو العميل شايفه غالي.</p></details>
+  <details class="q"><summary>ليه الأداة بتحسب بنقاط التلامس؟</summary><p>عشان تشوف المشروع كله قدامك وتعرف وقته وتكلفته، مش عشان تبيع للعميل قائمة بنود. البراندينج بيتقاس بأثره على شغل العميل، وعشان كده فيه خانة للقيمة المتوقعة للمشروع: بتوريك سعرك كنسبة من النتيجة اللي بتقدمها.</p></details>
   <details class="q" id="faqFree"><summary>إيه الفرق بين النسخة المجانية والكاملة؟</summary><p id="faqFreeTxt"></p></details>
 </div></section>
 </main>
@@ -332,14 +336,14 @@ dialog .row{gap:12px;margin-top:20px}
 </div></dialog>
 <dialog id="projDlg" aria-labelledby="projT"><div class="in wide-in">
   <div class="dhr"><h3 id="projT">مشاريعي</h3><button class="go" id="projX" type="button">إغلاق</button></div>
-  <p class="small">محفوظة على الجهاز ده بس. خد نسخة احتياطية من «تخصيص الأسعار».</p>
+  <p class="small">محفوظة على الجهاز ده بس. سجّل السعر اللي اتفقت عليه فعلًا في كل مشروع، والسعر المرجعي هيتظبط على شغلك.</p>
   <div id="projItems"></div>
 </div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30d"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30e"};
 /*GATE-END*/
 
 /*DATA-START*/
@@ -375,7 +379,8 @@ const Engine=(()=>{
   p=p||{};const lines=Array.isArray(p.lines)?p.lines:[];
   const M=Math.max(0,num(p.M,1)),F=Math.max(0,num(p.F,1)),cx=Math.max(0,num(p.cx,1));
   const sub=lines.reduce((a,l)=>a+Math.max(0,num(l.base))*Math.max(0,num(l.qty,1)),0);
-  const market=sub*F*M*cx;
+  const mf=num(p.marketFactor,1)>0?num(p.marketFactor,1):1;
+  const market=sub*F*M*cx*mf;
   const autoHours=lines.reduce((a,l)=>a+Math.max(0,num(l.hours))*Math.max(0,num(l.qty,1)),0)*F*cx;
   const ov=num(p.hoursOverride);const hours=ov>0?ov:autoHours;
   const rate=Math.max(0,num(p.hourlyRate));
@@ -392,9 +397,16 @@ const Engine=(()=>{
   const rangeMin=market*num(p.rangeMinPct,100)/100,rangeMax=market*num(p.rangeMaxPct,100)/100;
   let capacity=null;const weeks=num(p.durationWeeks),bm=Math.max(0,num(p.billablePerMonth));
   if(weeks>0&&bm>0){const avail=bm*weeks/(52/12);capacity={weeks,available:avail,over:hours>avail}}
-  return {sub,market,rangeMin,rangeMax,autoHours,hours,rate,labor,direct,cost,minimum:cost,marginPct,costPlus,mode,final,profit,margin,belowCost:final+1e-9<cost,capacity};
+  const cv=num(p.clientValue);const valueShare=cv>0?final/cv*100:null;
+  return {valueShare,marketFactor:mf,sub,market,rangeMin,rangeMax,autoHours,hours,rate,labor,direct,cost,minimum:cost,marginPct,costPlus,mode,final,profit,margin,belowCost:final+1e-9<cost,capacity};
  }
- return {hourly,scopeFactor,quote,num,clamp};
+ /* معايرة: وسيط (السعر الفعلي ÷ السعر المرجعي) لمشاريعك المحفوظة */
+ function calibration(pairs){
+  const r=(Array.isArray(pairs)?pairs:[]).map(x=>num(x&&x.actual)/num(x&&x.ref)).filter(v=>Number.isFinite(v)&&v>0).sort((a,b)=>a-b);
+  if(!r.length)return {n:0,factor:1};const m=r.length>>1;
+  return {n:r.length,factor:r.length%2?r[m]:(r[m-1]+r[m])/2};
+ }
+ return {hourly,scopeFactor,quote,calibration,num,clamp};
 })();
 /*ENGINE-END*/
 
@@ -421,7 +433,7 @@ const DEFAULTS={
  formula:{conceptStepPct:12,conceptSoloDiscountPct:10,revisionStepPct:8,rangeMinPct:85,rangeMaxPct:120,marginPct:20},
  fx:{EGP:49,SAR:3.75,AED:3.67,OMR:0.385},
  income:{mode:'salary',currency:'EGP',monthlySalary:30000,monthlyExpenses:3000,workDaysPerMonth:22,workHoursPerDay:6,billablePct:75,manualHourly:150},
- customCur:[],
+ customCur:[],calibOn:true,
  tpEdits:{},tpCustom:[],fieldEdits:{},fieldsCustom:[]
 };
 let CONFIG=clone(DEFAULTS);
@@ -429,13 +441,15 @@ function mergeConfig(saved){
  const m=clone(DEFAULTS); if(!saved) return m;
  ['experience','clientSize','market','timeline','usage','complexity','tpCustom','fieldsCustom','customCur'].forEach(g=>{if(Array.isArray(saved[g])&&(saved[g].length||['tpCustom','fieldsCustom','customCur'].includes(g)))m[g]=saved[g]});
  (m.customCur||[]).forEach(c=>{if(!(m.fx[c]>0))m.fx[c]=1});
+ if(typeof saved.calibOn==='boolean')m.calibOn=saved.calibOn;
  ['formula','fx','income','tpEdits','fieldEdits'].forEach(g=>{if(saved[g]&&typeof saved[g]==='object')m[g]=Object.assign({},m[g],saved[g])});
  return m;
 }
 CONFIG=mergeConfig(store.get(KEY_CFG));
-const persistCfg=()=>store.set(KEY_CFG,CONFIG);
+let CAL=null;
+const persistCfg=()=>{CAL=null;store.set(KEY_CFG,CONFIG)};
 
-const PROJ_DEF={cs:'small',tl:'standard',us:'small',cx:'medium',concepts:2,revisions:2,sel:{},hoursOv:null,directExp:0,marginPct:null,durWeeks:null,finalMode:'market',finalCustom:null,projId:null,projName:'',projClient:'',projNotes:''};
+const PROJ_DEF={cs:'small',tl:'standard',us:'small',cx:'medium',concepts:2,revisions:2,sel:{},hoursOv:null,directExp:0,marginPct:null,durWeeks:null,finalMode:'cost',finalCustom:null,clientValue:null,projId:null,projName:'',projClient:'',projNotes:''};
 const PROJ_KEYS=Object.keys(PROJ_DEF).filter(k=>k!=='projId').concat(['exp','mk','currency','field']);
 let state=Object.assign({exp:'mid',mk:'egypt',currency:'EGP',field:'identity'},clone(PROJ_DEF),store.get(KEY_STATE)||{});
 const persistState=()=>store.set(KEY_STATE,state);
@@ -485,19 +499,19 @@ const fmt=(n,c)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:(c||
 const hourInfo=()=>Engine.hourly(CONFIG.income);
 function hourlyUSD(){return hourInfo().rate/rate(CONFIG.income.currency)}
 const marginNow=()=>state.marginPct==null?CONFIG.formula.marginPct:state.marginPct;
-function compute(){
+function compute(noCal){
  const exp=pick(CONFIG.experience,state.exp),cs=pick(CONFIG.clientSize,state.cs),mk=pick(CONFIG.market,state.mk),tl=pick(CONFIG.timeline,state.tl),us=pick(CONFIG.usage,state.us),cx=pick(CONFIG.complexity,state.cx),f=CONFIG.formula;
  const sel=allTP().filter(t=>state.sel[t.id]>0);
  const {cp,rp,F}=Engine.scopeFactor(state.concepts,state.revisions,f);
  const M=exp.mult*cs.mult*mk.mult*tl.mult*us.mult;
- const hi=hourInfo();
+ const hi=hourInfo(),cal=noCal?{n:0,factor:1}:calibInfo(),mf=(CONFIG.calibOn&&cal.n)?cal.factor:1;
  /* المحرك بيشتغل بالدولار، والعرض بيحوّل للعملة المختارة */
  const q=Engine.quote({lines:sel.map(t=>({base:t.base,hours:t.hours,qty:state.sel[t.id]})),M,F,cx:cx.mult,hourlyRate:hourlyUSD(),hoursOverride:state.hoursOv,
   directExpenses:state.directExp,marginPct:marginNow(),finalMode:state.finalMode,finalCustom:state.finalCustom,rangeMinPct:f.rangeMinPct,rangeMaxPct:f.rangeMaxPct,
-  durationWeeks:state.durWeeks,billablePerMonth:hi.billable});
- const PM=F*M*cx.mult;
+  durationWeeks:state.durWeeks,billablePerMonth:hi.billable,marketFactor:mf,clientValue:state.clientValue});
+ const PM=F*M*cx.mult*q.marketFactor;
  const fields=allFields().map(fl=>{const s=sel.filter(t=>t.field===fl.id);return {id:fl.id,label:fl.label,count:s.length,usd:s.reduce((a,t)=>a+t.base*state.sel[t.id],0)*PM}}).filter(x=>x.count);
- return Object.assign(q,{sel,F,M,PM,cp,rp,cxMult:cx.mult,total:q.market,fields,hi});
+ return Object.assign(q,{sel,F,M,PM,cp,rp,cxMult:cx.mult,total:q.market,fields,hi,cal});
 }
 
 /* ---------- render ---------- */
@@ -570,36 +584,45 @@ $('#tplist').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e
 function renderResult(){
  const r=compute(),c=state.currency,rt=rate(c),m=x=>`${c} ${fmt(x*rt)}`,has=r.sel.length>0;
  document.querySelectorAll('.cc').forEach(e=>e.textContent=c);
- const MODE={market:['سعر السوق','مبني على قيمة الشغل في سوقك: نقاط التلامس × المستوى والعميل والسوق والمدة والحقوق.'],cost:['التكلفة + الربح',`مبني على وقتك: ${fmt(r.hours)} ساعة بسعر ساعتك + مصاريف المشروع، بهامش ربح ${fmt(r.marginPct)}%.`],custom:['سعر يدوي','رقم انت حددته. التكلفة والربح محسوبين عليه تحت.']};
+ const MODE={market:['السعر المرجعي',r.cal.n&&CONFIG.calibOn?`مبني على نقاط التلامس × المستوى والعميل والسوق والمدة والحقوق، ومظبوط على ${r.cal.n} ${r.cal.n===1?'مشروع':'مشاريع'} من مشاريعك.`:'مبني على نقاط التلامس × المستوى والعميل والسوق والمدة والحقوق. الأسعار الأساسية مبدئية، ظبطها على مشاريعك.'],cost:['التكلفة + الربح',`مبني على وقتك: ${fmt(r.hours)} ساعة بسعر ساعتك + مصاريف المشروع، بهامش ربح ${fmt(r.marginPct)}%.`],custom:['سعر يدوي','رقم انت حددته. التكلفة والربح محسوبين عليه تحت.']};
  $('#rBig').innerHTML=`<span class="cu">${c}</span>${fmt((has||r.mode==='custom'?r.final:0)*rt)}`;
  $('#rWhy').textContent=has?MODE[r.mode][1]:'علّم على نقطة تلامس واحدة على الأقل.';
- $('#rPick').innerHTML=[['market',r.market,`من ${fmt(r.rangeMin*rt)} لـ ${fmt(r.rangeMax*rt)}`],['cost',r.costPlus,`تكلفة ${fmt(r.cost*rt)} + هامش ${fmt(r.marginPct)}%`]].map(([id,v,sub])=>
+ $('#rPick').innerHTML=[['cost',r.costPlus,`تكلفة ${fmt(r.cost*rt)} + هامش ${fmt(r.marginPct)}%`],['market',r.market,`من ${fmt(r.rangeMin*rt)} لـ ${fmt(r.rangeMax*rt)}`]].map(([id,v,sub])=>
   `<button type="button" class="pk${r.mode===id?' on':''}" role="radio" aria-checked="${r.mode===id}" data-mode="${id}"><span class="l">${MODE[id][0]}</span><span class="v">${m(v)}</span><span class="s">${has?sub:'—'}</span></button>`).join('');
  const fc=$('#fCust');if(document.activeElement!==fc)fc.value=state.finalCustom>0?Math.round(state.finalCustom*rt*100)/100:'';fc.classList.toggle('on',r.mode==='custom');
  const warn=[];
- if(has&&r.belowCost)warn.push(`<div class="tc warn">السعر ده أقل من تكلفتك بـ <b>${m(r.cost-r.final)}</b>. أقل سعر مستدام: <b>${m(r.minimum)}</b>.</div>`);
+ if(has&&r.belowCost)warn.push(`<div class="tc warn">السعر ده أقل من تكلفتك بـ <b>${m(r.cost-r.final)}</b>. أقل سعر ميخسّركش: <b>${m(r.minimum)}</b>.</div>`);
  else if(has&&r.mode!=='cost'&&r.final<r.costPlus)warn.push(`<div class="tc">السعر بيغطي تكلفتك، بس هامشك ${fmt(r.margin)}% بدل ${fmt(r.marginPct)}% اللي حددته.</div>`);
  if(has&&r.rate<=0)warn.push(`<div class="tc">سعر ساعتك صفر، فالتكلفة متحسبة من المصاريف المباشرة بس. كمّل «دخلك وسعر ساعتك».</div>`);
  if(has&&r.capacity&&r.capacity.over)warn.push(`<div class="tc warn">المشروع محتاج ${fmt(r.hours)} ساعة، وطاقتك في ${fmt(r.capacity.weeks)} أسبوع حوالي ${fmt(r.capacity.available)} ساعة مدفوعة. زوّد المدة أو اعتبره استعجال.</div>`);
  $('#rTc').innerHTML=warn.join('');
  const row=(l,v,cls)=>`<div class="r${cls?' '+cls:''}"><span>${l}</span><b>${v}</b></div>`;
- $('#rOut').innerHTML=has?row('الإيراد (السعر النهائي)',m(r.final))+row('التكلفة التقديرية',m(r.cost))+row('الربح فوق التكلفة',m(r.profit),r.profit<0?'neg':'')+row('هامش الربح',`${fmt(r.margin)}%`,r.profit<0?'neg':'')+row('الساعات المتوقعة',`${fmt(r.hours)} ساعة`):'';
+ $('#rOut').innerHTML=has?row('الإيراد (السعر النهائي)',m(r.final))+row('أقل سعر ميخسّركش (التكلفة)',m(r.cost))+row('الربح فوق التكلفة',m(r.profit),r.profit<0?'neg':'')+row('هامش الربح',`${fmt(r.margin)}%`,r.profit<0?'neg':'')+row('الساعات المتوقعة',`${fmt(r.hours)} ساعة`)+(r.valueShare!=null?row('سعرك من القيمة المتوقعة للعميل',`${r.valueShare<1?r.valueShare.toFixed(1):fmt(r.valueShare)}%`):''):'';
+ renderCal(r);
  const manual=r.hi.manualMode;
  $('#rCost').hidden=$('#rMkt').hidden=$('#rDet').hidden=!has;
- $('#rCostBr').innerHTML=has?row(state.hoursOv>0?'الساعات (يدوي)':'الساعات (من النقاط × التعقيد × النطاق)',fmt(r.hours))+row('سعر ساعتك',m(r.rate))+row('قيمة الشغل',m(r.labor))+row('مصاريف المشروع المباشرة',m(r.direct))+row('أقل سعر مستدام (التكلفة)',m(r.minimum),'t')+row(`سعر البيع بهامش ${fmt(r.marginPct)}%`,m(r.costPlus))
+ $('#rCostBr').innerHTML=has?row(state.hoursOv>0?'الساعات (يدوي)':'الساعات (من النقاط × التعقيد × النطاق)',fmt(r.hours))+row('سعر ساعتك',m(r.rate))+row('قيمة الشغل',m(r.labor))+row('مصاريف المشروع المباشرة',m(r.direct))+row('أقل سعر ميخسّركش (التكلفة)',m(r.minimum),'t')+row(`سعر البيع بهامش ${fmt(r.marginPct)}%`,m(r.costPlus))
   +`<p class="small" style="color:var(--on-dark-muted);margin:8px 0 0">${manual?'سعر الساعة اليدوي المفروض يكون شامل مصاريفك التشغيلية.':'مصاريفك التشغيلية جوه سعر الساعة، فمش بتتضاف تاني.'} ولأن سعر الساعة فيه دخلك المستهدف، الربح هنا هو اللي فوق دخلك ومصاريفك، مش ربح محاسبي.</p>`:'';
  const adj=(r.F-1)*100,cxd=(r.cxMult-1)*100;
  $('#rBr').innerHTML=has?r.fields.map(x=>row(`${esc(x.label)} (${x.count})`,m(x.usd))).join('')
   +row('المضاعف: مستوى × عميل × سوق × مدة × حقوق',`×${r.M.toFixed(2)}`)
   +(cxd?row('التعقيد',`${cxd>0?'+':''}${Math.round(cxd)}%`):'')
   +(adj?row('الكونسبتات والمراجعات',`${adj>0?'+':''}${Math.round(adj)}%`):'')
-  +row('سعر السوق',m(r.market),'t'):'';
+  +(r.marketFactor!==1?row(`معايرة على مشاريعك (${r.cal.n})`,`×${r.marketFactor.toFixed(2)}`):'')
+  +row('السعر المرجعي',m(r.market),'t'):'';
  $('#hrsAuto').textContent=has?`تلقائي: ${fmt(r.autoHours)} ساعة`:'';
  $('#rLines').innerHTML=r.sel.map(t=>`<div class="r"><span>${esc(t.label)}${state.sel[t.id]>1?' × '+state.sel[t.id]:''}</span><b>${fmt(tpPrice(t,state.sel[t.id],r))}</b></div>`).join('');
  $('#curs').innerHTML=curList().map(x=>`<button type="button" class="cur${x===c?' on':''}" data-c="${esc(x)}" aria-pressed="${x===c}">${esc(x)}</button>`).join('');
  $('#fx').innerHTML=`<span>سعر الصرف مقابل الدولار (${esc(c)}):</span><input type="number" id="fxIn" step="0.01" value="${c==='USD'?1:CONFIG.fx[c]}" ${c==='USD'?'disabled':''} aria-label="سعر الصرف">`;
  const fi=$('#fxIn');fi.oninput=()=>{const v=parseFloat(fi.value);if(!isNaN(v)&&v>0){CONFIG.fx[c]=v;persistCfg();hourlyHint();renderResultNumbers()}};
  hourlyHint();projStatus();
+}
+function renderCal(r){
+ const el=$('#rCal'),c=r.cal;
+ if(!c.n){el.innerHTML=PROJECTS.length?'السعر المرجعي مبني على أرقام مبدئية. سجّل «السعر الفعلي» لمشاريعك من «مشاريعي»، وهو يتظبط على شغلك.':'السعر المرجعي مبني على أرقام مبدئية. احفظ مشاريعك وسجّل السعر اللي اتفقت عليه فعلًا، وهو يتظبط على شغلك.';return}
+ const d=Math.round((c.factor-1)*100);
+ el.innerHTML=`<label><input type="checkbox" id="calOn"${CONFIG.calibOn?' checked':''}><span>اظبط السعر المرجعي على مشاريعك: أسعارك الفعلية ${d===0?'زي المرجع':`<b>${d>0?'أعلى':'أقل'} بـ ${Math.abs(d)}%</b> من المرجع`} (${c.n} ${c.n===1?'مشروع':'مشاريع'}).${c.n<3?' كل ما تسجّل مشاريع أكتر، الرقم يبقى أدق.':''}</span></label>`;
+ $('#calOn').onchange=e=>{CONFIG.calibOn=e.target.checked;persistCfg();renderAll()};
 }
 let _rn=0;function renderResultNumbers(){const fi=$('#fxIn');const v=fi&&fi.value;renderResult();const n=$('#fxIn');if(n&&v!==undefined){n.value=v;n.focus()}}
 $('#curs').addEventListener('click',e=>{const b=e.target.closest('.cur');if(!b)return;state.currency=b.dataset.c;persistState();renderAll()});
@@ -619,8 +642,9 @@ document.addEventListener('click',e=>{
  const k=b.dataset.st,d=parseInt(b.dataset.d);state[k]=Math.max(k==='concepts'?1:0,Math.min(k==='concepts'?8:6,state[k]+d));persistState();renderContext();renderList();renderResult();
 });
 const usdIn=(v)=>{v=parseFloat(v);return v>0?v/rate(state.currency):0};
-function renderScopeInputs(){const rt=rate(state.currency);$('#hrsOv').value=state.hoursOv||'';$('#durW').value=state.durWeeks||'';$('#dExp').value=state.directExp>0?Math.round(state.directExp*rt*100)/100:'';$('#mPct').value=marginNow()}
+function renderScopeInputs(){const rt=rate(state.currency);$('#hrsOv').value=state.hoursOv||'';$('#durW').value=state.durWeeks||'';$('#dExp').value=state.directExp>0?Math.round(state.directExp*rt*100)/100:'';$('#cVal').value=state.clientValue>0?Math.round(state.clientValue*rt):'';$('#mPct').value=marginNow()}
 $('#durW').oninput=e=>{const v=parseFloat(e.target.value);state.durWeeks=v>0?v:null;persistState();renderResult()};
+$('#cVal').oninput=e=>{state.clientValue=usdIn(e.target.value)||null;persistState();renderResult()};
 $('#dExp').oninput=e=>{state.directExp=usdIn(e.target.value);persistState();renderResult()};
 $('#mPct').oninput=e=>{const v=parseFloat(e.target.value);state.marginPct=isNaN(v)?null:Engine.clamp(v,0,90);persistState();renderResult()};
 $('#mPct').onchange=e=>{e.target.value=marginNow()};
@@ -654,7 +678,10 @@ $('#licKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#licGo').click
 /* ---------- projects ---------- */
 const KEY_PROJ='ms-pricing-projects-v1';
 let PROJECTS=(()=>{const p=store.get(KEY_PROJ);return Array.isArray(p)?p.filter(x=>x&&x.id&&x.data):[]})();
-const persistProj=()=>store.set(KEY_PROJ,PROJECTS);
+const persistProj=()=>{CAL=null;store.set(KEY_PROJ,PROJECTS)};
+/* السعر المرجعي لمشروع محفوظ بالإعدادات الحالية ومن غير معايرة */
+function refFor(data){const keep=state;try{state=Object.assign({},keep,clone(PROJ_DEF),clone(data));return compute(true).market}catch(e){return 0}finally{state=keep}}
+function calibInfo(){if(CAL)return CAL;CAL={n:0,factor:1};const pairs=PROJECTS.filter(p=>p.actual>0).map(p=>({actual:p.actual,ref:refFor(p.data)}));CAL=Engine.calibration(pairs);return CAL}
 const snap=()=>{const d={};PROJ_KEYS.forEach(k=>d[k]=clone(state[k]??null));return d};
 const hasWork=()=>Object.keys(state.sel||{}).length>0;
 const sameAsSaved=()=>{const p=PROJECTS.find(x=>x.id===state.projId);return !!p&&JSON.stringify(p.data)===JSON.stringify(snap())};
@@ -702,8 +729,10 @@ function renderProjList(){
  if(!PROJECTS.length){box.innerHTML='<p class="empty">لسه مفيش مشاريع محفوظة. اختار نقاط التلامس واضغط «احفظ».</p>';return}
  box.innerHTML=PROJECTS.map(p=>{const d=p.data||{},s=p.sum||{},cur=s.currency||'USD';
   return `<div class="pi${p.id===state.projId?' cur':''}"><div><div class="n">${esc(d.projName||'مشروع')}</div><div class="m">${d.projClient?esc(d.projClient)+' · ':''}${s.count||0} نقطة · ${fmt(s.hours||0)} ساعة · ${esc(cur)} ${fmt((s.final||0)*rate(cur),cur)} · ${new Date(p.updated||p.created).toLocaleDateString('ar-EG')}</div></div>
+  <label class="act">السعر الفعلي (${esc(cur)})<input type="number" min="0" inputmode="decimal" data-actual="${esc(p.id)}" value="${p.actual>0?Math.round(p.actual*rate(cur)):''}" placeholder="اللي اتفقت عليه"></label>
   <div class="a"><button type="button" class="go" data-p="open" data-id="${esc(p.id)}">افتح</button><button type="button" class="go" data-p="dup" data-id="${esc(p.id)}">نسخة</button><button type="button" class="go" data-p="del" data-id="${esc(p.id)}">امسح</button></div></div>`}).join('');
 }
+$('#projItems').addEventListener('input',e=>{const id=e.target.dataset.actual;if(!id)return;const p=PROJECTS.find(x=>x.id===id);if(!p)return;const cur=(p.sum&&p.sum.currency)||'USD',v=parseFloat(e.target.value);p.actual=v>0?v/rate(cur):null;persistProj();renderResult()});
 $('#projItems').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;({open:openProject,dup:dupProject,del:delProject})[b.dataset.p](b.dataset.id)});
 $('#pSave').onclick=saveProject;$('#pNew').onclick=newProject;
 $('#pList').onclick=()=>{renderProjList();if(projDlg.showModal)projDlg.showModal();else projDlg.setAttribute('open','')};
