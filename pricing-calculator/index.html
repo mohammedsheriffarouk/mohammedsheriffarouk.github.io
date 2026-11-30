@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة التسعير | Mohamed Sherif</title>
+<meta name="description" content="أداة للمصمم: اختار مجالك وعلّم على نقاط التلامس اللي هتسلّمها للعميل، وهي تسعّرها حسب مستواك وسوقك ووقتك.">
+<link rel="canonical" href="https://mohamed-sherif.com/pricing-calculator/">
+<meta property="og:title" content="حاسبة التسعير | Mohamed Sherif">
+<meta property="og:description" content="سعّر شغلك كمصمم براندينج حسب مستواك وسوقك ووقتك، نقطة تلامس بنقطة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamed-sherif.com/pricing-calculator/">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"حاسبة التسعير | Branding Pricing Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ar","author":{"@type":"Person","name":"Mohamed Sherif","url":"https://mohamed-sherif.com/"}}</script>
+<style>
+:root{--red:#FB2203;--red-text:#D01A00;--black:#000;--ink:#111;--body:#424245;--muted:#6E6E73;--grey:#F5F5F7;--grey-2:#E8E8ED;--line:#D2D2D7;--white:#fff;--on-dark-muted:#A1A1A6;
+--sans:"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;--ease:cubic-bezier(.28,.11,.32,1);
+--col:980px;--wide:min(1260px,calc(100vw - 48px));--sy:120px;--gap:20px;--fs-d:80px;--fs-h:48px;--fs-t:28px;--fs-i:21px}
+@media(max-width:1068px){:root{--col:692px;--sy:100px;--fs-d:64px;--fs-h:40px;--fs-t:24px}}
+@media(max-width:734px){:root{--col:87.5vw;--sy:80px;--gap:16px;--fs-d:48px;--fs-h:32px;--fs-t:21px;--fs-i:19px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:0}
+img{display:block;max-width:100%}a{color:inherit}p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--black);color:#fff;padding:10px 14px;z-index:60}.skip:focus{inset-inline-start:8px}
+.col{width:var(--col);margin-inline:auto}.wide{width:var(--wide);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;height:52px;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .25s var(--ease)}
+.nav.sc{border-bottom-color:var(--line)}
+.nav .in{height:100%;width:var(--wide);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand svg{height:26px;width:auto}
+.brand span{font-family:"Noto Sans",var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}.nav ul a{font-size:13px;text-decoration:none;white-space:nowrap}.nav ul a:hover{color:var(--red-text)}
+.nav .cta{background:var(--black);color:#fff;height:36px;padding:0 16px;border:0;border-radius:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s var(--ease);white-space:nowrap}
+.nav .cta:hover{background:var(--red)}
+.nav .cta.on{background:transparent;color:var(--ink);border:1px solid var(--line);cursor:default}
+@media(max-width:760px){.nav ul{display:none}}
+/* sections */
+section{padding:var(--sy) 0}
+.alt{background:var(--grey)}
+.hd{text-align:center;margin-bottom:56px}
+.eyebrow{font-family:"Noto Sans",var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text);margin:0 0 12px}
+h1,h2{font-weight:300;margin:0}
+h1{font-size:var(--fs-d);line-height:1.25}h2{font-size:var(--fs-h);line-height:1.3}
+h3{font-size:var(--fs-t);line-height:1.4;font-weight:600;margin:0 0 10px}
+.intro{font-size:var(--fs-i);line-height:1.65;color:var(--body);max-width:720px;margin:16px auto 0}
+@media(max-width:734px){.intro br{display:none}}
+.small{font-size:14px;line-height:1.7;color:var(--muted)}
+.grid{display:grid;gap:var(--gap)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:734px){.g3,.g2{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:center}
+/* buttons */
+.btn{appearance:none;border:0;border-radius:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;text-decoration:none;transition:background .25s var(--ease),color .25s var(--ease)}
+.bp{background:var(--red);color:#fff;font-size:19px;font-weight:700;min-height:56px}.bp:hover{background:var(--black)}
+.bd{background:var(--black);color:#fff;font-size:17px;font-weight:600}.bd:hover{background:var(--red)}
+.bl{background:transparent;color:var(--black);border:1px solid var(--black);font-size:17px;font-weight:600}.bl:hover{background:var(--black);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.go{background:none;border:0;padding:0;font:inherit;color:var(--red-text);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}.go:hover{text-decoration:underline}
+.hero{text-align:center;padding:calc(var(--sy) + 20px) 0 var(--sy)}
+.hero .row{justify-content:center;margin-top:32px}
+/* tool */
+.tool{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+@media(max-width:960px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--white);padding:32px}.panel+.panel{margin-top:var(--gap)}
+@media(max-width:734px){.panel{padding:24px 20px}}
+.k{font-family:"Noto Sans",var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.panel h3{font-size:24px;font-weight:600;margin:0 0 6px}
+.panel .lead{color:var(--body);font-size:15px;margin-bottom:24px}
+.field{margin-bottom:24px}.field:last-child{margin-bottom:0}
+.field>label,.flabel{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{appearance:none;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:0;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.opt:hover{border-color:var(--ink)}
+.opt.on{background:var(--black);border-color:var(--black);color:#fff;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:734px){.row2{grid-template-columns:1fr}}
+input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:0;min-height:44px;padding:0 12px;width:100%}
+input:focus{border-color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:0}
+.stepper button{width:44px;height:44px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:20px;cursor:pointer;border-radius:0}
+.stepper button:hover{border-color:var(--ink)}
+.stepper .v{min-width:52px;text-align:center;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+/* fields tabs + touchpoints */
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 4px}
+.tab{appearance:none;border:0;background:none;font:inherit;font-size:15px;color:var(--muted);padding:0 18px;min-height:48px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tab .c{font-size:12px;background:var(--black);color:#fff;min-width:22px;height:22px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.tab .lk{font-family:"Noto Sans",var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;padding:0 6px}
+.tpbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.tp{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer;min-height:64px}
+.tp:hover{background:var(--grey)}
+.tp .box{width:22px;height:22px;border:1.5px solid var(--ink);position:relative;flex:none}
+.tp.on .box{background:var(--black)}
+.tp.on .box::after{content:"";position:absolute;inset-inline-start:6px;top:1px;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tp .t{font-size:16px;font-weight:600;line-height:1.5}
+.tp .m{font-size:13px;color:var(--muted);line-height:1.5}
+.tp .p{text-align:end;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;white-space:nowrap}
+.tp .p small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.tp .stepper button{width:36px;height:36px;font-size:18px}.tp .stepper .v{min-width:36px;font-size:16px}
+@media(max-width:734px){.tp{grid-template-columns:24px minmax(0,1fr) auto}.tp .stepper{grid-column:2/-1;grid-row:2}.tp .p{grid-row:1;grid-column:3}}
+.lockbox{border:1px solid var(--line);padding:32px;text-align:center;margin-top:16px}
+.lockbox h3{margin:0 0 8px}.lockbox p{color:var(--body);margin-bottom:20px}
+.empty{padding:28px 0;color:var(--muted);text-align:center}
+/* result */
+.res{background:var(--black);color:#fff;padding:32px;position:sticky;top:68px}
+@media(max-width:960px){.res{position:static}}
+.res .k{color:var(--on-dark-muted)}
+.res .big{font-size:var(--fs-h);font-weight:300;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums;margin:6px 0 4px;word-break:break-word}
+.res .big .cu{font-size:20px;font-weight:600;margin-inline-end:8px}
+.res .range{color:#fff;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:24px}
+.res .range b{font-weight:600}
+.br{border-top:1px solid #333;padding-top:8px}
+.br .r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;color:#fff;border-bottom:1px solid #333}
+.br .r span:first-child{color:var(--on-dark-muted)}
+.br .r b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br .r.t{border-bottom:0;padding-top:12px;font-size:15px}.br .r.t span:first-child{color:#fff;font-weight:600}
+.tc{margin-top:16px;padding:14px 16px;font-size:14px;line-height:1.7;border:1px solid #333}
+.tc.warn{border-color:var(--red);color:var(--red)}
+.tc b{font-variant-numeric:tabular-nums}
+.res details{border-bottom:1px solid #333;margin-top:16px}.res details:first-of-type{border-top:1px solid #333}
+.res summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.res summary::-webkit-details-marker{display:none}.res summary::after{content:"+";font-weight:300;font-size:24px;color:var(--on-dark-muted)}.res details[open] summary::after{content:"−"}
+.res .lines{padding-bottom:12px}
+.res .lines .r{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;color:var(--on-dark-muted)}.res .lines .r b{color:#fff;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.curs{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.cur{appearance:none;border:1px solid #444;background:transparent;color:#fff;font-family:"Noto Sans",var(--sans);font-size:13px;min-height:40px;padding:0 14px;border-radius:0;cursor:pointer}
+.cur:hover{border-color:#fff}.cur.on{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.fx{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--on-dark-muted)}
+.fx input{width:90px;min-height:40px;background:#111;color:#fff;border:1px solid #444;font-variant-numeric:tabular-nums}
+.res .note{margin-top:20px;padding-top:16px;border-top:1px solid #333;font-size:13px;color:var(--on-dark-muted);line-height:1.8}
+.res .clr{margin-top:16px}
+.res .go{color:#fff;text-decoration:underline}
+/* how / faq */
+.pr{background:var(--white);padding:32px;border:1px solid var(--line)}.alt .pr{border:0}
+.pr .n{font-size:40px;font-weight:300;line-height:1;margin-bottom:16px;color:var(--red-text)}
+details.q{border-bottom:1px solid var(--line)}details.q:first-of-type{border-top:1px solid var(--line)}
+details.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:19px;font-weight:600;min-height:44px}
+details.q summary::-webkit-details-marker{display:none}details.q summary::after{content:"+";font-weight:300;font-size:28px;line-height:1;color:var(--muted)}details.q[open] summary::after{content:"−"}
+details.q p{padding-bottom:20px;color:var(--body)}
+/* footer */
+footer.f{background:var(--black);color:#fff;padding:var(--sy) 0 24px;border-top:1px solid #333}
+footer.f .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:48px;padding-top:24px;border-top:1px solid #333}
+footer.f .cols b{display:block;font-size:12px;font-weight:600;margin-bottom:8px}footer.f .cols a{display:block;color:var(--on-dark-muted);font-size:14px;text-decoration:none;line-height:2.2}footer.f .cols a:hover{color:#fff}
+footer.f .bot{margin-top:40px;font-size:12px;color:var(--on-dark-muted);line-height:1.8}
+@media(max-width:734px){footer.f .cols{grid-template-columns:1fr}}
+/* drawer + dialog */
+.back{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:40}.back.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(520px,94vw);background:var(--white);border-inline-end:1px solid var(--line);transform:translateX(-100%);transition:transform .3s var(--ease);z-index:50;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(100%);inset-inline-start:auto;inset-inline-end:0;border-inline-end:0;border-inline-start:1px solid var(--line)}
+.drawer.open{transform:none}
+.dh{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:24px;font-weight:600;line-height:1.4}.dh p{font-size:13px;color:var(--muted)}
+.x{width:44px;height:44px;border:1px solid var(--line);background:var(--white);font:inherit;font-size:18px;cursor:pointer;border-radius:0;flex:none}.x:hover{border-color:var(--ink)}
+.db{padding:20px 24px;overflow-y:auto;flex:1}
+.df{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:12px}.df .btn{flex:1;min-height:48px;font-size:15px}
+.sg{margin-bottom:32px}.sg h4{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px;letter-spacing:.04em}
+.ir{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ir input{min-height:40px;font-size:14px;padding:0 8px}.ir .lb{flex:1;min-width:80px}.ir .nm{width:76px;flex:none;text-align:center;font-variant-numeric:tabular-nums}
+.ir select{min-height:40px;border:1px solid var(--line);font:inherit;font-size:13px;background:#fff;border-radius:0}
+.ir .dx{width:40px;height:40px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;border-radius:0;color:var(--red-text)}.ir .dx:hover{border-color:var(--red-text)}
+.ir.add{border-bottom:0;margin-top:8px}.ir .ad{min-height:40px;padding:0 14px;border:0;background:var(--black);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}.ir .ad:hover{background:var(--red)}
+.cap{font-size:12px;color:var(--muted);display:flex;gap:6px;padding:4px 0}.cap span:first-child{flex:1}.cap span.nm{width:76px;text-align:center}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.srow input{width:90px;text-align:center;min-height:40px}
+details.fd{border-bottom:1px solid var(--line)}details.fd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
+dialog{border:0;padding:0;max-width:min(480px,92vw);width:100%;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:32px}dialog h3{margin:0 0 8px}dialog p{color:var(--body);font-size:15px;margin-bottom:16px}
+dialog .err{color:var(--red-text);font-size:14px;min-height:1.6em;margin:8px 0 0}
+dialog .row{gap:12px;margin-top:20px}
+.toast{position:fixed;bottom:24px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--black);color:#fff;padding:12px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:70}.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{.nav,.drawer,.back{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">تخطّى للحاسبة</a>
+<header class="nav" id="nav"><div class="in">
+  <a class="brand" href="https://mohamed-sherif.com/" aria-label="Mohamed Sherif"><span id="logoNav"></span><span>Mohamed Sherif</span></a>
+  <ul aria-label="الأقسام"><li><a href="#tool">الحاسبة</a></li><li><a href="#how">إزاي بتحسب</a></li><li><a href="#faq">أسئلة</a></li></ul>
+  <button class="cta" id="licBtn" type="button" hidden>تفعيل النسخة الكاملة</button>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="col">
+  <p class="eyebrow">Pricing Calculator</p>
+  <h1>حاسبة التسعير</h1>
+  <p class="intro">اختار مجالك وعلّم على نقاط التلامس اللي هتسلّمها للعميل. <br>الأداة بتسعّرها حسب مستواك وسوقك ووقتك، وبتنبّهك لو السعر أقل من قيمة ساعاتك.</p>
+  <div class="row"><a class="btn bp" href="#tool">ابدأ التسعير</a><button class="btn bl" type="button" id="openSet">تخصيص الأسعار</button></div>
+</div></section>
+
+<section class="alt" id="tool"><div class="wide">
+  <div class="hd"><h2>سعّر مشروعك</h2><p class="intro">أداة ليك انت كمصمم، مش بتطلع عروض للعميل. <br>الأرقام دي ملكك، وكل رقم فيها تقدر تعدّله.</p></div>
+  <div class="tool">
+    <div>
+      <div class="panel">
+        <p class="k">01 · السياق</p><h3>مستواك وسوقك</h3><p class="lead">الثلاثة دول بيحدّدوا المضاعف الأساسي على كل نقطة تلامس.</p>
+        <div class="field"><label>مستوى خبرتك</label><div class="opts" id="exp" role="group" aria-label="مستوى الخبرة"></div></div>
+        <div class="field"><label>السوق المستهدف</label><div class="opts" id="mk" role="group" aria-label="السوق"></div><p class="hint">السوق بيأثر على القدرة الشرائية المتوقعة للعميل، مش بس العملة.</p></div>
+        <div class="field"><label>حجم العميل / ميزانيته</label><div class="opts" id="cs" role="group" aria-label="حجم العميل"></div></div>
+      </div>
+
+      <div class="panel">
+        <p class="k">02 · وقتك</p><h3>دخلك وسعر ساعتك</h3><p class="lead">بنستخدمه كحد أدنى: لو السعر أقل من وقتك هتتنبّه.</p>
+        <div class="field"><div class="opts" id="incMode" role="group" aria-label="طريقة الحساب"></div></div>
+        <div id="incSal"><div class="row2">
+          <div class="field"><label for="i_sal">راتبك الشهري المستهدف (<span class="ic">EGP</span>)</label><input type="number" id="i_sal" inputmode="decimal"></div>
+          <div class="field"><label for="i_days">أيام الشغل شهريًا</label><input type="number" id="i_days" inputmode="decimal"></div></div>
+          <div class="field"><label for="i_hrs">ساعات الشغل يوميًا</label><input type="number" id="i_hrs" inputmode="decimal"></div></div>
+        <div id="incMan" hidden><div class="field"><label for="i_man">سعر ساعتك مباشرة (<span class="ic">EGP</span>)</label><input type="number" id="i_man" inputmode="decimal"></div></div>
+        <p class="hint" id="hourly"></p>
+      </div>
+
+      <div class="panel">
+        <p class="k">03 · نقاط التلامس</p><h3>اللي هتسلّمه للعميل</h3><p class="lead">اختار المجال، وعلّم على كل نقطة تلامس داخلة في المشروع. اضغط على الصف لتحديده.</p>
+        <div class="tabs" id="tabs" role="tablist" aria-label="المجالات"></div>
+        <div id="tplist"></div>
+      </div>
+
+      <div class="panel">
+        <p class="k">04 · النطاق</p><h3>شروط الشغل</h3><p class="lead">الكونسبتات والتعديلات والاستعجال وحقوق الاستخدام بتعدّل السعر.</p>
+        <div class="row2">
+          <div class="field"><label>عدد الكونسبتات</label><div class="stepper"><button type="button" data-st="concepts" data-d="-1" aria-label="أقل">−</button><div class="v" id="v_concepts">2</div><button type="button" data-st="concepts" data-d="1" aria-label="أكتر">+</button></div></div>
+          <div class="field"><label>جولات التعديل</label><div class="stepper"><button type="button" data-st="revisions" data-d="-1" aria-label="أقل">−</button><div class="v" id="v_revisions">2</div><button type="button" data-st="revisions" data-d="1" aria-label="أكتر">+</button></div></div>
+        </div>
+        <div class="field"><label>مدة التسليم</label><div class="opts" id="tl" role="group" aria-label="مدة التسليم"></div></div>
+        <div class="field"><label>حقوق الاستخدام</label><div class="opts" id="us" role="group" aria-label="حقوق الاستخدام"></div></div>
+        <div class="field"><label for="hrsOv">الساعات المتوقعة (اختياري)</label><input type="number" id="hrsOv" inputmode="decimal" placeholder="تلقائي من نقاط التلامس"><p class="hint" id="hrsAuto"></p></div>
+      </div>
+    </div>
+
+    <aside class="res" aria-live="polite">
+      <p class="k">السعر الموصى به</p>
+      <div class="big" id="rBig"></div>
+      <div class="range" id="rRange"></div>
+      <div class="br" id="rBr"></div>
+      <div id="rTc"></div>
+      <details id="rDet"><summary>تفصيل كل نقطة</summary><div class="lines" id="rLines"></div></details>
+      <div class="curs" id="curs" role="group" aria-label="العملة"></div>
+      <div class="fx" id="fx"></div>
+      <div class="clr"><button class="go" type="button" id="clearSel">امسح كل الاختيارات</button></div>
+      <p class="note">الأرقام تقديرية ومبنية على الإعدادات اللي ظبطتها. القرار النهائي بيرجع لتقييمك لتعقيد المشروع وعلاقتك بالعميل.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="how"><div class="col">
+  <div class="hd"><h2>إزاي بتحسب</h2><p class="intro">منطق بسيط تقدر تشوفه وتعدّله، مفيش صندوق أسود.</p></div>
+  <div class="grid g3">
+    <div class="pr"><div class="n">01</div><h3>نقطة تلامس × سعر</h3><p class="small">كل نقطة ليها سعر أساسي (مستوى متوسط، سوق مصر، عميل صغير) وساعات تقديرية. كمية النقطة بتضرب سعرها.</p></div>
+    <div class="pr"><div class="n">02</div><h3>مضاعفات</h3><p class="small">المستوى × حجم العميل × السوق × المدة × الحقوق. بالإضافة لتعديل الكونسبتات وجولات المراجعة الزايدة.</p></div>
+    <div class="pr"><div class="n">03</div><h3>وقتك الأول</h3><p class="small">الساعات × سعر ساعتك بيطلّع حد أدنى. لو السعر الموصى به أقل منه، الأداة بتقولك بكام.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="col">
+  <div class="hd"><h2>أسئلة</h2><p class="intro">الإجابات المختصرة قبل ما تبدأ.</p></div>
+  <details class="q"><summary>الأرقام الافتراضية جاية منين؟</summary><p>هي نقطة بداية مبنية على منطق Brand Craft Program، مش أسعار سوق مؤكدة من مصدر خارجي. المفروض تظبطها من «تخصيص الأسعار» حسب شغلك وسوقك قبل ما تعتمد عليها.</p></details>
+  <details class="q"><summary>بتطلع عرض سعر للعميل؟</summary><p>لا. الأداة ليك انت كمصمم عشان تسعّر شغلك وتفهم رقمك. مفيش تصدير ولا ملف يتبعت للعميل.</p></details>
+  <details class="q"><summary>شغلي بيتحفظ فين؟</summary><p>على جهازك في المتصفح بس. الإعدادات والاختيارات والمفتاح كلهم بيتخزّنوا هناك، ومبنبعتش بياناتك لأي حد.</p></details>
+  <details class="q" id="faqFree"><summary>إيه الفرق بين النسخة المجانية والكاملة؟</summary><p id="faqFreeTxt"></p></details>
+</div></section>
+</main>
+
+<footer class="f"><div class="col">
+  <h2 style="font-size:var(--fs-h)">Pricing Calculator</h2>
+  <div class="cols">
+    <div><b>الأداة</b><a href="#tool">الحاسبة</a><a href="#how">إزاي بتحسب</a><a href="#faq">أسئلة</a></div>
+    <div><b>الموقع</b><a href="https://mohamed-sherif.com/">mohamed-sherif.com</a><a href="https://mohamed-sherif.com/digital-products/">المنتجات الرقمية</a></div>
+    <div><b>Elsewhere</b><a href="https://www.behance.net/MohamedSherifco" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/mohamedsherif.co/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/mohamed-sherif-611483202/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/mrMohamedSherif" target="_blank" rel="noopener">Facebook</a><a href="https://indd.adobe.com/view/7b41fda5-06d5-430d-9df3-cd05b6c73fb2" target="_blank" rel="noopener">Portfolio</a></div>
+  </div>
+  <p class="bot">© <span id="yr"></span> Mohamed Sherif · Original Content. صُممت وبُنيت هذه الأداة بواسطة Mohamed Sherif، وأي إعادة استخدام أو توزيع بدون إذن ممنوع.</p>
+</div></footer>
+
+<div class="back" id="back"></div>
+<aside class="drawer" id="drawer" aria-label="تخصيص الأسعار" aria-hidden="true">
+  <div class="dh"><div><h2>تخصيص الأسعار</h2><p>عدّل أي رقم: الأسعار الأساسية، المضاعفات، ونقاط التلامس.</p></div><button class="x" id="closeSet" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="db" id="setBody"></div>
+  <div class="df"><button class="btn bl" id="resetCfg" type="button">استرجاع الأصل</button><button class="btn bd" id="doneSet" type="button">تمام</button></div>
+</aside>
+
+<dialog id="licDlg" aria-labelledby="licT"><div class="in">
+  <h3 id="licT">تفعيل النسخة الكاملة</h3>
+  <p>اكتب مفتاح الترخيص اللي وصلك بعد الشراء. بيفتح كل المجالات ونقاط التلامس.</p>
+  <label class="flabel" for="licKey">مفتاح الترخيص</label>
+  <input type="text" id="licKey" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX-XXXX-XXXX" style="text-align:left;font-family:'Noto Sans',var(--sans)">
+  <p class="err" id="licErr" role="alert"></p>
+  <div class="row"><button class="btn bd" id="licGo" type="button">فعّل</button><a class="go" id="licBuy" href="#" target="_blank" rel="noopener" hidden>اشترِ المفتاح</a><button class="go" id="licX" type="button" style="margin-inline-start:auto">إلغاء</button></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*GATE-START*/
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"","PRICE":"","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30"};
+/*GATE-END*/
+
+/*DATA-START*/
+const FIELDS=[{"id":"identity","label":"الهوية البصرية"},{"id":"strategy","label":"الاستراتيجية والتسمية"},{"id":"stationery","label":"المطبوعات المكتبية"},{"id":"social","label":"السوشيال ميديا"},{"id":"packaging","label":"التغليف"},{"id":"signage","label":"اللافتات والبيئة"},{"id":"collateral","label":"المطبوعات التسويقية"},{"id":"digital","label":"الويب والديجيتال"},{"id":"motion","label":"الموشن"}];
+const TOUCHPOINTS=[{"id":"id_logo","field":"identity","label":"الشعار الأساسي (3 اتجاهات مبدئية)","base":220,"hours":12},{"id":"id_submark","field":"identity","label":"الشعار الثانوي والعلامة المختصرة","base":70,"hours":4},{"id":"id_variants","field":"identity","label":"نسخ الشعار (ملوّن، أبيض، أسود، أفقي، رأسي)","base":60,"hours":3},{"id":"id_appicon","field":"identity","label":"أيقونة التطبيق وFavicon","base":40,"hours":2},{"id":"id_palette","field":"identity","label":"لوحة الألوان","base":70,"hours":3},{"id":"id_type","field":"identity","label":"نظام الخطوط (عربي ولاتيني)","base":80,"hours":4},{"id":"id_graphic","field":"identity","label":"العناصر الجرافيكية والأنماط (Patterns)","base":120,"hours":7},{"id":"id_icons","field":"identity","label":"أسلوب الأيقونات","base":90,"hours":5},{"id":"id_photo","field":"identity","label":"اتجاه التصوير والصور","base":60,"hours":3},{"id":"id_guide","field":"identity","label":"دليل استخدام الهوية (Brand Guidelines PDF)","base":400,"hours":15}];
+/*DATA-END*/
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY_CFG='ms-pricing-config-v2',KEY_STATE='ms-pricing-state-v2',KEY_LIC='ms-pricing-license-v1',KEY_DEV='ms-pricing-device';
+const CURRENCIES=['EGP','SAR','AED','OMR','USD'];
+const MARK='<polygon fill="{c}" points="22.32 0 43.21 20.96 25.76 40.32 22.32 0"/><polygon fill="{c}" points="43.21 50.68 43.21 .09 62.12 19.04 62.12 39.75 73.11 50.68 43.21 50.68"/><polygon fill="{c}" points="21.55 50.69 0 50.69 0 40.93 18.91 19.93 21.55 50.69"/>';
+const REG='M3.52,28.89c-.64,0-1.23-.15-1.77-.46-.54-.31-.96-.73-1.28-1.28-.32-.54-.47-1.15-.47-1.81s.16-1.26.47-1.8c.31-.54.74-.96,1.28-1.28.54-.31,1.13-.47,1.77-.47s1.24.16,1.78.47c.53.31.95.74,1.27,1.29.31.54.47,1.14.47,1.79s-.16,1.27-.47,1.81c-.31.54-.74.97-1.27,1.28-.53.31-1.12.46-1.78.46ZM3.52,28.12c.53,0,.99-.12,1.39-.35s.72-.56.95-.99c.23-.42.35-.9.35-1.44s-.12-1.01-.35-1.43c-.23-.42-.55-.74-.95-.98s-.86-.35-1.39-.35-.98.12-1.38.35c-.41.23-.72.56-.95.98-.23.42-.34.9-.34,1.43s.12,1,.35,1.42c.23.42.55.76.95,1s.86.36,1.37.36ZM2.28,26.94v-3.22h1.46c.33,0,.6.09.81.28.21.19.31.43.31.73,0,.19-.05.37-.15.53-.1.16-.25.29-.43.38l.75,1.3h-.87l-.62-1.15h-.45v1.15h-.81ZM3.58,24.35h-.5v.87h.48c.32,0,.48-.15.48-.45,0-.14-.04-.24-.12-.32-.08-.07-.19-.11-.34-.11Z';
+const logoSVG=(ink,red)=>`<svg viewBox="0 0 73.11 50.69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="${ink}" d="${REG}"/><g>${MARK.replace(/\{c\}/g,red)}</g></svg>`;
+
+/* ---------- config ---------- */
+const DEFAULTS={
+ experience:[{id:'junior',label:'مبتدئ (0-2 سنة)',mult:0.6},{id:'mid',label:'متوسط (2-4 سنة)',mult:1.0},{id:'senior',label:'محترف (4-7 سنين)',mult:1.6},{id:'expert',label:'خبير (+7 سنين)',mult:2.5}],
+ clientSize:[{id:'personal',label:'مشروع شخصي / ستارت أب',mult:0.7},{id:'small',label:'شركة صغيرة',mult:1.0},{id:'medium',label:'شركة متوسطة',mult:1.5},{id:'corp',label:'شركة كبرى / مؤسسة',mult:2.5}],
+ market:[{id:'egypt',label:'مصر',mult:1.0,defaultCur:'EGP'},{id:'gulf',label:'الخليج (السعودية / الإمارات / عمان / اليمن)',mult:1.8,defaultCur:'SAR'},{id:'intl',label:'دولي',mult:2.2,defaultCur:'USD'}],
+ timeline:[{id:'extended',label:'مرن (بدون استعجال)',mult:0.9},{id:'standard',label:'قياسي',mult:1.0},{id:'rush',label:'مستعجل',mult:1.25},{id:'superrush',label:'مستعجل جدًا (48-72 ساعة)',mult:1.5}],
+ usage:[{id:'small',label:'استخدام تجاري محدود',mult:1.0},{id:'full',label:'حقوق تجارية كاملة',mult:1.3},{id:'buyout',label:'تنازل كامل عن الحقوق',mult:1.8}],
+ formula:{conceptStepPct:12,conceptSoloDiscountPct:10,revisionStepPct:8,rangeMinPct:85,rangeMaxPct:120},
+ fx:{EGP:49,SAR:3.75,AED:3.67,OMR:0.385},
+ income:{mode:'salary',currency:'EGP',monthlySalary:30000,workDaysPerMonth:22,workHoursPerDay:6,manualHourly:150},
+ tpEdits:{},tpCustom:[],fieldEdits:{},fieldsCustom:[]
+};
+let CONFIG=clone(DEFAULTS);
+function mergeConfig(saved){
+ const m=clone(DEFAULTS); if(!saved) return m;
+ ['experience','clientSize','market','timeline','usage','tpCustom','fieldsCustom'].forEach(g=>{if(Array.isArray(saved[g])&&(saved[g].length||g==='tpCustom'||g==='fieldsCustom'))m[g]=saved[g]});
+ ['formula','fx','income','tpEdits','fieldEdits'].forEach(g=>{if(saved[g]&&typeof saved[g]==='object')m[g]=Object.assign({},m[g],saved[g])});
+ return m;
+}
+CONFIG=mergeConfig(store.get(KEY_CFG));
+const persistCfg=()=>store.set(KEY_CFG,CONFIG);
+
+let state=Object.assign({exp:'mid',cs:'small',mk:'egypt',tl:'standard',us:'small',concepts:2,revisions:2,currency:'EGP',field:'identity',sel:{},hoursOv:null},store.get(KEY_STATE)||{});
+const persistState=()=>store.set(KEY_STATE,state);
+
+/* ---------- license ---------- */
+let PAID=null;
+const lic=()=>store.get(KEY_LIC);
+function deviceId(){let d=store.get(KEY_DEV);if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());store.set(KEY_DEV,d)}return d}
+function loadLicense(){const l=lic();PAID=(l&&l.payload&&Array.isArray(l.payload.touchpoints))?l.payload:null}
+const unlocked=()=>GATE.FULL||!!PAID;
+const isLockedField=id=>!GATE.FULL&&!PAID&&!GATE.FREE_FIELDS.includes(id);
+async function callWorker(path,body){
+ if(!GATE.WORKER_URL) return {ok:false,status:0,json:{error:'not_configured'}};
+ try{const r=await fetch(GATE.WORKER_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,json:j}}
+ catch(e){return {ok:false,status:0,json:{error:'network'}}}
+}
+const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح وصل لأقصى عدد أجهزة ('+GATE.DEVICES+'). كلّمني لو محتاج تصفّر الأجهزة.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'اكتب المفتاح الأول.'};
+async function activate(key){
+ const r=await callWorker('/activate',{key,device:deviceId()});
+ if(!r.ok) return {ok:false,error:LIC_ERR[r.json.error]||'حصلت مشكلة. جرّب تاني.'};
+ store.set(KEY_LIC,{key,payload:r.json.payload,v:r.json.v,checked:Date.now()});loadLicense();return {ok:true};
+}
+async function revalidate(){
+ const l=lic(); if(!l||GATE.FULL) return;
+ if(Date.now()-(l.checked||0)<GATE.REVALIDATE_DAYS*864e5) return;
+ const r=await callWorker('/verify',{key:l.key,device:deviceId(),have:l.v});
+ if(r.status===0) return; /* offline: keep working */
+ if(r.ok){const n={key:l.key,payload:r.json.payload||l.payload,v:r.json.v||l.v,checked:Date.now()};store.set(KEY_LIC,n);loadLicense();renderAll()}
+ else if(r.status===403||r.status===404||r.status===409){store.del(KEY_LIC);PAID=null;renderAll();toast('المفتاح مبقاش صالح. رجعت للنسخة المجانية.')}
+}
+
+/* ---------- derived data ---------- */
+function allFields(){
+ const out=FIELDS.map(f=>({id:f.id,label:(CONFIG.fieldEdits[f.id]&&CONFIG.fieldEdits[f.id].label)||f.label,locked:isLockedField(f.id)}));
+ CONFIG.fieldsCustom.forEach(f=>out.push({id:f.id,label:f.label,locked:false,custom:true}));
+ return out;
+}
+function allTP(){
+ const base=TOUCHPOINTS.concat(PAID?PAID.touchpoints:[]),out=[];
+ base.forEach(t=>{const e=CONFIG.tpEdits[t.id]||{};if(e.deleted)return;out.push(Object.assign({},t,e))});
+ CONFIG.tpCustom.forEach(t=>out.push(t));
+ return out;
+}
+const pick=(arr,id)=>arr.find(x=>x.id===id)||arr[0];
+const rate=c=>c==='USD'?1:(CONFIG.fx[c]||1);
+const fmt=(n,c)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:(c||state.currency)==='OMR'?2:0});
+function hourlyUSD(){
+ const i=CONFIG.income;let h=i.mode==='manual'?(i.manualHourly||0):(i.monthlySalary||0)/((i.workDaysPerMonth||1)*(i.workHoursPerDay||1));
+ return h/rate(i.currency);
+}
+function compute(){
+ const exp=pick(CONFIG.experience,state.exp),cs=pick(CONFIG.clientSize,state.cs),mk=pick(CONFIG.market,state.mk),tl=pick(CONFIG.timeline,state.tl),us=pick(CONFIG.usage,state.us),f=CONFIG.formula;
+ const sel=allTP().filter(t=>state.sel[t.id]>0);
+ const sub=sel.reduce((a,t)=>a+t.base*state.sel[t.id],0);
+ let cp=0;if(state.concepts>2)cp=f.conceptStepPct/100*(state.concepts-2);else if(state.concepts===1)cp=-f.conceptSoloDiscountPct/100;
+ const rp=state.revisions>2?f.revisionStepPct/100*(state.revisions-2):0;
+ const F=Math.max(.1,1+cp+rp),M=exp.mult*cs.mult*mk.mult*tl.mult*us.mult;
+ const autoHours=sel.reduce((a,t)=>a+(t.hours||0)*state.sel[t.id],0);
+ const hours=state.hoursOv>0?state.hoursOv:autoHours;
+ const fields=allFields().map(fl=>{const s=sel.filter(t=>t.field===fl.id);return {id:fl.id,label:fl.label,count:s.length,usd:s.reduce((a,t)=>a+t.base*state.sel[t.id],0)*F*M}}).filter(x=>x.count);
+ return {sel,sub,F,M,cp,rp,total:sub*F*M,autoHours,hours,fields};
+}
+
+/* ---------- render ---------- */
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function opts(el,items,key,after){
+ const c=$(el);c.innerHTML=items.map(i=>`<button type="button" class="opt${state[key]===i.id?' on':''}" data-id="${esc(i.id)}" aria-pressed="${state[key]===i.id}">${esc(i.label)}</button>`).join('');
+ c.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;state[key]=b.dataset.id;if(after)after(b.dataset.id);persistState();renderAll()};
+}
+function renderContext(){
+ opts('#exp',CONFIG.experience,'exp');
+ opts('#mk',CONFIG.market,'mk',id=>{const m=pick(CONFIG.market,id);if(m&&m.defaultCur)state.currency=m.defaultCur});
+ opts('#cs',CONFIG.clientSize,'cs');opts('#tl',CONFIG.timeline,'tl');opts('#us',CONFIG.usage,'us');
+ $('#v_concepts').textContent=state.concepts;$('#v_revisions').textContent=state.revisions;
+}
+function renderIncome(){
+ const i=CONFIG.income;
+ $('#incMode').innerHTML=[['salary','احسبه من راتبي'],['manual','هحدد سعر الساعة مباشرة']].map(([id,l])=>`<button type="button" class="opt${i.mode===id?' on':''}" data-id="${id}">${l}</button>`).join('');
+ $('#incMode').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;i.mode=b.dataset.id;persistCfg();renderIncome();renderResult()};
+ $('#incSal').hidden=i.mode!=='salary';$('#incMan').hidden=i.mode!=='manual';
+ document.querySelectorAll('.ic').forEach(e=>e.textContent=i.currency);
+ [['#i_sal','monthlySalary'],['#i_days','workDaysPerMonth'],['#i_hrs','workHoursPerDay'],['#i_man','manualHourly']].forEach(([s,k])=>{
+  const el=$(s);el.value=i[k];
+  el.oninput=()=>{const v=parseFloat(el.value);if(!isNaN(v))i[k]=v;i.currency=state.currency;hourlyHint();renderResult()};
+  el.onchange=()=>persistCfg();
+ });
+ hourlyHint();
+}
+function hourlyHint(){$('#hourly').textContent=`سعر ساعتك التقريبي: ${state.currency} ${fmt(hourlyUSD()*rate(state.currency))} / ساعة`}
+function tpPrice(t,q,r){return t.base*q*r.F*r.M*rate(state.currency)}
+function renderTabs(){
+ const fs=allFields();if(!fs.find(f=>f.id===state.field))state.field=fs[0].id;
+ const tps=allTP();
+ $('#tabs').innerHTML=fs.map(f=>{const n=tps.filter(t=>t.field===f.id&&state.sel[t.id]>0).length;
+  return `<button type="button" role="tab" class="tab${f.id===state.field?' on':''}" data-id="${esc(f.id)}" aria-selected="${f.id===state.field}">${esc(f.label)}${n?`<span class="c">${n}</span>`:''}${f.locked?'<span class="lk">مدفوع</span>':''}</button>`}).join('');
+ $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;state.field=b.dataset.id;persistState();renderTabs();renderList()};
+}
+function renderList(){
+ const f=allFields().find(x=>x.id===state.field),box=$('#tplist');
+ if(f.locked){
+  box.innerHTML=`<div class="lockbox"><h3>${esc(f.label)} في النسخة الكاملة</h3><p>النسخة المجانية فيها مجال ${esc(allFields().filter(x=>!x.locked).map(x=>x.label).join('، '))} كامل بكل نقاط التلامس. فعّل المفتاح لفتح باقي المجالات.</p><button type="button" class="btn bp" data-act="lic">${GATE.WORKER_URL?'فعّل المفتاح':'النسخة الكاملة'}</button></div>`;return;
+ }
+ const r=compute(),list=allTP().filter(t=>t.field===f.id);
+ const bar=`<div class="tpbar"><span class="small">${list.length} نقطة تلامس</span><span><button type="button" class="go" data-act="all">حدد الكل</button> <span class="small">·</span> <button type="button" class="go" data-act="none">امسح</button></span></div>`;
+ if(!list.length){box.innerHTML=bar+`<p class="empty">المجال ده فاضي. ضيف نقطة تلامس من «تخصيص الأسعار».</p>`;return}
+ box.innerHTML=bar+list.map(t=>{const q=state.sel[t.id]||0,on=q>0;
+  return `<div class="tp${on?' on':''}" role="checkbox" aria-checked="${on}" tabindex="0" data-id="${esc(t.id)}"><span class="box"></span>
+   <div><div class="t">${esc(t.label)}</div><div class="m">${t.hours?`≈ ${t.hours} ساعة${t.unit?' لكل '+esc(t.unit):''}`:(t.unit?'لكل '+esc(t.unit):'')}</div></div>
+   ${on&&t.unit!==undefined||on&&(t.qty>1)?`<div class="stepper" data-st="q"><button type="button" data-q="-1" aria-label="أقل">−</button><div class="v">${q}</div><button type="button" data-q="1" aria-label="أكتر">+</button></div>`:'<span></span>'}
+   <div class="p">${state.currency} ${fmt(tpPrice(t,on?q:1,r))}${on&&q>1?`<small>${q} × ${fmt(tpPrice(t,1,r))}</small>`:''}</div></div>`}).join('');
+}
+const defQty=t=>t.qty||1;
+function toggleTP(id,q){const t=allTP().find(x=>x.id===id);if(!t)return;if(q===undefined)q=state.sel[id]?0:defQty(t);if(q<=0)delete state.sel[id];else state.sel[id]=Math.min(99,q);persistState();renderTabs();renderList();renderResult()}
+$('#tplist').addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');
+ if(a){const act=a.dataset.act;if(act==='lic'){openLic();return}
+  const ids=allTP().filter(t=>t.field===state.field);ids.forEach(t=>{if(act==='all'&&!state.sel[t.id])state.sel[t.id]=defQty(t);if(act==='none')delete state.sel[t.id]});persistState();renderTabs();renderList();renderResult();return}
+ const qb=e.target.closest('[data-q]');const row=e.target.closest('.tp');if(!row)return;
+ if(qb){e.stopPropagation();toggleTP(row.dataset.id,(state.sel[row.dataset.id]||1)+parseInt(qb.dataset.q));return}
+ if(e.target.closest('.stepper'))return;
+ toggleTP(row.dataset.id);
+});
+$('#tplist').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('tp')){e.preventDefault();toggleTP(e.target.dataset.id)}});
+
+function renderResult(){
+ const r=compute(),c=state.currency,rt=rate(c),f=CONFIG.formula,total=r.total*rt;
+ $('#rBig').innerHTML=r.sel.length?`<span class="cu">${c}</span>${fmt(total)}`:`<span class="cu">${c}</span>0`;
+ $('#rRange').innerHTML=r.sel.length?`من <b>${c} ${fmt(total*f.rangeMinPct/100)}</b> إلى <b>${c} ${fmt(total*f.rangeMaxPct/100)}</b>`:'علّم على نقطة تلامس واحدة على الأقل.';
+ const mult=[pick(CONFIG.experience,state.exp),pick(CONFIG.clientSize,state.cs),pick(CONFIG.market,state.mk),pick(CONFIG.timeline,state.tl),pick(CONFIG.usage,state.us)];
+ const adj=(r.F-1)*100;
+ $('#rBr').innerHTML=r.sel.length?r.fields.map(x=>`<div class="r"><span>${esc(x.label)} (${x.count})</span><b>${c} ${fmt(x.usd*rt)}</b></div>`).join('')
+  +`<div class="r"><span>المضاعف: مستوى × عميل × سوق × مدة × حقوق</span><b>×${r.M.toFixed(2)}</b></div>`
+  +(adj?`<div class="r"><span>تعديل الكونسبتات والمراجعات</span><b>${adj>0?'+':''}${Math.round(adj)}%</b></div>`:'')
+  +`<div class="r t"><span>الإجمالي</span><b>${c} ${fmt(total)}</b></div>`:'';
+ const h=hourlyUSD(),floor=h*r.hours*rt;
+ $('#rTc').innerHTML=(r.sel.length&&floor>0)?(r.total>=h*r.hours
+  ?`<div class="tc">السعر بيغطي وقتك: ${fmt(r.hours)} ساعة × ${c} ${fmt(h*rt)} = <b>${c} ${fmt(floor)}</b> كحد أدنى.</div>`
+  :`<div class="tc warn">السعر أقل من قيمة وقتك بـ <b>${c} ${fmt(floor-total)}</b>. الحد الأدنى بناءً على وقتك: <b>${c} ${fmt(floor)}</b>.</div>`):'';
+ $('#hrsAuto').textContent=r.sel.length?`الساعات التلقائية من اللي اخترته: ${fmt(r.autoHours)} ساعة`:'';
+ $('#rDet').hidden=!r.sel.length;
+ $('#rLines').innerHTML=r.sel.map(t=>`<div class="r"><span>${esc(t.label)}${state.sel[t.id]>1?' × '+state.sel[t.id]:''}</span><b>${fmt(tpPrice(t,state.sel[t.id],r))}</b></div>`).join('');
+ $('#curs').innerHTML=CURRENCIES.map(x=>`<button type="button" class="cur${x===c?' on':''}" data-c="${x}" aria-pressed="${x===c}">${x}</button>`).join('');
+ $('#fx').innerHTML=`<span>سعر الصرف مقابل الدولار (${c}):</span><input type="number" id="fxIn" step="0.01" value="${c==='USD'?1:CONFIG.fx[c]}" ${c==='USD'?'disabled':''} aria-label="سعر الصرف">`;
+ const fi=$('#fxIn');fi.oninput=()=>{const v=parseFloat(fi.value);if(!isNaN(v)&&v>0){CONFIG.fx[c]=v;persistCfg();hourlyHint();renderResultNumbers()}};
+ hourlyHint();
+}
+let _rn=0;function renderResultNumbers(){const fi=$('#fxIn');const v=fi&&fi.value;renderResult();const n=$('#fxIn');if(n&&v!==undefined){n.value=v;n.focus()}}
+$('#curs').addEventListener('click',e=>{const b=e.target.closest('.cur');if(!b)return;state.currency=b.dataset.c;persistState();renderAll()});
+
+function renderAll(){
+ renderContext();renderIncome();renderTabs();renderList();renderResult();
+ const lb=$('#licBtn');
+ if(GATE.FULL){lb.hidden=true}else{lb.hidden=false;lb.textContent=PAID?'النسخة الكاملة مفعّلة':'تفعيل النسخة الكاملة';lb.classList.toggle('on',!!PAID)}
+ const free=allFields().filter(f=>!isLockedField(f.id)||GATE.FULL).map(f=>f.label);
+ $('#faqFree').hidden=GATE.FULL;
+ $('#faqFreeTxt').textContent=`النسخة المجانية فيها مجال ${(GATE.FREE_FIELDS.map(id=>(FIELDS.find(f=>f.id===id)||{}).label).filter(Boolean).join('، '))} كامل بكل نقاط التلامس، مع المستوى والسوق ووقتك. النسخة الكاملة بتفتح باقي المجالات ونقاط التلامس${GATE.PRICE?' بـ '+GATE.PRICE:''}، وبتشتغل على لحد ${GATE.DEVICES} أجهزة بنفس المفتاح.`;
+}
+
+/* ---------- steppers + misc ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-st="concepts"],[data-st="revisions"]');if(!b)return;
+ const k=b.dataset.st,d=parseInt(b.dataset.d);state[k]=Math.max(k==='concepts'?1:0,Math.min(k==='concepts'?8:6,state[k]+d));persistState();renderContext();renderList();renderResult();
+});
+$('#hrsOv').value=state.hoursOv||'';
+$('#hrsOv').oninput=e=>{const v=parseFloat(e.target.value);state.hoursOv=v>0?v:null;persistState();renderResult()};
+$('#clearSel').onclick=()=>{state.sel={};persistState();renderTabs();renderList();renderResult()};
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>4),{passive:true});
+
+/* ---------- license dialog ---------- */
+const dlg=$('#licDlg');
+function openLic(){
+ if(PAID){toast('النسخة الكاملة مفعّلة على الجهاز ده.');return}
+ $('#licErr').textContent='';$('#licKey').value='';
+ const b=$('#licBuy');if(GATE.BUY_URL){b.href=GATE.BUY_URL;b.hidden=false;b.textContent='اشترِ المفتاح'+(GATE.PRICE?' · '+GATE.PRICE:'')}else b.hidden=true;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+ $('#licKey').focus();
+}
+$('#licBtn').onclick=openLic;
+$('#licX').onclick=()=>dlg.close();
+$('#licGo').onclick=async()=>{
+ const key=$('#licKey').value.trim().toUpperCase();if(!key){$('#licErr').textContent=LIC_ERR.bad_request;return}
+ const g=$('#licGo');g.disabled=true;g.textContent='بتحقق…';
+ const r=await activate(key);g.disabled=false;g.textContent='فعّل';
+ if(!r.ok){$('#licErr').textContent=r.error;return}
+ dlg.close();renderAll();toast('اتفعّلت النسخة الكاملة.');
+};
+$('#licKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#licGo').click()});
+
+/* ---------- settings drawer ---------- */
+const drawer=$('#drawer'),back=$('#back');
+function openSet(){renderSettings();drawer.classList.add('open');back.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#closeSet').focus()}
+function closeSet(){drawer.classList.remove('open');back.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+$('#openSet').onclick=openSet;$('#closeSet').onclick=closeSet;$('#doneSet').onclick=()=>{persistCfg();closeSet();renderAll()};back.onclick=closeSet;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeSet()});
+$('#resetCfg').onclick=()=>{if(!confirm('ترجّع كل الإعدادات (الأسعار والمضاعفات ونقاط التلامس اللي ضفتها) للأصل؟'))return;CONFIG=clone(DEFAULTS);persistCfg();renderSettings();renderAll();toast('اترجّعت الإعدادات الأصلية.')};
+const GROUPS=[['experience','مضاعف مستوى الخبرة'],['clientSize','مضاعف حجم العميل'],['market','مضاعف السوق والعملة الافتراضية'],['timeline','مضاعف مدة التسليم'],['usage','مضاعف حقوق الاستخدام']];
+function groupEditor(g){
+ const items=CONFIG[g],mk=g==='market';
+ return `<div class="cap"><span>الاسم</span><span class="nm">مضاعف</span>${mk?'<span style="width:76px;text-align:center">عملة</span>':''}<span style="width:40px"></span></div>`+items.map(i=>
+  `<div class="ir"><input class="lb" type="text" data-g="${g}" data-id="${esc(i.id)}" data-k="label" value="${esc(i.label)}" aria-label="الاسم"><input class="nm" type="number" step="0.05" data-g="${g}" data-id="${esc(i.id)}" data-k="mult" value="${i.mult}" aria-label="مضاعف">${mk?`<select data-g="${g}" data-id="${esc(i.id)}" data-k="defaultCur" aria-label="العملة">${CURRENCIES.map(c=>`<option${i.defaultCur===c?' selected':''}>${c}</option>`).join('')}</select>`:''}<button class="dx" type="button" data-del-g="${g}" data-id="${esc(i.id)}" aria-label="حذف">✕</button></div>`).join('')
+  +`<div class="ir add"><input class="lb" type="text" id="n_${g}_l" placeholder="اسم جديد"><input class="nm" type="number" step="0.05" id="n_${g}_m" placeholder="1.0"><button class="ad" type="button" data-add-g="${g}">+ إضافة</button></div>`;
+}
+function tpEditor(){
+ const tps=allTP();
+ return allFields().filter(f=>!f.locked).map(f=>{
+  const list=tps.filter(t=>t.field===f.id);
+  return `<details class="fd"${f.id===state.field?' open':''}><summary>${esc(f.label)} (${list.length})</summary>
+   <div class="ir"><input class="lb" type="text" data-fl="${esc(f.id)}" value="${esc(f.label)}" aria-label="اسم المجال">${f.custom?`<button class="dx" type="button" data-del-field="${esc(f.id)}" aria-label="حذف المجال">✕</button>`:''}</div>
+   <div class="cap"><span>نقطة التلامس</span><span class="nm">USD</span><span class="nm">ساعات</span><span style="width:40px"></span></div>
+   ${list.map(t=>`<div class="ir"><input class="lb" type="text" data-tp="${esc(t.id)}" data-k="label" value="${esc(t.label)}" aria-label="الاسم"><input class="nm" type="number" step="5" data-tp="${esc(t.id)}" data-k="base" value="${t.base}" aria-label="السعر"><input class="nm" type="number" step="0.5" data-tp="${esc(t.id)}" data-k="hours" value="${t.hours||0}" aria-label="ساعات"><button class="dx" type="button" data-del-tp="${esc(t.id)}" aria-label="حذف">✕</button></div>`).join('')}
+   <div class="ir add"><input class="lb" type="text" id="nt_${esc(f.id)}_l" placeholder="نقطة تلامس جديدة"><input class="nm" type="number" id="nt_${esc(f.id)}_b" placeholder="USD"><input class="nm" type="number" step="0.5" id="nt_${esc(f.id)}_h" placeholder="ساعات"><button class="ad" type="button" data-add-tp="${esc(f.id)}">+ إضافة</button></div></details>`}).join('')
+  +`<div class="ir add"><input class="lb" type="text" id="nf_l" placeholder="مجال جديد (مثلاً: كتب ومطبوعات)"><button class="ad" type="button" id="addField">+ مجال</button></div>`;
+}
+function renderSettings(){
+ const f=CONFIG.formula;
+ $('#setBody').innerHTML=`<div class="sg"><h4>نقاط التلامس (السعر بالدولار لمستوى متوسط + سوق مصر + عميل صغير)</h4>${tpEditor()}</div>`
+ +GROUPS.map(([g,t])=>`<div class="sg"><h4>${t}</h4>${groupEditor(g)}</div>`).join('')
+ +`<div class="sg"><h4>منطق الحساب</h4>${[['conceptStepPct','زيادة % لكل كونسبت بعد أول 2'],['conceptSoloDiscountPct','خصم % لو كونسبت واحد'],['revisionStepPct','زيادة % لكل جولة تعديل بعد أول 2'],['rangeMinPct','حد أدنى للرينج %'],['rangeMaxPct','حد أقصى للرينج %']].map(([k,l])=>`<div class="srow"><span>${l}</span><input type="number" data-f="${k}" value="${f[k]}"></div>`).join('')}</div>`
+ +`<div class="sg"><h4>أسعار الصرف (مقابل 1 دولار)</h4>${CURRENCIES.filter(c=>c!=='USD').map(c=>`<div class="srow"><span>${c}</span><input type="number" step="0.01" data-fx="${c}" value="${CONFIG.fx[c]}"></div>`).join('')}</div>`;
+}
+const sb=$('#setBody');
+sb.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.g){const it=CONFIG[d.g].find(x=>x.id===d.id);if(!it)return;if(d.k==='mult'){const v=parseFloat(t.value);if(!isNaN(v))it.mult=v}else it[d.k]=t.value}
+ else if(d.tp){const id=d.tp,custom=CONFIG.tpCustom.find(x=>x.id===id);const tgt=custom||(CONFIG.tpEdits[id]=CONFIG.tpEdits[id]||{});if(d.k==='label')tgt.label=t.value;else{const v=parseFloat(t.value);if(!isNaN(v))tgt[d.k]=v}}
+ else if(d.fl){const c=CONFIG.fieldsCustom.find(x=>x.id===d.fl);if(c)c.label=t.value;else CONFIG.fieldEdits[d.fl]={label:t.value}}
+ else if(d.f){const v=parseFloat(t.value);if(!isNaN(v))CONFIG.formula[d.f]=v}
+ else if(d.fx){const v=parseFloat(t.value);if(!isNaN(v)&&v>0)CONFIG.fx[d.fx]=v}
+ else return;
+ persistCfg();renderResult();
+});
+sb.addEventListener('change',e=>{persistCfg();if(e.target.dataset.k==='defaultCur'||e.target.dataset.g){/* no rerender needed */}renderTabs();renderList();renderResult()});
+sb.addEventListener('click',e=>{
+ const d=e.target.closest('button');if(!d)return;const s=d.dataset;
+ if(s.delG){if(CONFIG[s.delG].length<=1)return toast('لازم يفضل عنصر واحد على الأقل.');CONFIG[s.delG]=CONFIG[s.delG].filter(x=>x.id!==s.id);const key={experience:'exp',clientSize:'cs',market:'mk',timeline:'tl',usage:'us'}[s.delG];if(state[key]===s.id)state[key]=CONFIG[s.delG][0].id}
+ else if(s.addG){const l=$('#n_'+s.addG+'_l').value.trim(),m=parseFloat($('#n_'+s.addG+'_m').value);if(!l||isNaN(m))return toast('اكتب الاسم والمضاعف.');const n={id:s.addG+'_'+Date.now(),label:l,mult:m};if(s.addG==='market')n.defaultCur='USD';CONFIG[s.addG].push(n)}
+ else if(s.delTp){const c=CONFIG.tpCustom.findIndex(x=>x.id===s.delTp);if(c>-1)CONFIG.tpCustom.splice(c,1);else CONFIG.tpEdits[s.delTp]=Object.assign(CONFIG.tpEdits[s.delTp]||{},{deleted:true});delete state.sel[s.delTp]}
+ else if(s.addTp){const l=$('#nt_'+s.addTp+'_l').value.trim(),b=parseFloat($('#nt_'+s.addTp+'_b').value),h=parseFloat($('#nt_'+s.addTp+'_h').value)||0;if(!l||isNaN(b))return toast('اكتب الاسم والسعر.');CONFIG.tpCustom.push({id:'c_'+Date.now(),field:s.addTp,label:l,base:b,hours:h,custom:true})}
+ else if(d.id==='addField'){const l=$('#nf_l').value.trim();if(!l)return toast('اكتب اسم المجال.');CONFIG.fieldsCustom.push({id:'cf_'+Date.now(),label:l})}
+ else if(s.delField){CONFIG.fieldsCustom=CONFIG.fieldsCustom.filter(x=>x.id!==s.delField);CONFIG.tpCustom=CONFIG.tpCustom.filter(t=>t.field!==s.delField);if(state.field===s.delField)state.field='identity'}
+ else return;
+ persistCfg();persistState();renderSettings();renderAll();
+});
+
+/* ---------- boot ---------- */
+$('#logoNav').innerHTML=logoSVG('#000','#FB2203');
+$('#yr').textContent=new Date().getFullYear();
+loadLicense();renderAll();revalidate();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!GATE.FULL)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
