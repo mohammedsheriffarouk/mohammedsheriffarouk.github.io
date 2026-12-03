@@ -338,10 +338,10 @@ dialog .row{gap:12px;margin-top:20px}
   <button class="btn bd" id="licDone" type="button" style="width:100%;margin-top:16px">تمام</button>
 </div><div class="in" id="licIn">
   <h3 id="licT">تفعيل النسخة الكاملة</h3>
-  <p>اكتب مفتاح الترخيص اللي وصلك بعد الشراء. بيفتح كل المجالات ونقاط التلامس.</p>
-  <label class="flabel" for="licKey">مفتاح الترخيص</label>
-  <input type="text" id="licKey" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX-XXXX-XXXX" style="text-align:left;font-family:'Noto Sans',var(--sans)">
-  <p class="hint">مش لازم تكتب الشُرَط، ومش فارق الحروف كبيرة ولا صغيرة.</p>
+  <p>اكتب الإيميل اللي اشتريت بيه، أو مفتاح الترخيص اللي وصلك. بيفتح كل المجالات ونقاط التلامس.</p>
+  <label class="flabel" for="licKey">الإيميل أو المفتاح</label>
+  <input type="text" id="licKey" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="you@email.com أو MS-XXXX-XXXX-XXXX" style="text-align:left;font-family:'Noto Sans',var(--sans)">
+  <p class="hint">مرة واحدة على كل جهاز. في المفتاح مش لازم تكتب الشُرَط، ومش فارق الحروف كبيرة ولا صغيرة.</p>
   <p class="err" id="licErr" role="alert"></p>
   <div class="row"><button class="btn bd" id="licGo" type="button">فعّل</button><a class="go" id="licBuy" href="#" target="_blank" rel="noopener" hidden>اشترِ المفتاح</a><button class="go" id="licX" type="button" style="margin-inline-start:auto">إلغاء</button></div>
 </div></dialog>
@@ -354,7 +354,7 @@ dialog .row{gap:12px;margin-top:20px}
 
 <script>
 /*GATE-START*/
-const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"500 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-11-30h"};
+const GATE={"FULL":false,"WORKER_URL":"https://pricing-license.mohammed-sherif-farouk.workers.dev","BUY_URL":"https://mohamed-sherifco.nzmly.com/l/tphjwnGtsA","PRICE":"499 جنيه","FREE_FIELDS":["identity"],"DEVICES":3,"REVALIDATE_DAYS":7,"VERSION":"2026-12-03a"};
 /*GATE-END*/
 
 /*DATA-START*/
@@ -479,6 +479,7 @@ async function callWorker(path,body){
 }
 const normKey=k=>{const s=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return /^MS[A-Z0-9]{12}$/.test(s)?`MS-${s.slice(2,6)}-${s.slice(6,10)}-${s.slice(10,14)}`:s};
 const keyOk=k=>/^MS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k);
+const CLAIM_ERR={email_not_found:'مفيش شراء بالإيميل ده. اكتب نفس الإيميل اللي اشتريت بيه من نظملي، أو استخدم المفتاح اللي وصلك.',bad_email:'الإيميل مكتوب غلط.',rate:'محاولات كتير. جرّب تاني بعد ساعة، أو استخدم المفتاح.'};
 const LIC_ERR={invalid_key:'المفتاح غلط أو مش موجود. اتأكد من النسخ.',revoked:'المفتاح ده اتلغى. كلّمني لو ده غلط.',device_limit:'المفتاح متفعّل على '+GATE.DEVICES+' أجهزة. ألغي التفعيل من جهاز منهم، أو كلّمني أصفّره.',network:'مفيش اتصال بالخادم. جرّب تاني.',not_configured:'التفعيل لسه مش مضبوط على الخادم.',bad_request:'المفتاح ناقص أو فيه حرف غلط. لازم 12 حرف ورقم بعد MS.'};
 async function activate(key){
  const r=await callWorker('/activate',{key,device:deviceId()});
@@ -681,8 +682,11 @@ function openLic(){
 $('#licBtn').onclick=openLic;
 $('#licX').onclick=()=>dlg.close();
 $('#licGo').onclick=async()=>{
- const key=normKey($('#licKey').value);if(!keyOk(key)){$('#licErr').textContent=key?LIC_ERR.bad_request:'اكتب المفتاح الأول.';return}
+ const raw=$('#licKey').value.trim(),byMail=raw.includes('@');let key=normKey(raw);
+ if(!raw){$('#licErr').textContent='اكتب الإيميل أو المفتاح الأول.';return}
+ if(!byMail&&!keyOk(key)){$('#licErr').textContent=LIC_ERR.bad_request;return}
  const g=$('#licGo');g.disabled=true;g.textContent='بتحقق…';
+ if(byMail){const c=await callWorker('/claim',{email:raw});if(!c.ok){g.disabled=false;g.textContent='فعّل';$('#licErr').textContent=CLAIM_ERR[c.json.error]||LIC_ERR[c.json.error]||'حصلت مشكلة. جرّب تاني.';return}key=c.json.key}
  const r=await activate(key);g.disabled=false;g.textContent='فعّل';
  if(!r.ok){$('#licErr').textContent=r.error;return}
  dlg.close();renderAll();toast('اتفعّلت النسخة الكاملة.');
@@ -848,6 +852,8 @@ sb.addEventListener('click',e=>{
 $('#logoNav').innerHTML=logoSVG('#000','#FB2203');
 $('#yr').textContent=new Date().getFullYear();
 loadLicense();renderAll();revalidate();
+{const q=new URLSearchParams(location.search);if(q.has('activate')&&!GATE.FULL){const em=q.get('email')||'',k=q.get('key')||'';history.replaceState(null,'',location.pathname+location.hash);
+ if(PAID)toast('النسخة الكاملة مفعّلة على الجهاز ده.');else{openLic();if(em||k){$('#licKey').value=k||em;$('#licGo').click()}}}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!GATE.FULL)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
