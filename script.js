@@ -19,6 +19,10 @@ const LINKS = {
   // "Work With Me" — a Nzmly service page, a Tally inquiry form, or WhatsApp
   workWithMe:  "https://tally.so/r/VL2L5v?utm_source=website",
 
+  // Design services for companies (Art Direction page) — Tally request form.
+  // Buttons can add data-service="<exact option text>" to pre-select the service.
+  companyServices: "https://tally.so/r/PRAdR5?utm_source=website",
+
   // Studio & community
   idntik:      "https://www.instagram.com/idntikagency/",
   branders:    "https://www.instagram.com/branderscircle/",
@@ -140,7 +144,7 @@ const DEFAULT_LANG = "ar";
     const key = el.dataset.link;
     const url = LINKS[key];
     if (isReal(url)) {
-      el.href = url;
+      el.href = el.dataset.service ? url + (url.includes("?") ? "&" : "?") + "service=" + encodeURIComponent(el.dataset.service) : url;
       if (/^https?:/i.test(url)) {
         el.target = "_blank";
         el.rel = "noopener";
