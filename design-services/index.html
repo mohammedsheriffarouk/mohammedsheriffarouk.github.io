@@ -34,28 +34,64 @@
   <link rel="stylesheet" href="../assets/service.css?v=20261025h">
   <style>
   .ds-draft{background:#000;color:#fff;font-size:var(--t-small);padding:10px 20px;text-align:center}
-  .ds-note{margin-top:14px;font-size:var(--t-small);color:var(--muted)}
-  .ds-svc{border-top:1px solid var(--line)}
-  .ds-svc>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:36px 0;border-bottom:1px solid var(--line)}
-  .ds-svc__head{display:flex;flex-direction:column;gap:10px}
-  .ds-svc__top{display:flex;align-items:center;gap:12px;color:var(--muted)}
-  .ds-svc__top .ms{--ms-size:22px;color:var(--ink);margin-inline-start:auto}
-  .ds-svc__name{font-size:var(--t-headline);line-height:var(--lh-headline);font-weight:700;color:var(--ink)}
-  .ds-svc__tag{font-weight:600;color:var(--ink)}
-  .ds-svc__body>p{color:var(--body)}
-  .ds-svc__k{margin-top:18px;font-size:var(--t-small);font-weight:700;color:var(--ink)}
-  .ds-svc__body .bs-list{margin-top:4px}
-  .ds-svc__body .btn{margin-top:22px}
-  .ds-tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .ds-intro{padding-block:calc(var(--sec) * .8) var(--sec)}
+  .ds-intro__in{max-width:820px}
+  .ds-kicker{font-size:var(--t-small);font-weight:600;color:var(--red-text);margin-bottom:16px}
+  .ds-intro h1{font-size:var(--t-headline);line-height:1.25;font-weight:700;color:var(--ink)}
+  .ds-intro h1 em{font-style:normal;color:var(--red-text)}
+  .ds-intro__lead{margin-top:20px;font-size:var(--t-intro);line-height:var(--lh-intro);color:var(--body);max-width:700px}
+  .ds-intro__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+  .ds-intro__meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--t-small);color:var(--muted)}
+  .ds-intro__meta span{display:inline-flex;align-items:center;gap:8px}
+  .ds-intro__meta .ms{--ms-size:18px;color:var(--ink)}
+  .ds-sec .bs-head{text-align:start;max-width:760px;margin-bottom:40px}
+  .ds-sec .bs-head__lead{margin-inline:0}
+  .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ds-card{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:10px}
+  .ds-card>.ms{--ms-size:26px;color:var(--ink)}
+  .ds-card h3{font-size:var(--t-title);line-height:var(--lh-title);font-weight:700;color:var(--ink)}
+  .ds-card p{color:var(--body)}
+  .ds-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--line)}
+  .ds-why li{display:grid;grid-template-columns:48px 1fr;gap:4px 16px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .ds-why .num{grid-row:span 2;font-size:var(--t-title);font-weight:700;color:var(--red-text)}
+  .ds-why h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+  .ds-why p{color:var(--body)}
+  .ds-pick{border:1px solid var(--line);background:#fff;margin-bottom:48px}
+  .ds-pick__h{display:grid;grid-template-columns:1fr 1fr;padding:14px 24px;background:var(--ink);color:#fff;font-size:var(--t-small);font-weight:700}
+  .ds-pick a{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;padding:18px 24px;border-top:1px solid var(--line);color:var(--body);text-decoration:none;transition:background .2s}
+  .ds-pick a:hover{background:var(--grey)}
+  .ds-pick b{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
+  .ds-pick b .ms{--ms-size:18px;color:var(--red-text)}
+  .ds-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ds-svc>article{background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;scroll-margin-top:72px}
+  .ds-svc>article.ds-wide{grid-column:1 / -1}
+  .ds-svc__top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:var(--t-small);font-weight:600}
+  .ds-svc__top .ms{--ms-size:24px;color:var(--ink);margin-inline-start:auto}
+  .ds-svc h3{margin-top:16px;font-size:var(--t-title);line-height:var(--lh-title);font-weight:700;color:var(--ink)}
+  .ds-svc__sub{margin-top:4px;color:var(--red-text);font-weight:600}
+  .ds-svc__k{margin-top:22px;font-size:var(--t-small);font-weight:700;color:var(--ink)}
+  .ds-svc__fit{margin-top:6px;color:var(--body)}
+  .ds-svc .bs-list{margin-top:2px}
+  .ds-svc .bs-list li{padding:10px 0;padding-inline-start:22px}
+  .ds-svc__out{margin-top:22px;padding:16px 18px;background:var(--grey);color:var(--ink)}
+  .ds-svc__out b{display:block;font-size:var(--t-small);margin-bottom:2px}
+  .ds-svc__foot{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .ds-svc__foot small{color:var(--muted);font-size:var(--t-small)}
+  .ds-wide__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .ds-tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
   .ds-tiers>div{border:1px solid var(--line);padding:16px}
   .ds-tiers b{display:block;color:var(--ink);margin-bottom:4px}
   .ds-tiers p{font-size:var(--t-small);color:var(--body)}
-  .ds-vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .ds-vs>div{border:1px solid var(--line);padding:24px}
-  .ds-vs h3{margin-bottom:8px}
-  .ds-vs p{color:var(--body)}
-  .ds-vs__more{margin-top:20px}
-  @media (max-width:734px){.ds-svc>li{grid-template-columns:minmax(0,1fr)}.ds-tiers,.ds-vs{grid-template-columns:1fr}}
+  .ds-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .ds-steps li{background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
+  .ds-steps .num{color:var(--red-text);font-weight:700}
+  .ds-steps h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+  .ds-steps p{color:var(--body)}
+  .ds-scope .bs-fit__col{border:1px solid var(--line);padding:28px}
+  @media (max-width:1068px){.ds-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:734px){.ds-grid,.ds-why,.ds-svc,.ds-wide__cols,.ds-tiers,.ds-steps{grid-template-columns:minmax(0,1fr)}
+    .ds-pick__h{display:none}.ds-pick a{grid-template-columns:1fr;gap:6px}
+    .ds-svc>article,.ds-card{padding:24px}}
   </style>
 </head>
 <body class="bs">
@@ -63,118 +99,162 @@
 
 <nav class="nav" aria-label="التنقل">
   <a class="nav__mark" href="../" aria-label="الصفحة الرئيسية"><img class="nav__logo nav__logo--light" src="../assets/icons/logo-red-white.svg" alt="" width="36" height="25"><img class="nav__logo nav__logo--dark" src="../assets/icons/logo-red-black.svg" alt="" width="36" height="25"><span class="nav__name caps" lang="en" dir="ltr">Mohamed Sherif</span></a>
-  <p class="nav__course caps" lang="en" dir="ltr">Design Services · Art Direction</p>
+  <p class="nav__course caps" lang="en" dir="ltr">Design Services · For Companies</p>
   <div class="nav__end">
-    <a class="nav__cta" href="#book" data-cta="ds_nav_book">احجز جلسة</a>
+    <a class="nav__cta" href="#consultation" data-cta="ds_nav_book">احجز جلسة</a>
   </div>
 </nav>
 
-<div class="ds-draft" role="note"><strong>معاينة داخلية</strong> · الصفحة مش ظاهرة في الموقع ولا في جوجل. أزرار الفورم لسه مش مربوطة.</div>
-
+<div class="ds-draft" role="note"><strong>معاينة داخلية</strong> · الصفحة غير ظاهرة في الموقع ولا في جوجل. أزرار الحجز وعرض السعر لم تُربط بعد.</div>
 
 <main id="main">
-  <section class="bs-sec" id="services" aria-labelledby="svc-title">
-    <div class="bs-wrap">
-      <header class="bs-head">
-        <p class="bs-head__n">01</p>
-        <h2 id="svc-title" class="bs-head__t" lang="en" dir="ltr">Services</h2>
-        <p class="bs-head__lead">من جلسة واحدة لحد متابعة يومية لفريقك.</p>
-      </header>
-      <ol class="ds-svc">
-        <li id="book">
-          <div class="ds-svc__head"><div class="ds-svc__top"><span class="num" dir="ltr">01</span><i class="ms ms--consultation" aria-hidden="true"></i></div><h3 class="ds-svc__name" lang="en" dir="ltr">Design Consultation</h3><p class="ds-svc__tag">جلسة واحدة تعرف فيها هويتك محتاجة إيه بالظبط.</p></div>
-          <div class="ds-svc__body">
-            <p>حاسس إن الهوية أو التصميمات "مش مظبوطة" ومش عارف تحتاج Rebrand ولا Refresh ولا تظبيط في التنفيذ؟ في 90 دقيقة هنراجع شغلك مع بعض وتطلع بإجابة واضحة.</p>
-            <p class="ds-svc__k">هتستلم:</p>
-            <ul class="bs-list"><li>جلسة أونلاين 90 دقيقة.</li><li>تقييم مختصر لأهم المشاكل المرئية.</li><li>خطوات جاية واضحة.</li></ul>
-            <a class="btn btn--primary" href="#" data-cta="ds_consult_book"><span>احجز جلسة</span><span class="btn__en" lang="en">Book a Session</span></a>
-          </div>
-        </li>
-        <li>
-          <div class="ds-svc__head"><div class="ds-svc__top"><span class="num" dir="ltr">02</span><i class="ms ms--brand-consistency" aria-hidden="true"></i></div><h3 class="ds-svc__name" lang="en" dir="ltr">Brand Review</h3><p class="ds-svc__tag">متابعة كل 3 شهور عشان هويتك تفضل متطبقة صح.</p></div>
-          <div class="ds-svc__body">
-            <p>لما الفريق بيشتغل كل يوم، الهوية بتبعد شوية شوية عن أصلها من غير ما حد ياخد باله. الـ Review بيمسك ده بدري.</p>
-            <p class="ds-svc__k">هتستلم كل ربع:</p>
-            <ul class="bs-list"><li>تقرير بمراجعة تصميمات الفترة: اللوجو، الألوان، الخطوط، العناصر، والجودة العامة.</li><li>المشاكل بالأمثلة، وإزاي تتصلح.</li><li>اجتماع مراجعة مع فريقك.</li></ul>
-            <a class="btn btn--primary" href="#" data-cta="ds_review_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a>
-          </div>
-        </li>
-        <li>
-          <div class="ds-svc__head"><div class="ds-svc__top"><span class="num" dir="ltr">03</span><i class="ms ms--brand-audit" aria-hidden="true"></i></div><h3 class="ds-svc__name" lang="en" dir="ltr">Brand Visual Audit</h3><p class="ds-svc__tag">فحص كامل لنظام الهوية نفسه، مرة في السنة.</p></div>
-          <div class="ds-svc__body">
-            <p>مش بس "الفريق بيستخدم الهوية صح؟" لكن "الهوية نفسها كاملة ومتماسكة وسهلة الاستخدام؟". مناسب قبل أي قرار Rebrand، أو لو الهوية كبرت ومحدش راجعها من زمان.</p>
-            <p class="ds-svc__k">هتستلم:</p>
-            <ul class="bs-list"><li>تقرير Audit شامل: اللوجو، الخطوط، الألوان، العناصر الجرافيكية، الـ Layouts، والـ Guidelines.</li><li>تقييم لكل عنصر في النظام.</li><li>قائمة أولويات: إيه يتصلح الأول.</li><li>عرض النتايج على الإدارة والفريق.</li></ul>
-            <a class="btn btn--primary" href="#" data-cta="ds_audit_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a>
-          </div>
-        </li>
-        <li>
-          <div class="ds-svc__head"><div class="ds-svc__top"><span class="num" dir="ltr">04</span><i class="ms ms--quality-control" aria-hidden="true"></i></div><h3 class="ds-svc__name" lang="en" dir="ltr">Brand Care</h3><p class="ds-svc__tag">الـ Audit والـ Review في عقد سنوي واحد.</p></div>
-          <div class="ds-svc__body">
-            <p>الربع الأول Audit يحط الأساس، والتلات أرباع الباقيين Review يتابعوا التطبيق عليه. وفي آخر السنة ملخص بيقارن الحالة قبل وبعد.</p>
-            <a class="btn btn--primary" href="#" data-cta="ds_care_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a>
-          </div>
-        </li>
-        <li>
-          <div class="ds-svc__head"><div class="ds-svc__top"><span class="num" dir="ltr">05</span><i class="ms ms--creative-direction" aria-hidden="true"></i></div><h3 class="ds-svc__name" lang="en" dir="ltr">Remote Art Director</h3><p class="ds-svc__tag">Art Director لفريقك، كل صباح.</p></div>
-          <div class="ds-svc__body">
-            <p>لو عندك فريق تصميم صغير أو جونيور ومحتاج حد بخبرة يراجع ويوجه ويرفع المستوى، من غير تكلفة تعيين Full-time.</p>
-            <div class="ds-tiers">
-              <div><b lang="en" dir="ltr">3 Mornings</b><p>ساعة الصبح، 3 أيام في الأسبوع. مناسب لفريق مصمم أو اتنين.</p></div>
-              <div><b lang="en" dir="ltr">5 Mornings</b><p>ساعة كل صباح، 5 أيام في الأسبوع، مع اعتماد التصميمات قبل النشر. مناسب لفريق أكبر أو براند بينشر يوميًا.</p></div>
-            </div>
-            <p class="ds-svc__k">هتستلم:</p>
-            <ul class="bs-list"><li>مراجعة وFeedback مكتوب على الشغل.</li><li>توجيه للمهام الجاية.</li><li>ملخص شهري لأداء الفريق.</li></ul>
-            <a class="btn btn--primary" href="#" data-cta="ds_ad_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="bs-sec bs-sec--soft" id="process" aria-labelledby="proc-title">
-    <div class="bs-wrap">
-      <header class="bs-head">
-        <p class="bs-head__n">02</p>
-        <h2 id="proc-title" class="bs-head__t" lang="en" dir="ltr">How We Work</h2>
-        <p class="bs-head__lead">بنشتغل إزاي.</p>
-      </header>
-      <ol class="bs-cur">
-        <li class="bs-cur__item"><div class="bs-cur__top"><span class="bs-cur__n num" dir="ltr">01</span><i class="ms ms--send" aria-hidden="true"></i></div><h3 class="bs-cur__t">تبعتلي</h3><p>املا الفورم وابعت هويتك وأمثلة من شغلك.</p></li>
-        <li class="bs-cur__item"><div class="bs-cur__top"><span class="bs-cur__n num" dir="ltr">02</span><i class="ms ms--video-call" aria-hidden="true"></i></div><h3 class="bs-cur__t">نتكلم</h3><p>مكالمة قصيرة نحدد فيها الخدمة المناسبة.</p></li>
-        <li class="bs-cur__item"><div class="bs-cur__top"><span class="bs-cur__n num" dir="ltr">03</span><i class="ms ms--quotation" aria-hidden="true"></i></div><h3 class="bs-cur__t">عرض سعر</h3><p>بيوصلك عرض بالسكوب والمواعيد.</p></li>
-        <li class="bs-cur__item"><div class="bs-cur__top"><span class="bs-cur__n num" dir="ltr">04</span><i class="ms ms--timeline" aria-hidden="true"></i></div><h3 class="bs-cur__t">نبدأ</h3><p>بعد التأكيد، الشغل بيمشي على جدول واضح من أول يوم.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="bs-sec" id="compare" aria-labelledby="vs-title">
-    <div class="bs-wrap">
-      <header class="bs-head">
-        <p class="bs-head__n">03</p>
-        <h2 id="vs-title" class="bs-head__t" lang="en" dir="ltr">Review or Audit?</h2>
-        <p class="bs-head__lead">الفرق بين الخدمتين في سطرين.</p>
-      </header>
-      <div class="ds-vs">
-        <div><h3 lang="en" dir="ltr">Brand Review</h3><p>بيبص على <strong>استخدام</strong> الهوية: هل التصميمات اللي بتطلع مطابقة؟ هل فيه أخطاء بتتكرر؟</p></div>
-        <div><h3 lang="en" dir="ltr">Brand Visual Audit</h3><p>بيبص على <strong>الهوية نفسها</strong>: هل النظام كامل ومتماسك؟ هل الـ Guidelines واضحة وعملية؟</p></div>
+  <section class="ds-intro">
+    <div class="bs-wrap"><div class="ds-intro__in">
+      <p class="ds-kicker caps" lang="en" dir="ltr">Design Services · For Companies</p>
+      <h1>شركتك تنشر تصميمات كل يوم. <em>هل تبدو كلها من نفس العلامة؟</em></h1>
+      <p class="ds-intro__lead">أراجع تصميمات شركتك وأوجّه فريقك أو المصممين الذين تتعامل معهم، حتى تظهر علامتك بشكل واحد واحترافي في كل مكان، دون أن تعيّن Art Director متفرغًا.</p>
+      <div class="ds-intro__cta">
+        <a class="btn btn--primary btn--lg" href="#consultation" data-cta="ds_intro_book"><span>احجز جلسة استشارة</span><span class="btn__en" lang="en">Book a Consultation</span></a>
+        <a class="txtlink" href="#services" data-cta="ds_intro_services"><span>تعرّف على الخدمات</span><span class="arrow" aria-hidden="true"><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></span></a>
       </div>
-      <p class="ds-vs__more">مش متأكد محتاج أنهي؟ <a class="txtlink" href="#book">ابدأ بجلسة استشارة</a></p>
+      <p class="ds-intro__meta"><span><i class="ms ms--experience" aria-hidden="true"></i>في التصميم منذ 2016، والهوية البصرية منذ 2020</span><span><i class="ms ms--location" aria-hidden="true"></i>أونلاين لشركات مصر والخليج</span></p>
+    </div></div>
+  </section>
+
+  <section class="bs-sec bs-sec--soft ds-sec" id="problem" aria-labelledby="pb-title">
+    <div class="bs-wrap">
+      <header class="bs-head">
+        <p class="bs-head__n"><span lang="en" dir="ltr">01 · The Problem</span></p>
+        <h2 id="pb-title" class="bs-head__t">المشكلة غالبًا ليست في المصمم</h2>
+        <p class="bs-head__lead">معظم الشركات ليس لديها شخص في الإدارة يستطيع الحكم على التصميم. فيحدث التالي:</p>
+      </header>
+      <ul class="ds-grid">
+        <li class="ds-card"><i class="ms ms--brand-consistency" aria-hidden="true"></i><h3>كل تصميم بشكل مختلف</h3><p>كل مصمم أو فريلانسر يعمل بأسلوبه، فيصبح المنشور بشكل، والإعلان بشكل، والبروشور بشكل ثالث.</p></li>
+        <li class="ds-card"><i class="ms ms--rating" aria-hidden="true"></i><h3>الاعتماد بالذوق الشخصي</h3><p>التصميم يُعتمد لأنه أعجب أحدًا في الإدارة، لا لأنه صحيح للعلامة.</p></li>
+        <li class="ds-card"><i class="ms ms--brand-guidelines" aria-hidden="true"></i><h3>دليل الهوية في الدرج</h3><p>لديكم دليل هوية صُمم منذ سنوات، والفريق لا يلتزم به، أو هو غير واضح أصلًا.</p></li>
+        <li class="ds-card"><i class="ms ms--price" aria-hidden="true"></i><h3>الحل المعتاد مكلف</h3><p>الحل المعتاد هو تعيين Art Director متفرغ، وهي تكلفة كبيرة على أغلب الشركات.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="bs-sec" id="faq" aria-labelledby="faq-title">
+  <section class="bs-sec ds-sec" id="why" aria-labelledby="why-title">
+    <div class="bs-wrap">
+      <header class="bs-head">
+        <p class="bs-head__n"><span lang="en" dir="ltr">02 · Why It Matters</span></p>
+        <h2 id="why-title" class="bs-head__t">لماذا يهم هذا شغلك؟</h2>
+        <p class="bs-head__lead">العميل لن يقول لك إن هويتك غير متسقة. هو فقط يشعر أن هناك شيئًا غير مضبوط.</p>
+      </header>
+      <ol class="ds-why">
+        <li><span class="num" dir="ltr">01</span><h3>ثقة العميل</h3><p>الشكل المرتبك يعطي انطباعًا بأن الشركة نفسها غير منظمة، حتى لو كانت خدمتك ممتازة.</p></li>
+        <li><span class="num" dir="ltr">02</span><h3>قدرتك على التسعير</h3><p>العلامة التي تبدو احترافية تبرر سعرًا أعلى. والشكل الضعيف يجعل العميل يقارنك بالأرخص.</p></li>
+        <li><span class="num" dir="ltr">03</span><h3>الميزانية التي تُهدر</h3><p>إعلانات ومطبوعات تُصمم ثم تُعاد، وفي كل مرة تدفع من جديد.</p></li>
+        <li><span class="num" dir="ltr">04</span><h3>وقت الإدارة</h3><p>ساعات تضيع في تعديلات متكررة، لأن لا أحد يستطيع تحديد المطلوب بدقة.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bs-sec bs-sec--soft ds-sec" id="services" aria-labelledby="svc-title">
+    <div class="bs-wrap">
+      <header class="bs-head">
+        <p class="bs-head__n"><span lang="en" dir="ltr">03 · Services</span></p>
+        <h2 id="svc-title" class="bs-head__t">عين خبيرة على كل ما يخرج باسم شركتك</h2>
+        <p class="bs-head__lead">لا أنفذ التصميمات بدلًا منكم. أراجع وأوجّه، وفريقك أو المصممون الذين تتعامل معهم ينفذون.</p>
+      </header>
+      <div class="ds-pick" role="list" aria-label="اختر حسب وضعك">
+        <div class="ds-pick__h" aria-hidden="true"><span>وضعك الآن</span><span>الخدمة المناسبة</span></div>
+        <a role="listitem" href="#consultation"><span>لا تعرف أين المشكلة بالضبط</span><b><span lang="en" dir="ltr">Design Consultation</span><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></b></a>
+        <a role="listitem" href="#review"><span>لديكم هوية وتريد التأكد أن الفريق ملتزم بها</span><b><span lang="en" dir="ltr">Brand Review</span><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></b></a>
+        <a role="listitem" href="#audit"><span>الهوية قديمة أو تفكرون في تغييرها</span><b><span lang="en" dir="ltr">Brand Visual Audit</span><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></b></a>
+        <a role="listitem" href="#care"><span>تريد متابعة طوال السنة</span><b><span lang="en" dir="ltr">Brand Care</span><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></b></a>
+        <a role="listitem" href="#art-director"><span>لديكم فريق تصميم ينشر باستمرار</span><b><span lang="en" dir="ltr">Remote Art Director</span><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></b></a>
+      </div>
+      <div class="ds-svc">
+        <article id="consultation">
+          <div class="ds-svc__top"><span class="num" dir="ltr">01</span><i class="ms ms--consultation" aria-hidden="true"></i></div>
+          <h3 lang="en" dir="ltr">Design Consultation</h3><p class="ds-svc__sub">جلسة استشارة · البداية الأسهل</p>
+          <p class="ds-svc__k">مناسبة لك إذا:</p><p class="ds-svc__fit">تشعر أن تصميماتكم "غير مضبوطة"، ولا تعرف ما المطلوب: تغيير الهوية بالكامل، أم تحديثها، أم ضبط طريقة التنفيذ فقط.</p><p class="ds-svc__k">ما ستحصل عليه:</p><ul class="bs-list"><li>جلسة أونلاين مدتها 90 دقيقة نراجع فيها تصميماتكم معًا.</li><li>تقييم مختصر لأهم المشاكل الظاهرة.</li><li>خطوات تالية واضحة.</li></ul>
+          <p class="ds-svc__out"><b>النتيجة لشركتك</b>تعرف أين تضع ميزانية التصميم قبل أن تبدأ أي مشروع.</p>
+          <div class="ds-svc__foot"><a class="btn btn--primary" href="#" data-cta="ds_consult_book"><span>احجز جلسة</span><span class="btn__en" lang="en">Book a Session</span></a></div>
+        </article>
+        <article id="review">
+          <div class="ds-svc__top"><span class="num" dir="ltr">02</span><i class="ms ms--brand-consistency" aria-hidden="true"></i></div>
+          <h3 lang="en" dir="ltr">Brand Review</h3><p class="ds-svc__sub">مراجعة كل 3 شهور</p>
+          <p class="ds-svc__k">مناسبة لك إذا:</p><p class="ds-svc__fit">لديكم هوية، وفريقكم ينشر باستمرار، وتريد التأكد أن الشكل لا يبتعد عنها مع الوقت.</p><p class="ds-svc__k">ما ستحصل عليه كل ربع سنة:</p><ul class="bs-list"><li>تقرير يراجع تصميمات الفترة: الشعار، والألوان، والخطوط، والعناصر، والجودة العامة.</li><li>المشاكل موضحة بالأمثلة، مع طريقة إصلاحها.</li><li>اجتماع مراجعة مع فريقك.</li></ul>
+          <p class="ds-svc__out"><b>النتيجة لشركتك</b>الأخطاء تُكتشف مبكرًا، قبل أن تتكرر في كل ما ينشر باسمكم.</p>
+          <div class="ds-svc__foot"><a class="btn btn--primary" href="#" data-cta="ds_review_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a></div>
+        </article>
+        <article id="audit">
+          <div class="ds-svc__top"><span class="num" dir="ltr">03</span><i class="ms ms--brand-audit" aria-hidden="true"></i></div>
+          <h3 lang="en" dir="ltr">Brand Visual Audit</h3><p class="ds-svc__sub">فحص الهوية نفسها · مرة في السنة</p>
+          <p class="ds-svc__k">مناسبة لك إذا:</p><p class="ds-svc__fit">الهوية صُممت منذ سنوات، أو كبرت ولم يراجعها أحد، أو تفكرون في تغييرها.</p><p class="ds-svc__k">ما ستحصل عليه:</p><ul class="bs-list"><li>تقرير شامل عن الشعار، والخطوط، والألوان، والعناصر الجرافيكية، وأشكال التصميم، ودليل الهوية.</li><li>تقييم لكل عنصر في النظام.</li><li>قائمة أولويات: ما الذي يُصلح أولًا.</li><li>عرض النتائج على الإدارة والفريق.</li></ul>
+          <p class="ds-svc__out"><b>النتيجة لشركتك</b>قرار مبني على تقييم واضح، لا على انطباع، قبل أن تصرف على تغيير الهوية.</p>
+          <div class="ds-svc__foot"><a class="btn btn--primary" href="#" data-cta="ds_audit_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a></div>
+        </article>
+        <article id="care">
+          <div class="ds-svc__top"><span class="num" dir="ltr">04</span><i class="ms ms--quality-control" aria-hidden="true"></i></div>
+          <h3 lang="en" dir="ltr">Brand Care</h3><p class="ds-svc__sub">الفحص والمتابعة في عقد سنوي واحد</p>
+          <p class="ds-svc__k">مناسبة لك إذا:</p><p class="ds-svc__fit">تريد الفحص والمتابعة معًا على مدار السنة، في اتفاق واحد.</p><p class="ds-svc__k">ما ستحصل عليه:</p><ul class="bs-list"><li>Brand Visual Audit في الربع الأول يضع الأساس.</li><li>Brand Review في الأرباع الثلاثة التالية لمتابعة التطبيق.</li><li>ملخص في نهاية السنة يقارن الوضع قبل وبعد.</li></ul>
+          <p class="ds-svc__out"><b>النتيجة لشركتك</b>سنة كاملة وهويتك تحت متابعة، وفرق واضح تستطيع رؤيته.</p>
+          <div class="ds-svc__foot"><a class="btn btn--primary" href="#" data-cta="ds_care_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a></div>
+        </article>
+        <article id="art-director" class="ds-wide">
+          <div class="ds-svc__top"><span class="num" dir="ltr">05</span><i class="ms ms--creative-direction" aria-hidden="true"></i></div>
+          <h3 lang="en" dir="ltr">Remote Art Director</h3><p class="ds-svc__sub">Art Director لفريقك، كل صباح</p>
+          <div class="ds-wide__cols"><div><p class="ds-svc__k">مناسبة لك إذا:</p><p class="ds-svc__fit">لديكم فريق تصميم صغير أو مبتدئ، وتحتاجون شخصًا بخبرة يراجع ويوجّه ويرفع المستوى، دون تكلفة تعيين متفرغ.</p><p class="ds-svc__k">مستويان:</p><div class="ds-tiers"><div><b lang="en" dir="ltr">3 Mornings</b><p>ساعة صباحًا، 3 أيام في الأسبوع. يناسب فريقًا من مصمم أو اثنين.</p></div><div><b lang="en" dir="ltr">5 Mornings</b><p>ساعة كل صباح، 5 أيام في الأسبوع، مع اعتماد التصميمات قبل النشر. يناسب فريقًا أكبر أو علامة تنشر يوميًا.</p></div></div></div><div><p class="ds-svc__k">ما ستحصل عليه:</p><ul class="bs-list"><li>مراجعة وملاحظات مكتوبة على الشغل.</li><li>توجيه للمهام القادمة.</li><li>ملخص شهري لأداء الفريق.</li></ul></div></div>
+          <p class="ds-svc__out"><b>النتيجة لشركتك</b>فريقك يتحسن شهرًا بعد شهر، وتصميماتكم تخرج بمستوى ثابت.</p>
+          <div class="ds-svc__foot"><a class="btn btn--primary" href="#" data-cta="ds_ad_quote"><span>اطلب عرض سعر</span><span class="btn__en" lang="en">Request a Quote</span></a><small>أقل مدة للتعاقد 3 شهور.</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-sec ds-sec" id="process" aria-labelledby="proc-title">
+    <div class="bs-wrap">
+      <header class="bs-head">
+        <p class="bs-head__n"><span lang="en" dir="ltr">04 · How We Work</span></p>
+        <h2 id="proc-title" class="bs-head__t">كيف نبدأ</h2>
+      </header>
+      <ol class="ds-steps">
+        <li><span class="num" dir="ltr">01</span><h3>تُرسل</h3><p>تملأ النموذج وترسل هويتك وأمثلة من تصميماتكم.</p></li>
+        <li><span class="num" dir="ltr">02</span><h3>نتحدث</h3><p>مكالمة قصيرة نحدد فيها الخدمة المناسبة.</p></li>
+        <li><span class="num" dir="ltr">03</span><h3>عرض السعر</h3><p>يصلك عرض بنطاق العمل والمواعيد.</p></li>
+        <li><span class="num" dir="ltr">04</span><h3>نبدأ</h3><p>بعد التأكيد، يسير العمل على جدول واضح من أول يوم.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bs-sec bs-sec--soft ds-sec ds-scope" id="scope" aria-labelledby="scope-title">
+    <div class="bs-wrap">
+      <header class="bs-head">
+        <p class="bs-head__n"><span lang="en" dir="ltr">05 · Scope</span></p>
+        <h2 id="scope-title" class="bs-head__t">حدود الخدمة بوضوح</h2>
+      </header>
+      <div class="bs-fit">
+        <div class="bs-fit__col" style="background:#fff">
+          <h3 class="bs-fit__t"><span class="bs-fit__ic" aria-hidden="true"><i class="ms ms--check" aria-hidden="true"></i></span><span>ضمن الخدمة</span></h3>
+          <ul class="bs-list"><li>مراجعة التصميمات التي تنشرونها</li><li>تقييم نظام الهوية ودليلها</li><li>توجيه فريق التصميم أو المصممين الذين تتعاملون معهم</li></ul>
+        </div>
+        <div class="bs-fit__col bs-fit__col--no" style="background:#fff">
+          <h3 class="bs-fit__t"><span class="bs-fit__ic" aria-hidden="true"><i class="ms ms--close" aria-hidden="true"></i></span><span>خارج الخدمة</span></h3>
+          <ul class="bs-list"><li>تنفيذ التصميمات أو إعادة تصميم الهوية (بعرض سعر منفصل)</li><li>Brand Strategy</li><li>التسويق والإعلانات</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-sec ds-sec" id="faq" aria-labelledby="faq-title">
     <div class="bs-wrap bs-faq">
       <header class="bs-head">
-        <p class="bs-head__n">04</p>
-        <h2 id="faq-title" class="bs-head__t" lang="en" dir="ltr">FAQ</h2>
+        <p class="bs-head__n"><span lang="en" dir="ltr">06 · FAQ</span></p>
+        <h2 id="faq-title" class="bs-head__t">أسئلة متكررة</h2>
       </header>
       <div class="faq bs-faq__list">
-        <details><summary>هل بتنفذ التصميمات؟</summary><p>لا. الخدمات دي تقييم وتوجيه. لو محتاج تنفيذ أو Redesign، بيتعمله عرض سعر منفصل.</p></details>
-        <details><summary>هل بتقدم Brand Strategy أو استشارات تسويق؟</summary><p>لا. الشغل كله على الهوية البصرية والتصميم.</p></details>
-        <details><summary>محتاج أجهز إيه؟</summary><p>الـ Brand Guidelines، ملفات الهوية، وأمثلة من التصميمات اللي اتعملت.</p></details>
-        <details><summary>الشغل أونلاين؟</summary><p>أيوه، كله أونلاين، لعملاء في مصر والخليج.</p></details>
-        <details><summary>أقل مدة لعقد الـ Art Direction؟</summary><p>3 شهور.</p></details>
+        <details><summary>هل أحتاج أن أفهم في التصميم؟</summary><p>لا. الملاحظات تُكتب بالأمثلة وتُشرح في الاجتماعات بلغة بسيطة.</p></details>
+        <details><summary>هل تنفذ التصميمات؟</summary><p>لا. هذه الخدمات تقييم وتوجيه. إذا احتجت تنفيذًا أو إعادة تصميم، يُعد له عرض سعر منفصل.</p></details>
+        <details><summary>هل تقدم Brand Strategy أو استشارات تسويق؟</summary><p>لا. العمل كله على الهوية البصرية والتصميم.</p></details>
+        <details><summary>ماذا أجهز قبل البدء؟</summary><p>دليل الهوية، وملفات الهوية، وأمثلة من التصميمات التي نُفذت.</p></details>
+        <details><summary>هل العمل أونلاين؟</summary><p>نعم، بالكامل، لشركات في مصر والخليج.</p></details>
+        <details><summary>ما أقل مدة لعقد Remote Art Director؟</summary><p>3 شهور.</p></details>
       </div>
     </div>
   </section>
@@ -182,11 +262,12 @@
   <section class="bs-final" aria-labelledby="final-title">
     <div class="bs-wrap bs-final__grid">
       <div>
-        <p class="bs-kicker caps" lang="en" dir="ltr">Let's Talk</p>
-        <h2 id="final-title" class="bs-final__t">هويتك تستاهل عين خبيرة تراجعها.</h2>
+        <p class="bs-kicker caps" lang="en" dir="ltr">Start Here</p>
+        <h2 id="final-title" class="bs-final__t">هويتك تستحق عينًا خبيرة تراجعها.</h2>
+        <p class="bs-final__p">ابدأ بجلسة استشارة مدتها 90 دقيقة، واعرف بالضبط ما تحتاجه شركتك.</p>
       </div>
       <div class="bs-final__buy">
-        <a class="btn btn--primary btn--lg" href="#book" data-cta="ds_final_book"><span>احجز جلسة استشارة</span><span class="btn__en" lang="en">Book a Consultation</span></a>
+        <a class="btn btn--primary btn--lg" href="#consultation" data-cta="ds_final_book"><span>احجز جلسة استشارة</span><span class="btn__en" lang="en">Book a Consultation</span></a>
       </div>
     </div>
   </section>
