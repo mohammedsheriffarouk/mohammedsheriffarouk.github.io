@@ -607,3 +607,10 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
 .bl-meta .ms{--ms-size:15px;margin-inline-end:4px;margin-top:-2px;opacity:.8}
 .arrow .ms{--ms-size:18px}
 .bs-cur .bs-cur__top .ms{margin-inline-start:12px;--ms-size:22px}
+
+/* Services split: companies / designers */
+.svc-group+.svc-group{margin-top:64px}
+.svc-group__h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:var(--gap);border-bottom:1px solid var(--line)}
+.svc-group__t{font-size:var(--t-title);line-height:var(--lh-title);font-weight:700;color:var(--ink)}
+.svc-group__d{color:var(--body)}
+@media (max-width:734px){.svc-group+.svc-group{margin-top:48px}.svc-group__h{flex-direction:column}}

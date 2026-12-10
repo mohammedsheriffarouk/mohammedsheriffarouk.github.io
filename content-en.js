@@ -6,6 +6,12 @@
 const EN = {
   "nav.identity": "Brand Identity",
   "svc.t4": "Free webinars",
+  "svc.t5": "Reviewing and guiding your design team",
+  "svc.t6": "Tools and templates for identity designers",
+  "svc.g1.t": "For Companies",
+  "svc.g1.d": "A visual identity for your brand, and the follow-up that keeps it right.",
+  "svc.g2.t": "For Designers",
+  "svc.g2.d": "Learning, one-to-one sessions, and tools that save production time.",
   "svc.t3": "1:1 mentoring sessions",
   "svc.t2": "The visual identity course",
   "svc.t1": "Brand identity for companies",
@@ -80,7 +86,7 @@ const EN = {
   "about.partner": "Partner & Managing Director",
   "about.f4": "Design community & education platform",
 
-  "do.lead": "One service for companies, three ways to learn —<br class='br-d'> and one idea behind them all: identity is a decision, not a look.",
+  "do.lead": "Services for companies, ways to learn for designers —<br class='br-d'> and one idea behind them all: identity is a decision, not a look.",
   "do.a1.t": "Identities that work",
   "do.a1.p": "A complete visual identity shaped around your business and your audience, and just as clear at every touchpoint.",
   "do.a1.l1": "Logo design",
