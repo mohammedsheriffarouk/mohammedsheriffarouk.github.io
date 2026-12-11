@@ -8,9 +8,11 @@
   var PAGES = [
     { p: "",               ar: "الرئيسية",          en: "Home" },
     { p: "",  h: "#work",  ar: "أعمالي",            en: "Portfolio" },
-    { p: "brand-set/",      ar: "كورسات",            en: "Courses" },
-    { p: "mentoring/",      ar: "جلسة منتورينج",     en: "Mentoring Session" },
-    { p: "workshops/",      ar: "الورش المجانية",    en: "Free Workshops" },
+    { p: "brand-identity/", ar: "الهوية البصرية",   en: "Brand Identity" },
+    { p: "design-services/", ar: "خدمات التصميم",    en: "Design Services" },
+    { p: "brand-set/",      ar: "كورس BRAND-SET",   en: "BRAND-SET Course" },
+    { p: "mentoring/",      ar: "جلسة One : One",   en: "One : One Session" },
+    { p: "workshops/",      ar: "ويبينارات مجانية",  en: "Free Webinars" },
     { p: "digital-products/", ar: "منتجات رقمية",    en: "Digital Products" },
     { p: "blog/",           ar: "المدونة",           en: "Blog" }
   ];

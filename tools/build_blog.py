@@ -148,14 +148,14 @@ def foot(pre, en_dict, extra_js=""):
   </a>
   <p class="foot__role">Blog · Brand Identity Designer · Branding Educator</p>
   <nav class="foot__nav" aria-label="Site">
-    <a href="{pre}">Home</a><a href="{pre}brand-identity/">Brand Identity</a><a href="{pre}brand-set/">BRAND-SET</a><a href="{pre}mentoring/">Mentoring</a><a href="{pre}workshops/">Free Workshops</a><a href="{pre}digital-products/">Digital Products</a><a href="{pre}blog/">Blog</a>
+    <a href="{pre}">Home</a><a href="{pre}brand-identity/">Brand Identity</a><a href="{pre}design-services/">Design Services</a><a href="{pre}brand-set/">BRAND-SET</a><a href="{pre}mentoring/">One : One Session</a><a href="{pre}workshops/">Free Webinars</a><a href="{pre}digital-products/">Digital Products</a><a href="{pre}blog/">Blog</a>
   </nav>
   <p class="caps foot__copy">© {datetime.date.today().year}</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>const EN = {json.dumps(en_dict, ensure_ascii=False)};</script>
 <script src="{pre}script.js?v=20261121c" defer></script>{extra_js}
-<script src="{pre}assets/js/drawer.js?v=20261121f" charset="utf-8" defer></script>
+<script src="{pre}assets/js/drawer.js?v=20261211a" charset="utf-8" defer></script>
 </body>
 </html>
 '''
