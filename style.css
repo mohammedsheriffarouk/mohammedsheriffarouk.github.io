@@ -412,7 +412,7 @@ body.t-lang-out main,body.t-lang-out .hero,body.t-lang-out .bs-hero,body.t-lang-
 
 /* footer site links (subpages) */
 .foot__nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:var(--t-small)}
-.foot__nav a{color:inherit;opacity:.75;text-decoration:none}
+.foot__nav a{color:#a1a1a6;text-decoration:none}
 .foot__nav a:hover{opacity:1;color:#fff}
 
 /* ===== MS Iconography (24 grid · 2px stroke · square caps). Files: assets/icons/ms/<name>.svg

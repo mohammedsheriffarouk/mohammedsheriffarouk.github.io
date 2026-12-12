@@ -29,7 +29,7 @@
   if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}
   if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
   </script>
-  <link rel="stylesheet" href="../style.css?v=20261121m">
+  <link rel="stylesheet" href="../style.css?v=20261212a">
   <link rel="stylesheet" href="../assets/service.css?v=20261025h">
   <style>
   .ds-draft{background:#000;color:#fff;font-size:var(--t-small);padding:10px 20px;text-align:center}
@@ -75,6 +75,15 @@
   .ds-svc__out{margin-top:22px;padding:16px 18px;background:var(--grey);color:var(--ink)}
   .ds-svc__out b{display:block;font-size:var(--t-small);margin-bottom:2px}
   .ds-svc__foot{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .ds-hero{min-height:calc(100svh - var(--nav-h,52px));display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--sec) * .6)}
+  .ds-hero__q{max-width:28ch}
+  .ds-hero__q em{font-style:normal;color:var(--red-text)}
+  .ds-hero .ds-intro__cta{justify-content:center}
+  .ds-hero .ds-intro__meta{justify-content:center;border-top:0;margin-top:24px;padding-top:0}
+  .ds-work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+  .ds-work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+  .ds-pick a:focus-visible{outline:2px solid var(--red-text);outline-offset:-2px}
+  @media (max-width:734px){.ds-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px}}
   .ds-svc__after{margin-top:22px}
   .ds-svc__intro{margin-top:14px}
   .ds-wide__cols>div>:first-child{margin-top:22px}
@@ -110,18 +119,20 @@
 
 
 <main id="main">
-<section class="ds-intro">
-<div class="bs-wrap"><div class="ds-intro__in">
-<p class="ds-kicker caps" data-i18n="ds.0">خدمات التصميم للشركات</p>
-<h1 data-i18n="ds.2">شركتك تنشر تصميمات كل يوم. <em>هل تبدو كلها من نفس العلامة؟</em></h1>
-<p class="ds-intro__lead" data-i18n="ds.3">أراجع تصميمات شركتك وأوجّه فريقك أو المصممين الذين تتعامل معهم، حتى تظهر علامتك بشكل واحد واحترافي في كل مكان، دون أن تعيّن Art Director متفرغًا.</p>
+<header class="bs-hero ds-hero" id="top">
+<div class="bs-wrap bs-hero__grid">
+<p class="bs-kicker caps" lang="en" dir="ltr">Design Services · For Companies</p>
+<h1 class="bs-hero__name bs-hero__name--wrap" lang="en" dir="ltr">Design<br>Services.</h1>
+<p class="bs-hero__promise ds-hero__q" data-i18n="ds.2">شركتك تنشر تصميمات كل يوم. <em>هل تبدو كلها من نفس العلامة؟</em></p>
+<p class="bs-hero__lead" data-i18n="ds.3">أراجع تصميمات شركتك وأوجّه فريقك أو المصممين الذين تتعامل معهم، حتى تظهر علامتك بشكل واحد واحترافي في كل مكان، دون أن تعيّن Art Director متفرغًا.</p>
 <div class="ds-intro__cta">
 <a class="btn btn--primary btn--lg" data-cta="ds_intro_book" data-i18n="ds.4" href="#consultation"><span>احجز جلسة استشارة</span></a>
 <a class="txtlink" data-cta="ds_intro_services" data-i18n="ds.5" href="#services"><span>تعرّف على الخدمات</span><span aria-hidden="true" class="arrow"><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></span></a>
 </div>
 <p class="ds-intro__meta" data-i18n="ds.6"><span><i aria-hidden="true" class="ms ms--experience"></i>في التصميم منذ 2016، والهوية البصرية منذ 2020</span><span><i aria-hidden="true" class="ms ms--location"></i>أونلاين لشركات مصر والخليج</span></p>
-</div></div>
-</section>
+</div>
+<ul class="bs-wrap ds-work" aria-label="Selected work"><li><img src="../assets/projects/project-2.jpg" alt="Elite Construction — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-1.jpg" alt="Arc De Sol — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-4.jpg" alt="Mashariq — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-3.jpg" alt="Comet Group — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li></ul>
+</header>
 <section aria-labelledby="pb-title" class="bs-sec bs-sec--soft ds-sec" id="problem">
 <div class="bs-wrap">
 <header class="bs-head">
