@@ -9,6 +9,7 @@ const EN = {
   "svc.t7": "Set up your design department in two months",
   "svc.t8": "Training sessions for your design team",
   "svc.t9": "A 90-minute consultation session",
+  "svc.t10": "An Art Director for your team, without the cost of hiring one",
   "svc.t5": "Design review and art direction for your company",
   "svc.t6": "Tools and templates for identity designers",
   "svc.g1.t": "For Companies",
