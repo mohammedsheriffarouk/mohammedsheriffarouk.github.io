@@ -121,6 +121,7 @@ def head(title, desc, canonical, pre, og_type="website", image=None, extra=""):
   <script>
   (function(){{var q=new URLSearchParams(location.search).get("lang"),l=q;
   if(l!=="en"&&l!=="ar"){{try{{l=localStorage.getItem("ms-lang")}}catch(e){{}}}}
+  if(l!=="en"&&l!=="ar"){{l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}}
   if(l==="en"){{document.documentElement.lang="en";document.documentElement.dir="ltr"}}}})();
   </script>
   <link rel="stylesheet" href="{pre}style.css?v=20261212b">
@@ -154,7 +155,7 @@ def foot(pre, en_dict, extra_js=""):
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>const EN = {json.dumps(en_dict, ensure_ascii=False)};</script>
-<script src="{pre}script.js?v=20261121c" defer></script>{extra_js}
+<script src="{pre}script.js?v=20261212a" defer></script>{extra_js}
 <script src="{pre}assets/js/drawer.js?v=20261212a" charset="utf-8" defer></script>
 </body>
 </html>

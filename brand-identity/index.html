@@ -27,6 +27,7 @@
   <script>
   (function(){var q=new URLSearchParams(location.search).get("lang"),l=q;
   if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}
+  if(l!=="en"&&l!=="ar"){l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
   if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
   </script>
   <link rel="stylesheet" href="../style.css?v=20261212b">
@@ -238,7 +239,7 @@
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="content-en.js?v=20261211a" defer></script>
-<script src="../script.js?v=20261211a" defer></script>
+<script src="../script.js?v=20261212a" defer></script>
 <script defer>
 /* Mobile sticky bar: visible after the hero, hidden near the final CTA */
 document.addEventListener("DOMContentLoaded", function () {

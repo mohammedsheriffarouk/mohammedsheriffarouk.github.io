@@ -26,6 +26,7 @@
   <script>
   (function(){var q=new URLSearchParams(location.search).get("lang"),l=q;
   if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}
+  if(l!=="en"&&l!=="ar"){l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
   if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261212b">
@@ -180,7 +181,7 @@
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>const EN = {"skip": "Skip to content", "close": "Close", "newtab": "(opens in a new tab)", "soon": "Link coming soon", "nav.label": "Navigation", "nav.home": "Home", "nav.cta": "The Course", "meta.title": "Touch points: where customers meet your brand, and why consistency matters — Mohamed Sherif", "meta.desc": "Business cards, bags, WhatsApp messages and invoices all shape how people see you. How to list your touch points and test your identity on them."};</script>
-<script src="../../script.js?v=20261121c" defer></script>
+<script src="../../script.js?v=20261212a" defer></script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest(".bl-copy");if(!b)return;try{navigator.clipboard.writeText(b.dataset.url).then(function(){var t=document.querySelector(".toast");if(t){t.textContent=document.documentElement.lang==="en"?"Link copied":"تم نسخ الرابط";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2000)}})}catch(_){}});</script>
 <script src="../../assets/js/drawer.js?v=20261212a" charset="utf-8" defer></script>
 </body>

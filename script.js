@@ -50,7 +50,7 @@ const FORM_CONFIG = {
 };
 
 /* Default language when a visitor arrives for the first time: "ar" or "en" */
-const DEFAULT_LANG = "ar";
+const DEFAULT_LANG = String(navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
 
 /* =========================================================
    Below this line: behavior. No need to edit.
