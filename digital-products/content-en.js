@@ -14,7 +14,7 @@ const EN = {
   "hero.cta": "Browse tools",
   "tools.lead": "You can try every tool free.",
   "fin.t": "Tools save time. Method makes the difference.",
-  "fin.p": "Start with the free workshop and read the blog on visual identity design.",
-  "fin.cta1": "Free workshop",
+  "fin.p": "Start with the free webinar and read the blog on visual identity design.",
+  "fin.cta1": "Free webinar",
   "fin.cta2": "Blog"
 };
