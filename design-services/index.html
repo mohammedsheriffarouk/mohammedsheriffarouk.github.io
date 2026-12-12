@@ -62,7 +62,8 @@
   .ds-pick a:hover{background:var(--grey)}
   .ds-pick b{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
   .ds-pick b .ms{--ms-size:18px;color:var(--red-text)}
-  .ds-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ds-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:1068px){.ds-svc{grid-template-columns:minmax(0,1fr)}}
   .ds-svc>article{background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;scroll-margin-top:72px}
   .ds-svc>article.ds-wide{grid-column:1 / -1}
   .ds-svc__top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:var(--t-small);font-weight:600}
@@ -114,7 +115,7 @@
 <p class="nav__course caps" data-i18n="ds.0">خدمات التصميم للشركات</p>
 <div class="nav__end">
 <button type="button" class="lang" data-lang-toggle data-cta="lang_toggle_nav"><span class="lang__en">EN</span><span class="lang__ar">عربي</span></button>
-<a class="nav__cta" data-cta="ds_nav_book" data-i18n="ds.1" href="#consultation">احجز جلسة</a>
+<a class="nav__cta" data-cta="ds_nav_book" data-i18n="ds.1" href="../design-consultation/">احجز جلسة</a>
 </div>
 </nav>
 
@@ -127,7 +128,7 @@
 <p class="bs-hero__promise ds-hero__q" data-i18n="ds.2">شركتك تنشر تصميمات كل يوم. <em>هل تبدو كلها من نفس العلامة؟</em></p>
 <p class="bs-hero__lead" data-i18n="ds.3">أراجع تصميمات شركتك وأوجّه فريقك أو المصممين الذين تتعامل معهم، حتى تظهر علامتك بشكل واحد واحترافي في كل مكان، دون أن تعيّن Art Director متفرغًا.</p>
 <div class="ds-intro__cta">
-<a class="btn btn--primary btn--lg" data-cta="ds_intro_book" data-i18n="ds.4" href="#consultation"><span>احجز جلسة استشارة</span></a>
+<a class="btn btn--primary btn--lg" data-cta="ds_intro_book" data-i18n="ds.4" href="../design-consultation/"><span>احجز جلسة استشارة</span></a>
 <a class="txtlink" data-cta="ds_intro_services" data-i18n="ds.5" href="#services"><span>تعرّف على الخدمات</span><span aria-hidden="true" class="arrow"><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></span></a>
 </div>
 <p class="ds-intro__meta" data-i18n="ds.6"><span><i aria-hidden="true" class="ms ms--experience"></i>في التصميم منذ 2016، والهوية البصرية منذ 2020</span><span><i aria-hidden="true" class="ms ms--location"></i>أونلاين لشركات مصر والخليج</span></p>
@@ -173,70 +174,33 @@
 </header>
 <div aria-label="اختر حسب وضعك" class="ds-pick" role="list">
 <div aria-hidden="true" class="ds-pick__h"><span data-i18n="ds.32">وضعك الآن</span><span data-i18n="ds.33">الخدمة المناسبة</span></div>
-<a data-i18n="ds.34" href="#consultation" role="listitem"><span>لا تعرف أين المشكلة بالضبط</span><b><span dir="ltr" lang="en">Design Consultation</span><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></b></a>
 <a data-i18n="ds.35" href="#review" role="listitem"><span>لديكم هوية وتريد التأكد أن الفريق ملتزم بها</span><b><span dir="ltr" lang="en">Brand Review</span><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></b></a>
 <a data-i18n="ds.36" href="#audit" role="listitem"><span>الهوية قديمة أو تفكرون في تغييرها</span><b><span dir="ltr" lang="en">Brand Visual Audit</span><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></b></a>
 <a data-i18n="ds.37" href="#care" role="listitem"><span>تريد متابعة طوال السنة</span><b><span dir="ltr" lang="en">Brand Care</span><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></b></a>
-<a data-i18n="ds.38" href="#art-director" role="listitem"><span>لديكم فريق تصميم ينشر باستمرار</span><b><span dir="ltr" lang="en">Remote Art Director</span><i aria-hidden="true" class="ms ms--arrow-left ms--flip-ltr"></i></b></a>
 </div>
 <div class="ds-svc">
-<article id="consultation">
-<div class="ds-svc__top"><span class="num" dir="ltr">01</span><i aria-hidden="true" class="ms ms--consultation"></i></div>
-<h3><span dir="ltr" lang="en">Design Consultation</span></h3><p class="ds-svc__sub" data-i18n="ds.39">جلسة استشارة · البداية الأسهل</p>
-<p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.41">تشعر أن تصميماتكم "غير مضبوطة"، ولا تعرف ما المطلوب: تغيير الهوية بالكامل (<span dir="ltr" lang="en">Rebrand</span>)، أم تحديثها (<span dir="ltr" lang="en">Refresh</span>)، أم ضبط طريقة التنفيذ فقط.</p><p class="ds-svc__k" data-i18n="ds.42">ما ستحصل عليه:</p><ul class="bs-list"><li data-i18n="ds.43">جلسة أونلاين مدتها 90 دقيقة نراجع فيها تصميماتكم معًا.</li><li data-i18n="ds.44">تقييم مختصر لأهم المشاكل الظاهرة.</li><li data-i18n="ds.45">خطوات تالية واضحة.</li></ul>
-<p class="ds-svc__out" data-i18n="ds.46"><b>النتيجة لشركتك</b>تعرف أين تضع ميزانية التصميم قبل أن تبدأ أي مشروع.</p>
-<div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_consult_book" data-i18n="ds.47" data-link="companyServices" data-service="Design Consultation — جلسة استشارة"><span>احجز جلسة</span></a></div>
-</article>
+
 <article id="review">
-<div class="ds-svc__top"><span class="num" dir="ltr">02</span><i aria-hidden="true" class="ms ms--brand-consistency"></i></div>
+<div class="ds-svc__top"><span class="num" dir="ltr">01</span><i aria-hidden="true" class="ms ms--brand-consistency"></i></div>
 <h3><span dir="ltr" lang="en">Brand Review</span></h3><p class="ds-svc__sub" data-i18n="ds.48">مراجعة دورية للهوية · كل 3 شهور</p>
 <p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.49">لديكم هوية، وفريقكم ينشر باستمرار، وتريد التأكد أن الشكل لا يبتعد عنها مع الوقت.</p><p class="ds-svc__k" data-i18n="ds.50">ما ستحصل عليه كل ربع سنة:</p><ul class="bs-list"><li data-i18n="ds.51">تقرير يراجع تصميمات الفترة: الشعار، والألوان، والخطوط، والعناصر، والجودة العامة.</li><li data-i18n="ds.52">المشاكل موضحة بالأمثلة، مع طريقة إصلاحها.</li><li data-i18n="ds.53">اجتماع مراجعة مع فريقك.</li></ul>
 <p class="ds-svc__out" data-i18n="ds.54"><b>النتيجة لشركتك</b>الأخطاء تُكتشف مبكرًا، قبل أن تتكرر في كل ما ينشر باسمكم.</p>
 <div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_review_quote" data-i18n="ds.55" data-link="companyServices" data-service="Brand Review — مراجعة كل 3 شهور"><span>اطلب عرض سعر</span></a></div>
 </article>
 <article id="audit">
-<div class="ds-svc__top"><span class="num" dir="ltr">03</span><i aria-hidden="true" class="ms ms--brand-audit"></i></div>
+<div class="ds-svc__top"><span class="num" dir="ltr">02</span><i aria-hidden="true" class="ms ms--brand-audit"></i></div>
 <h3><span dir="ltr" lang="en">Brand Visual Audit</span></h3><p class="ds-svc__sub" data-i18n="ds.56">فحص شامل للهوية · مرة في السنة</p>
 <p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.57">الهوية صُممت منذ سنوات، أو كبرت ولم يراجعها أحد، أو تفكرون في تغييرها.</p><p class="ds-svc__k" data-i18n="ds.42">ما ستحصل عليه:</p><ul class="bs-list"><li data-i18n="ds.58">تقرير شامل عن الشعار، والخطوط، والألوان، والعناصر الجرافيكية، وأشكال التصميم، والـ <span dir="ltr" lang="en">Brand Guidelines</span>.</li><li data-i18n="ds.59">تقييم لكل عنصر في النظام.</li><li data-i18n="ds.60">قائمة أولويات: ما الذي يُصلح أولًا.</li><li data-i18n="ds.61">عرض النتائج على الإدارة والفريق.</li></ul>
 <p class="ds-svc__out" data-i18n="ds.62"><b>النتيجة لشركتك</b>قرار مبني على تقييم واضح، لا على انطباع، قبل أن تصرف على تغيير الهوية.</p>
 <div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_audit_quote" data-i18n="ds.55" data-link="companyServices" data-service="Brand Visual Audit — فحص شامل للهوية"><span>اطلب عرض سعر</span></a></div>
 </article>
 <article id="care">
-<div class="ds-svc__top"><span class="num" dir="ltr">04</span><i aria-hidden="true" class="ms ms--quality-control"></i></div>
+<div class="ds-svc__top"><span class="num" dir="ltr">03</span><i aria-hidden="true" class="ms ms--quality-control"></i></div>
 <h3><span dir="ltr" lang="en">Brand Care</span></h3><p class="ds-svc__sub" data-i18n="ds.63">الفحص والمتابعة في عقد سنوي واحد</p>
 <p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.64">تريد الفحص والمتابعة معًا على مدار السنة، في اتفاق واحد.</p><p class="ds-svc__k" data-i18n="ds.42">ما ستحصل عليه:</p><ul class="bs-list"><li data-i18n="ds.65"><span dir="ltr" lang="en">Brand Visual Audit</span> في الربع الأول يضع الأساس.</li><li data-i18n="ds.66"><span dir="ltr" lang="en">Brand Review</span> في الأرباع الثلاثة التالية لمتابعة التطبيق.</li><li data-i18n="ds.67">ملخص في نهاية السنة يقارن الوضع قبل وبعد.</li></ul>
 <p class="ds-svc__out" data-i18n="ds.68"><b>النتيجة لشركتك</b>سنة كاملة وهويتك تحت متابعة، وفرق واضح تستطيع رؤيته.</p>
 <div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_care_quote" data-i18n="ds.55" data-link="companyServices" data-service="Brand Care — عقد سنوي"><span>اطلب عرض سعر</span></a></div>
 </article>
-<article class="ds-wide" id="art-director">
-<div class="ds-svc__top"><span class="num" dir="ltr">05</span><i aria-hidden="true" class="ms ms--creative-direction"></i></div>
-<h3><span dir="ltr" lang="en">Remote Art Director</span></h3><p class="ds-svc__sub" data-i18n="ds.69"><span dir="ltr" lang="en">Art Director</span> لفريقك، دون تكلفة تعيين.</p>
-<div class="ds-wide__cols"><div><p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.70">لديكم فريق تصميم صغير أو مبتدئ، وتحتاجون شخصًا بخبرة يراجع ويوجّه ويرفع المستوى، دون تعيين <span dir="ltr" lang="en">Art Director</span> بدوام كامل.</p><p class="ds-svc__k" data-i18n="ds.71">مستويان:</p><div class="ds-tiers"><div><b><span dir="ltr" lang="en">2 Days</span></b><p data-i18n="ds.72">جلسة صباحية مدتها ساعتان، يومين في الأسبوع. يناسب فريقًا من مصمم أو اثنين.</p></div><div><b><span dir="ltr" lang="en">4 Days</span></b><p data-i18n="ds.73">جلسة صباحية مدتها ساعتان، 4 أيام في الأسبوع، مع اعتماد التصميمات قبل النشر. يناسب فريقًا أكبر أو علامة تنشر كثيرًا.</p></div></div></div><div><p class="ds-svc__k" data-i18n="ds.42">ما ستحصل عليه:</p><ul class="bs-list"><li data-i18n="ds.74">مراجعة الشغل و<span dir="ltr" lang="en">Feedback</span> مكتوب.</li><li data-i18n="ds.75">ملاحظات تصحيح على الملفات.</li><li data-i18n="ds.76">توجيه للمهام القادمة.</li><li data-i18n="ds.77">ملخص شهري لأداء الفريق.</li></ul></div></div>
-<p class="ds-svc__out" data-i18n="ds.78"><b>النتيجة لشركتك</b>فريقك يتحسن شهرًا بعد شهر، وتصميماتكم تخرج بمستوى ثابت.</p>
-<div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_ad_quote" data-i18n="ds.55" data-link="companyServices"><span>اطلب عرض سعر</span></a><small data-i18n="ds.79">أقل مدة للعقد: 3 شهور.</small></div>
-</article>
-<article class="ds-wide" id="department-setup">
-<div class="ds-svc__top"><span class="num" dir="ltr">06</span><i aria-hidden="true" class="ms ms--design-process"></i></div>
-<h3><span dir="ltr" lang="en">Design Department Setup</span></h3><p class="ds-svc__sub" data-i18n="ds.200">تأسيس قسم التصميم لديك، وتسليمه جاهزًا للعمل خلال شهرين.</p>
-<div class="ds-wide__cols"><div><p class="ds-svc__k" data-i18n="ds.40">مناسبة لك إذا:</p><p class="ds-svc__fit" data-i18n="ds.201">لديكم فريق تصميم داخلي بلا نظام واضح، أو تؤسسون القسم من الصفر. نبني معًا طريقة عمل منظمة يسير عليها الفريق دون الحاجة إليّ.</p>
-<p class="ds-svc__k" data-i18n="ds.202">كيف نعمل:</p>
-<ul class="bs-list"><li data-i18n="ds.203">جلستان في الأسبوع مع الفريق، مدة كل جلسة ساعتان: نفهم طريقة العمل الحالية، ونقيّم الفريق مبدئيًا، ونطبّق النظام خطوة بخطوة.</li><li data-i18n="ds.204">في باقي الأسبوع أعمل على تجهيز النظام والملفات التي ستستلمها.</li></ul>
-<p class="ds-svc__fit ds-svc__after" data-i18n="ds.211">بعد الشهرين يمكنك الاستمرار معي في <span dir="ltr" lang="en">Remote Art Director</span>، أو العمل بالنظام وحدك.</p>
-</div><div><p class="ds-svc__k" data-i18n="ds.42">ما ستحصل عليه:</p>
-<ul class="bs-list"><li data-i18n="ds.205">الهيكل والأدوار والمسؤوليات.</li><li data-i18n="ds.206">نموذج <span dir="ltr" lang="en">Brief</span> موحّد للمهام.</li><li data-i18n="ds.207">نظام إدارة المهام والأولويات.</li><li data-i18n="ds.208">الـ <span dir="ltr" lang="en">Workflow</span> والـ <span dir="ltr" lang="en">Approval Matrix</span>.</li><li data-i18n="ds.209">آلية مراجعة التصميمات واعتمادها.</li><li data-i18n="ds.210">نظام تنظيم الملفات وأرشفتها.</li></ul>
-</div></div>
-<div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_setup_quote" data-i18n="ds.55" data-link="companyServices" data-service="Design Department Setup — تأسيس قسم التصميم"><span>اطلب عرض سعر</span></a><small data-i18n="ds.212">المدة: شهران · لفريق حتى 4 مصممين.</small></div>
-</article>
-<article class="ds-wide" id="team-development">
-<div class="ds-svc__top"><span class="num" dir="ltr">07</span><i aria-hidden="true" class="ms ms--workshop"></i></div>
-<h3><span dir="ltr" lang="en">Team Development</span></h3><p class="ds-svc__sub" data-i18n="ds.213">جلسات تدريب لفريق التصميم لديك.</p>
-<div class="ds-wide__cols"><div><p class="ds-svc__fit ds-svc__intro" data-i18n="ds.214">جلسات عملية ترفع مستوى الفريق وفهمه للبراند والتصميم.</p>
-</div><div><p class="ds-svc__k" data-i18n="ds.215">الجلسات:</p>
-<ul class="bs-list"><li data-i18n="ds.216"><b><span dir="ltr" lang="en">Branding Session</span>:</b> 3 ساعات عن فهم البراند والهوية البصرية، وكيف ينعكس ذلك على العمل اليومي.</li><li data-i18n="ds.217"><b><span dir="ltr" lang="en">Design Principles Session</span>:</b> 3 ساعات عن أساسيات التصميم وقواعده.</li><li data-i18n="ds.218"><b><span dir="ltr" lang="en">Custom Course</span>:</b> كورس مصمم حسب احتياج فريقك، نتفق على موضوعه أولًا.</li></ul>
-</div></div>
-<div class="ds-svc__foot"><a class="btn btn--primary" data-cta="ds_team_quote" data-i18n="ds.55" data-link="companyServices" data-service="Team Development — جلسات تدريب للفريق"><span>اطلب عرض سعر</span></a><small data-i18n="ds.219">الجلسة حتى 10 أشخاص.</small></div>
-</article>
-
 </div>
 </div>
 </section>
@@ -298,7 +262,7 @@
 <p class="bs-final__p" data-i18n="ds.115">ابدأ بجلسة استشارة مدتها 90 دقيقة، واعرف بالضبط ما تحتاجه شركتك.</p>
 </div>
 <div class="bs-final__buy">
-<a class="btn btn--primary btn--lg" data-cta="ds_final_book" data-i18n="ds.4" href="#consultation"><span>احجز جلسة استشارة</span></a>
+<a class="btn btn--primary btn--lg" data-cta="ds_final_book" data-i18n="ds.4" href="../design-consultation/"><span>احجز جلسة استشارة</span></a>
 </div>
 </div>
 </section>

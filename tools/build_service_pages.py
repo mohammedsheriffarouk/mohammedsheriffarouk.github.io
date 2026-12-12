@@ -9,6 +9,7 @@ import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "design-services", "index.html")
+CARDS = os.path.join(ROOT, "tools", "service-pages-source.html")
 SRC_EN = os.path.join(ROOT, "design-services", "content-en.js")
 SITE = "https://mohamed-sherif.com"
 
@@ -78,6 +79,7 @@ def esc(t):
 def main():
     src = open(SRC, encoding="utf-8").read()
     en_src = open(SRC_EN, encoding="utf-8").read()
+    cards_src = open(CARDS, encoding="utf-8").read()
 
     head = src[: src.index("</head>") + len("</head>")]
     nav = cut(src, '<body class="bs">', "</nav>")
@@ -89,8 +91,8 @@ def main():
     final_t = re.search(r'<h2 class="bs-final__t"[^>]*>.*?</h2>', src).group(0)
 
     for pg in PAGES:
-        art = cut(src, f'id="{pg["card"]}"', "</article>")
-        art = src[src.rfind("<article", 0, src.index(f'id="{pg["card"]}"')):src.index(f'id="{pg["card"]}"')] + art
+        i = cards_src.index(f'id="{pg["card"]}"')
+        art = cards_src[cards_src.rfind("<article", 0, i):cards_src.index("</article>", i) + len("</article>")]
         sub = re.search(r'<p class="ds-svc__sub"[^>]*>.*?</p>', art, re.S).group(0)
         fit = re.search(r'<p class="ds-svc__fit[^"]*"[^>]*>.*?</p>', art, re.S).group(0)
         btn = re.search(r'<a class="btn btn--primary"[^>]*>.*?</a>', art, re.S).group(0)
@@ -99,7 +101,7 @@ def main():
         btn_fin = re.sub(r'data-cta="[^"]*"', f'data-cta="sp_{pg["slug"].replace("-", "_")}_final"', btn_lg, count=1)
         card = art.replace('<article class="ds-wide"', '<article', 1).replace("<article ", '<article class="ds-wide" ', 1)
         card = re.sub(r'data-cta="([^"]*)"', lambda m: f'data-cta="sp_{m.group(1)}"', card)
-        faqs = "".join(re.search(rf'<details><summary><span data-i18n="{k}">.*?</details>', src, re.S).group(0) + "\n" for k in pg["faq"])
+        faqs = "".join(re.search(rf'<details><summary><span data-i18n="{k}">.*?</details>', cards_src, re.S).group(0) + "\n" for k in pg["faq"])
         fin_p = '<p class="bs-final__p" data-i18n="ds.115">ابدأ بجلسة استشارة مدتها 90 دقيقة، واعرف بالضبط ما تحتاجه شركتك.</p>' if pg["slug"] == "design-consultation" else f'<p class="bs-final__p" data-i18n="sp.fin.p">{AR_EXTRA["sp.fin.p"]}</p>'
         all_link = f'<a class="txtlink" href="../design-services/" data-cta="sp_all_services"><span data-i18n="sp.all">{AR_EXTRA["sp.all"]}</span><span class="arrow" aria-hidden="true"><i class="ms ms--arrow-left ms--flip-ltr" aria-hidden="true"></i></span></a>'
         name = re.sub(r"<br>", " ", pg["h1"]).rstrip(".")
@@ -116,7 +118,7 @@ def main():
               "areaServed": ["EG", "SA", "AE", "OM", "KW", "QA", "BH"], "url": f"{SITE}/{pg['slug']}/"}
         h = h.replace("</head>", f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>')
 
-        n = nav.replace('href="#consultation"', 'href="#details"')
+        n = nav.replace('href="../design-consultation/"', 'href="#details"') if pg["slug"] == "design-consultation" else nav
 
         body = f'''<main id="main">
 <header class="bs-hero ds-hero" id="top">
