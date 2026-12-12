@@ -6,7 +6,7 @@ const EN = {
   "soon": "Link coming soon",
   "nav.label": "Navigation",
   "nav.home": "Home",
-  "meta.title": "One : One Session — 1:1 Mentoring with Mohamed Sherif",
+  "meta.title": "Mentoring — a 1:1 session with Mohamed Sherif",
   "meta.desc": "A 90-minute one-to-one session with Mohamed Sherif: your level assessed across 8 axes of identity design, one of your projects reviewed, and a practical plan to apply right away.",
   "nav.dur": "90 min",
   "cta.book": "Book Your Session",
@@ -114,5 +114,5 @@ const EN = {
   "fin.t": "Start from your real level.",
   "fin.p": "90 minutes on your own work, and a plan you can apply right away.",
   "fin.web": "Not ready yet? Watch the free webinar Branding The Big Picture",
-  "bar.t": "One : One Session · 1,500 EGP"
+  "bar.t": "Mentoring · 1,500 EGP"
 };

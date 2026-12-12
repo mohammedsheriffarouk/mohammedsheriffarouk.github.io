@@ -11,7 +11,7 @@
     { p: "brand-identity/", ar: "الهوية البصرية",   en: "Brand Identity" },
     { p: "design-services/", ar: "خدمات التصميم",    en: "Design Services" },
     { p: "brand-set/",      ar: "كورس BRAND-SET",   en: "BRAND-SET Course" },
-    { p: "mentoring/",      ar: "جلسة One : One",   en: "One : One Session" },
+    { p: "mentoring/",      ar: "Mentoring",        en: "Mentoring" },
     { p: "workshops/",      ar: "ويبينارات مجانية",  en: "Free Webinars" },
     { p: "digital-products/", ar: "منتجات رقمية",    en: "Digital Products" },
     { p: "blog/",           ar: "المدونة",           en: "Blog" }
