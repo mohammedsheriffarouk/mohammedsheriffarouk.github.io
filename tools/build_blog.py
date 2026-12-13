@@ -124,7 +124,7 @@ def head(title, desc, canonical, pre, og_type="website", image=None, extra=""):
   if(l!=="en"&&l!=="ar"){{l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}}
   if(l==="en"){{document.documentElement.lang="en";document.documentElement.dir="ltr"}}}})();
   </script>
-  <link rel="stylesheet" href="{pre}style.css?v=20261213b">
+  <link rel="stylesheet" href="{pre}style.css?v=20261213c">
   <link rel="stylesheet" href="{pre}assets/service.css?v=20261025h">
   <link rel="stylesheet" href="{pre}assets/blog.css?v={V}">{extra}
 </head>
