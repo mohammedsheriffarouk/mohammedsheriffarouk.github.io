@@ -45,7 +45,7 @@
   --t-caption:12px;  --lh-caption:1.3334;
 
   --w:980px;
-  --w-wide:1260px;
+  --w-wide:min(1520px, calc(100vw - 96px));
   --sec:120px;
   --gap:20px;
   --ease:cubic-bezier(.28,.11,.32,1);
@@ -628,7 +628,7 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
 .scene--sec{margin:0 0 48px}
 /* Split hero: text beside the scene on wide screens (service pages) */
 @media (min-width:1100px){
-  .bs-hero.ds-hero--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:56px;width:min(1240px,100%);margin-inline:auto;padding-inline:40px;box-sizing:border-box}
+  .bs-hero.ds-hero--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:56px;width:var(--w-wide);margin-inline:auto;padding-inline:0;box-sizing:border-box}
   .ds-hero--split .bs-hero__grid{width:auto;max-width:none;padding:0;margin:0;text-align:start;justify-items:start;place-items:start}
   .ds-hero--split .bs-hero__grid>*{margin-inline:0;text-align:start}
   .bs-hero.ds-hero--split .bs-hero__name{font-size:clamp(44px,4.3vw,68px)}
@@ -643,3 +643,4 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
 .bs-wrap--wide .bs-head{max-width:var(--w)}
 @media (min-width:1101px){#for-companies .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1101px){#for-designers .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#for-designers .tile{padding-inline:24px}#for-designers .tile__img{width:calc(100% + 48px);margin-inline:-24px}}
+.nav{padding-inline:max(22px,calc((100vw - var(--w-wide)) / 2))}
