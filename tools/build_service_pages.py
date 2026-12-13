@@ -15,7 +15,7 @@ SITE = "https://mohamed-sherif.com"
 
 PAGES = [
     {
-        "slug": "remote-art-director", "card": "art-director", "h1": "Remote<br>Art Director.",
+        "slug": "remote-art-director", "scene_alt": "Illustration: empty director’s chair facing an open laptop on a low table", "card": "art-director", "h1": "Remote<br>Art Director.",
         "title_ar": "Remote Art Director — مدير فني لفريق التصميم في شركتك | محمد شريف",
         "title_en": "Remote Art Director — an Art Director for your design team | Mohamed Sherif",
         "desc_ar": "Art Director لفريق التصميم في شركتك دون تكلفة تعيين: جلسات صباحية يومين أو 4 أيام في الأسبوع، مراجعة وملاحظات مكتوبة، وملخص شهري. أونلاين لمصر والخليج.",
@@ -23,7 +23,7 @@ PAGES = [
         "faq": ["ds.111", "ds.220", "ds.101", "ds.109"],
     },
     {
-        "slug": "design-department-setup", "card": "department-setup", "h1": "Design<br>Department Setup.",
+        "slug": "design-department-setup", "scene_alt": "Illustration: half-assembled shelving unit with a red shelf and boxes", "card": "department-setup", "h1": "Design<br>Department Setup.",
         "title_ar": "Design Department Setup — تأسيس قسم التصميم في شهرين | محمد شريف",
         "title_en": "Design Department Setup — your design department running in two months | Mohamed Sherif",
         "desc_ar": "تأسيس قسم التصميم في شركتك وتسليمه جاهزًا للعمل خلال شهرين: الهيكل والأدوار، نموذج Brief موحد، الـ Workflow، وآلية مراجعة واعتماد التصميمات.",
@@ -31,7 +31,7 @@ PAGES = [
         "faq": ["ds.220", "ds.101", "ds.109"],
     },
     {
-        "slug": "team-development", "card": "team-development", "h1": "Team<br>Development.",
+        "slug": "team-development", "scene_alt": "Illustration: three paper steps rising to a red flag", "card": "team-development", "h1": "Team<br>Development.",
         "title_ar": "Team Development — جلسات تدريب لفريق التصميم | محمد شريف",
         "title_en": "Team Development — training sessions for your design team | Mohamed Sherif",
         "desc_ar": "جلسات تدريب عملية لفريق التصميم في شركتك: Branding Session، وDesign Principles Session، وكورس مصمم حسب احتياج الفريق. أونلاين أو في مقر الشركة.",
@@ -39,7 +39,7 @@ PAGES = [
         "faq": ["ds.222", "ds.109"],
     },
     {
-        "slug": "design-consultation", "card": "consultation", "h1": "Design<br>Consultation.",
+        "slug": "design-consultation", "scene_alt": "Illustration: two chairs facing each other across a small table with two cups", "card": "consultation", "h1": "Design<br>Consultation.",
         "title_ar": "Design Consultation — جلسة استشارة تصميم 90 دقيقة | محمد شريف",
         "title_en": "Design Consultation — a 90-minute design consultation | Mohamed Sherif",
         "desc_ar": "جلسة أونلاين مدتها 90 دقيقة تعرف فيها هويتك وتصميماتك محتاجة إيه بالضبط: تقييم مختصر لأهم المشاكل وخطوات تالية واضحة.",
@@ -84,7 +84,6 @@ def main():
     head = src[: src.index("</head>") + len("</head>")]
     nav = cut(src, '<body class="bs">', "</nav>")
     tail = src[src.index("</main>") + len("</main>"):]
-    work = cut(src, '<ul class="bs-wrap ds-work"', "</ul>")
     meta = cut(src, '<p class="ds-intro__meta"', "</p>")
     steps = cut(src, '<ol class="ds-steps">', "</ol>")
     final_kicker = re.search(r'<p class="bs-kicker caps" data-i18n="ds.113">.*?</p>', src).group(0)
@@ -133,7 +132,7 @@ def main():
 </div>
 {meta}
 </div>
-{work}
+<figure class="bs-wrap scene"><img src="../assets/scenes/{pg["slug"]}.webp" srcset="../assets/scenes/{pg["slug"]}-640.webp 640w, ../assets/scenes/{pg["slug"]}.webp 1280w" sizes="(max-width: 1100px) 100vw, 1040px" width="1280" height="720" alt="{pg["scene_alt"]}" fetchpriority="high" decoding="async"></figure>
 </header>
 <section aria-labelledby="det-title" class="bs-sec bs-sec--soft ds-sec" id="details">
 <div class="bs-wrap">

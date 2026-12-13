@@ -617,3 +617,11 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
 
 .sec--grey .tile{background:var(--white)}
 .tile--wide{grid-column:1 / -1}
+
+/* Illustration scenes (assets/scenes/) — paper-cutout set, 16:9 */
+.scene{margin-top:56px;margin-bottom:0}
+.scene img,.ds-svc__img img,.nf__img img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#D9D5CE}
+.tile__img{display:block;width:calc(100% + 72px);max-width:none;height:auto;aspect-ratio:16/9;margin:-36px -36px 16px;background:#D9D5CE}
+.ds-svc__img{margin:-32px -32px 24px}
+.nf__img{width:min(560px,100%);margin:0 0 8px}
+@media (max-width:734px){.scene{margin-top:36px}.tile__img{width:calc(100% + 48px);margin:-28px -24px 14px}.ds-svc__img{margin:-24px -24px 20px}}

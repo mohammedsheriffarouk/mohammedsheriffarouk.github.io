@@ -124,7 +124,7 @@ def head(title, desc, canonical, pre, og_type="website", image=None, extra=""):
   if(l!=="en"&&l!=="ar"){{l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}}
   if(l==="en"){{document.documentElement.lang="en";document.documentElement.dir="ltr"}}}})();
   </script>
-  <link rel="stylesheet" href="{pre}style.css?v=20261212c">
+  <link rel="stylesheet" href="{pre}style.css?v=20261213a">
   <link rel="stylesheet" href="{pre}assets/service.css?v=20261025h">
   <link rel="stylesheet" href="{pre}assets/blog.css?v={V}">{extra}
 </head>
@@ -305,6 +305,7 @@ def build():
     <h1 class="bs-hero__name" lang="en" dir="ltr">Notes on Branding.</h1>
     <p class="bs-hero__lead" data-i18n="hero.lead">مقالات تعليمية عن تصميم الهوية البصرية والبراندنج: أفكار، أدوات، وأخطاء شائعة وطريقة تجنبها.</p>
   </div>
+  <figure class="bs-wrap scene"><img src="../assets/scenes/blog.webp" srcset="../assets/scenes/blog-640.webp 640w, ../assets/scenes/blog.webp 1280w" sizes="(max-width: 1100px) 100vw, 1040px" width="1280" height="720" alt="Illustration: open book with a red ribbon bookmark and a paper airplane" fetchpriority="high" decoding="async"></figure>
 </header>
 <main id="main">
   <section class="bs-sec bl-list" aria-label="المقالات" data-i18n-attr="aria-label:list.label">

@@ -30,7 +30,7 @@
   if(l!=="en"&&l!=="ar"){l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
   if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
   </script>
-  <link rel="stylesheet" href="../style.css?v=20261212c">
+  <link rel="stylesheet" href="../style.css?v=20261213a">
   <link rel="stylesheet" href="../assets/service.css?v=20261025h">
   <style>
   .ds-draft{background:#000;color:#fff;font-size:var(--t-small);padding:10px 20px;text-align:center}
@@ -62,7 +62,8 @@
   .ds-pick a:hover{background:var(--grey)}
   .ds-pick b{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
   .ds-pick b .ms{--ms-size:18px;color:var(--red-text)}
-  .ds-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ds-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:1068px){.ds-svc{grid-template-columns:minmax(0,1fr)}}
   .ds-svc>article{background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;scroll-margin-top:72px}
   .ds-svc>article.ds-wide{grid-column:1 / -1}
   .ds-svc__top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:var(--t-small);font-weight:600}
@@ -132,7 +133,7 @@
 </div>
 <p class="ds-intro__meta" data-i18n="ds.6"><span><i aria-hidden="true" class="ms ms--experience"></i>في التصميم منذ 2016، والهوية البصرية منذ 2020</span><span><i aria-hidden="true" class="ms ms--location"></i>أونلاين لشركات مصر والخليج</span></p>
 </div>
-<ul class="bs-wrap ds-work" aria-label="Selected work"><li><img src="../assets/projects/project-2.jpg" alt="Elite Construction — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-1.jpg" alt="Arc De Sol — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-4.jpg" alt="Mashariq — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li><li><img src="../assets/projects/project-3.jpg" alt="Comet Group — brand identity by Mohamed Sherif" width="1200" height="900" loading="lazy"></li></ul>
+<figure class="bs-wrap scene"><img src="../assets/scenes/design-consultation.webp" srcset="../assets/scenes/design-consultation-640.webp 640w, ../assets/scenes/design-consultation.webp 1280w" sizes="(max-width: 1100px) 100vw, 1040px" width="1280" height="720" alt="Illustration: two chairs facing each other across a small table with two cups" fetchpriority="high" decoding="async"></figure>
 </header>
 <section aria-labelledby="det-title" class="bs-sec bs-sec--soft ds-sec" id="details">
 <div class="bs-wrap">
