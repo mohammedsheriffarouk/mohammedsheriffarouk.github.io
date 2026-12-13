@@ -135,7 +135,7 @@ def main():
 </div>
 {meta}
 </div>
-<figure class="bs-wrap scene"><img src="../assets/scenes/{pg["slug"]}.webp" srcset="../assets/scenes/{pg["slug"]}-640.webp 640w, ../assets/scenes/{pg["slug"]}.webp 1280w" sizes="(max-width: 1100px) 100vw, 1040px" width="1280" height="720" alt="{pg["scene_alt"]}" fetchpriority="high" decoding="async"></figure>
+<figure class="bs-wrap scene"><img src="../assets/scenes/{pg["slug"]}.webp?v=2" srcset="../assets/scenes/{pg["slug"]}-640.webp?v=2 640w, ../assets/scenes/{pg["slug"]}.webp?v=2 1280w" sizes="(max-width: 1100px) 100vw, 1040px" width="1280" height="720" alt="{pg["scene_alt"]}" fetchpriority="high" decoding="async"></figure>
 </header>
 <section aria-labelledby="det-title" class="bs-sec bs-sec--soft ds-sec" id="details">
 <div class="bs-wrap">

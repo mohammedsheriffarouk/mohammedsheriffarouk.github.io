@@ -635,3 +635,11 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
   .bs-hero.ds-hero--split .ds-intro__cta,.bs-hero.ds-hero--split .ds-intro__meta{justify-content:flex-start}
   .ds-hero--split .scene{margin:0;width:100%;max-width:none;padding:0}
 }
+/* Tiles with a scene: image always flush to the top, arrow pinned to the bottom */
+.tile:has(.tile__img){justify-content:flex-start}
+.tile:has(.tile__img) .tile__go{margin-top:auto;padding-top:8px}
+/* Wide layout for visual content: text stays at --w, images and grids use --w-wide */
+.bs-wrap.bs-wrap--wide{width:var(--w-wide)}
+.bs-wrap--wide .bs-head{max-width:var(--w)}
+@media (min-width:1101px){#for-companies .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1101px){#for-designers .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#for-designers .tile{padding-inline:24px}#for-designers .tile__img{width:calc(100% + 48px);margin-inline:-24px}}
