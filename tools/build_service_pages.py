@@ -13,6 +13,8 @@ CARDS = os.path.join(ROOT, "tools", "service-pages-source.html")
 SRC_EN = os.path.join(ROOT, "design-services", "content-en.js")
 SITE = "https://mohamed-sherif.com"
 
+SPLIT = {"remote-art-director"}  # pages using the two-column hero
+
 PAGES = [
     {
         "slug": "remote-art-director", "scene_alt": "Illustration: empty director’s chair facing an open laptop on a low table", "card": "art-director", "h1": "Remote<br>Art Director.",
@@ -119,8 +121,9 @@ def main():
 
         n = nav.replace('href="../design-consultation/"', 'href="#details"') if pg["slug"] == "design-consultation" else nav
 
+        split = " ds-hero--split" if pg["slug"] in SPLIT else ""
         body = f'''<main id="main">
-<header class="bs-hero ds-hero" id="top">
+<header class="bs-hero ds-hero{split}" id="top">
 <div class="bs-wrap bs-hero__grid">
 <p class="bs-kicker caps" lang="en" dir="ltr">Design Services · For Companies</p>
 <h1 class="bs-hero__name bs-hero__name--wrap" lang="en" dir="ltr">{pg["h1"]}</h1>
