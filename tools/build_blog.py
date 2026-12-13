@@ -124,7 +124,7 @@ def head(title, desc, canonical, pre, og_type="website", image=None, extra=""):
   if(l!=="en"&&l!=="ar"){{l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}}
   if(l==="en"){{document.documentElement.lang="en";document.documentElement.dir="ltr"}}}})();
   </script>
-  <link rel="stylesheet" href="{pre}style.css?v=20261213j">
+  <link rel="stylesheet" href="{pre}style.css?v=20261213m">
   <link rel="stylesheet" href="{pre}assets/service.css?v=20261025h">
   <link rel="stylesheet" href="{pre}assets/blog.css?v={V}">{extra}
 </head>
@@ -243,7 +243,7 @@ def build():
     </aside>'''
         rel_html = ""
         if related:
-            rel_html = f'''<section class="bl-related" aria-labelledby="rel-t"><div class="bs-wrap">
+            rel_html = f'''<section class="bl-related" aria-labelledby="rel-t"><div class="bs-wrap bs-wrap--wide">
     <h2 id="rel-t" class="bl-related__t">{bi('مقالات أخرى', 'More articles')}</h2>
     <div class="bl-cards">{''.join(card(q, pre) for q in related)}</div>
   </div></section>'''
@@ -309,7 +309,7 @@ def build():
 </header>
 <main id="main">
   <section class="bs-sec bl-list" aria-label="المقالات" data-i18n-attr="aria-label:list.label">
-    <div class="bs-wrap">{chips}{listing}</div>
+    <div class="bs-wrap bs-wrap--wide">{chips}{listing}</div>
   </section>
 </main>'''
     en = dict(BASE_EN, **{"meta.title": "Blog — Mohamed Sherif", "meta.desc": "Articles on visual identity design and branding by Mohamed Sherif: ideas, tools, and common mistakes and how to avoid them.",

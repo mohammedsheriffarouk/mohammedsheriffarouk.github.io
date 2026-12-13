@@ -13,7 +13,7 @@ CARDS = os.path.join(ROOT, "tools", "service-pages-source.html")
 SRC_EN = os.path.join(ROOT, "design-services", "content-en.js")
 SITE = "https://mohamed-sherif.com"
 
-SPLIT = {"remote-art-director"}  # pages using the two-column hero
+SPLIT = {"remote-art-director", "design-department-setup", "team-development", "design-consultation"}  # pages using the two-column hero
 
 PAGES = [
     {

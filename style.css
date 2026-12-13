@@ -644,3 +644,8 @@ html[dir=rtl] .nav__cta::after{transform:scaleX(-1)}
 @media (min-width:1101px){#for-companies .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1101px){#for-designers .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#for-designers .tile{padding-inline:24px}#for-designers .tile__img{width:calc(100% + 48px);margin-inline:-24px}}
 .nav{padding-inline:max(22px,calc((100vw - var(--w-wide)) / 2))}
+/* Stacked hero scenes (pages without a split hero): wide, cropped to 2:1 so the hero stays short */
+.bs-hero:not(.ds-hero--split) .bs-wrap.scene{width:var(--w-wide)}
+.bs-hero:not(.ds-hero--split) .bs-wrap.scene img{aspect-ratio:2/1;object-fit:cover}
+@media (max-width:734px){.bs-hero:not(.ds-hero--split) .bs-wrap.scene img{aspect-ratio:16/9}}
+@media (max-width:734px){.bs-hero h1.bs-hero__name--wrap{font-size:min(48px,10.5vw)}}
