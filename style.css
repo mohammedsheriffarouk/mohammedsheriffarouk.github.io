@@ -249,7 +249,7 @@ html[lang=en] .lang__ar{display:inline}
 .proof-wrap{margin-top:48px}
 .proof{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .proof::-webkit-scrollbar{display:none}
-.proof li{flex:0 0 clamp(220px,22vw,290px);scroll-snap-align:start}
+.proof li{flex:0 0 clamp(286px,28.6vw,377px);scroll-snap-align:start}
 .proof__item{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--grey-2);cursor:zoom-in;overflow:hidden}
 .proof__item img{width:100%;height:100%;object-fit:cover;transition:transform var(--d-slow) var(--ease-smooth-out)}
 .proof__item:hover img{transform:scale(1.02)}
