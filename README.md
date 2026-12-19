@@ -131,3 +131,16 @@ No webinar coming up? Hide the whole section by writing `hidden` in its tag: `<s
 - Every number counts up when it scrolls into view (+860 students, 2016, 2020, 6 lectures). To change one, edit `data-count="…"` in `index.html` and the visible number next to it. Years start counting from `data-from="2000"`.
 - Sections fade in gently on scroll.
 - Everything turns off automatically for visitors who set "reduce motion" on their device.
+
+## Build (run in this order after any content change)
+
+```
+python3 tools/build_service_pages.py   # company service pages from design-services/
+python3 tools/build_blog.py            # blog, RSS, sitemap  (--drafts to preview drafts locally)
+python3 tools/build_en.py              # English copies under /en/, hreflang, sitemap alternates
+```
+
+Arabic pages are the hand-written HTML; English pages in /en/ are generated from each page's
+content-en.js — edit the Arabic HTML or content-en.js, never the files in /en/.
+robots.txt is hand-maintained (AI search bots allowed, AI training bots blocked).
+On every push to main, .github/workflows/indexnow.yml tells Bing/IndexNow about changed pages.

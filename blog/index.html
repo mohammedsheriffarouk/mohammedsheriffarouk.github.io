@@ -23,15 +23,11 @@
   <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/NotoSansArabic-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-  (function(){var q=new URLSearchParams(location.search).get("lang"),l=q;
-  if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}
-  if(l!=="en"&&l!=="ar"){l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
-  if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
-  </script>
+  <script>/* set language before first paint (explicit choice only, so crawlers always get Arabic) */(function(){var l=new URLSearchParams(location.search).get("lang");if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();</script>
   <link rel="stylesheet" href="../style.css?v=20261213m">
   <link rel="stylesheet" href="../assets/service.css?v=20261025h">
-  <link rel="stylesheet" href="../assets/blog.css?v=20261121e">
+  <link rel="stylesheet" href="../assets/blog.css?v=20261219a">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://mohamed-sherif.com/blog/#blog", "name": "مدونة محمد شريف", "alternateName": "Mohamed Sherif — Blog", "url": "https://mohamed-sherif.com/blog/", "inLanguage": "ar", "author": {"@id": "https://mohamed-sherif.com/#person"}, "publisher": {"@id": "https://mohamed-sherif.com/#person"}, "blogPost": [{"@type": "BlogPosting", "headline": "شركتك لها أكثر من نشاط؟ كيف تنظّم علاماتك التجارية تحت مظلة واحدة", "url": "https://mohamed-sherif.com/blog/brand-architecture/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "نقاط التواصل: أين يقابلك عميلك، ولماذا يجب أن تبدو واحدًا في كل مكان", "url": "https://mohamed-sherif.com/blog/brand-consistency-touchpoints/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "ماذا يتضمن دليل الهوية البصرية، وكيف تعرف أن دليلك يعمل فعلًا؟", "url": "https://mohamed-sherif.com/blog/brand-guidelines-contents/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "البريف: أهم صفحة يكتبها مصمم الهوية قبل أن يفتح أي برنامج", "url": "https://mohamed-sherif.com/blog/design-brief-before-identity/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "أنواع الشعارات الخمسة، وكيف تعرف أيها يناسب شركتك", "url": "https://mohamed-sherif.com/blog/logo-types/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "اللوجو والهوية البصرية والبراند: ما الفرق، ولماذا يهمّك كصاحب شركة؟", "url": "https://mohamed-sherif.com/blog/logo-vs-visual-identity-vs-brand/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "لوحة المزاج وعرض الكونسبت: كيف تقدّم هويتك للعميل وتتجنب «ده مش اللي في بالي»", "url": "https://mohamed-sherif.com/blog/mood-board-concept-presentation/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}, {"@type": "BlogPosting", "headline": "هل تحتاج شركتك Rebranding أم مجرد تجديد للهوية؟", "url": "https://mohamed-sherif.com/blog/rebranding-or-brand-refresh/", "datePublished": "2026-11-21", "dateModified": "2026-12-19"}]}</script>
 </head>
 <body class="bs bl">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -125,8 +121,8 @@
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>const EN = {"skip": "Skip to content", "close": "Close", "newtab": "(opens in a new tab)", "soon": "Link coming soon", "nav.label": "Navigation", "nav.home": "Home", "nav.cta": "The Course", "meta.title": "Blog — Mohamed Sherif", "meta.desc": "Articles on visual identity design and branding by Mohamed Sherif: ideas, tools, and common mistakes and how to avoid them.", "hero.lead": "Articles on visual identity design and branding: ideas, tools, and common mistakes and how to avoid them.", "list.label": "Articles"};</script>
-<script src="../script.js?v=20261212a" defer></script>
+<script src="../script.js?v=20261219b" defer></script>
 <script>document.addEventListener("click",function(e){var c=e.target.closest(".bl-chip");if(!c)return;document.querySelectorAll(".bl-chip").forEach(function(x){x.classList.toggle("is-on",x===c)});var f=c.dataset.f;document.querySelectorAll(".bl-list .bl-card").forEach(function(a){a.hidden=!!f&&a.dataset.cat!==f})});</script>
-<script src="../assets/js/drawer.js?v=20261212a" charset="utf-8" defer></script>
+<script src="../assets/js/drawer.js?v=20261219a" charset="utf-8" defer></script>
 </body>
 </html>

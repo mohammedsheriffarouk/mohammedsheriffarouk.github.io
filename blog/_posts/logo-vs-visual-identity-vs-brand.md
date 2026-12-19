@@ -1,6 +1,7 @@
 ---
 slug: logo-vs-visual-identity-vs-brand
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: الهوية البصرية
 category_en: Visual Identity
 title_ar: اللوجو والهوية البصرية والبراند: ما الفرق، ولماذا يهمّك كصاحب شركة؟
@@ -9,6 +10,10 @@ desc_ar: ثلاث كلمات تُستخدم كأنها شيء واحد، لكن 
 desc_en: Three words used as if they meant the same thing, though each means a different budget, timeline and result.
 cover: assets/blog/logo-vs-visual-identity-vs-brand.jpg
 cta: identity
+answer_ar: اللوجو هو العلامة التي تميّز اسمك، والهوية البصرية هي النظام الكامل حوله من ألوان وخطوط وعناصر وطريقة تطبيق، والبراند هو الانطباع الذي يتكوّن عن شركتك في أذهان الناس من كل تعاملاتهم معها. كل واحد منها يعني ميزانية ومدة ونتيجة مختلفة. فلو كان عندك نشاط جديد فأنت تحتاج هوية بصرية لا لوجو فقط، ولو كان الناس يرونك أقل من مستواك فالمشكلة في البراند.
+answer_en: The logo is the mark that identifies your name; the visual identity is the whole system around it, colours, type, elements and how they are applied; the brand is the impression people form of your company from every interaction with it. Each means a different budget, timeline and result. A new business needs a visual identity, not just a logo; if people see you as less than you are, the problem is the brand.
+source1: The Brand Gap — Marty Neumeier (New Riders) | https://www.oreilly.com/library/view/-/0321348109/
+source2: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 يطلب كثير من أصحاب الشركات «لوجو» وهم يقصدون هوية كاملة، ويطلب آخرون «براند» وهم يقصدون لوجو. المشكلة ليست في الكلمات نفسها، بل في أن كل كلمة منها تعني ميزانية مختلفة، ومدة مختلفة، ونتيجة مختلفة. وحين يختلط المعنى، يدفع صاحب الشركة ثمن شيء ثم يكتشف أنه كان يحتاج شيئًا آخر.

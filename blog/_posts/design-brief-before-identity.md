@@ -1,6 +1,7 @@
 ---
 slug: design-brief-before-identity
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: مهنة التصميم
 category_en: Design Practice
 title_ar: البريف: أهم صفحة يكتبها مصمم الهوية قبل أن يفتح أي برنامج
@@ -9,6 +10,9 @@ desc_ar: معظم مشاكل مشاريع الهوية لا تبدأ في الت
 desc_en: Most identity project problems start before the design. The client brief vs the creative brief, and how to write one that protects you.
 cover: assets/blog/design-brief-before-identity.jpg
 cta: brandSet
+answer_ar: البريف هو الوثيقة التي تحدد ما المطلوب من مشروع الهوية قبل أن يبدأ التصميم. هناك بريف العميل، وهو ما يقوله عن مشروعه وغالبًا يكون ناقصًا، والبريف الإبداعي الذي يكتبه المصمم بعد أن يسأل ويفهم. البريف الجيد يجيب عن خمسة أسئلة على الأقل: لماذا الآن، ومن الجمهور، وما الرسالة الأهم، ومن المنافسون، وأين ستُستخدم الهوية.
+answer_en: The brief is the document that defines what an identity project must achieve before any design starts. There is the client brief, what the client says about the project and is usually incomplete, and the creative brief the designer writes after asking and understanding. A good brief answers at least five questions: why now, who the audience is, what the key message is, who the competitors are, and where the identity will be used.
+source1: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 «ده مش اللي في بالي». جملة سمعها كل مصمم تقريبًا بعد أيام من العمل على مشروع هوية. والسبب نادرًا ما يكون ضعف التصميم نفسه، بل غموض ما كان مطلوبًا من البداية.

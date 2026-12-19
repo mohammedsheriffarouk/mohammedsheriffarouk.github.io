@@ -1,3 +1,30 @@
+# mohamed-sherif.com — crawler rules
+# Search engines and AI search/answer bots that fetch a page and link back to it are welcome.
+# AI training crawlers that copy content into model training sets are blocked.
+
+# --- AI search & user-triggered fetchers: allowed ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /blog/_posts/
+Disallow: /tools/
+
+# --- AI training crawlers: blocked ---
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
+# --- Everyone else (Googlebot, Bingbot, Applebot, ...) ---
 User-agent: *
 Allow: /
 Disallow: /blog/_posts/

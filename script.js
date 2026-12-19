@@ -50,7 +50,7 @@ const FORM_CONFIG = {
 };
 
 /* Default language when a visitor arrives for the first time: "ar" or "en" */
-const DEFAULT_LANG = String(navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+const DEFAULT_LANG = "ar"; /* crawlers and first-time visitors get Arabic; English pages live at /en/ */
 
 /* =========================================================
    Below this line: behavior. No need to edit.
@@ -113,7 +113,12 @@ const DEFAULT_LANG = String(navigator.language || "").toLowerCase().indexOf("ar"
   }
 
   const urlLang = new URLSearchParams(location.search).get("lang");
-  const startLang = urlLang === "en" || urlLang === "ar" ? urlLang : (store.get() || DEFAULT_LANG);
+  /* Pages with a separate English URL (/en/...) carry hreflang links and data-page-lang:
+     their language is fixed by the URL, and the toggle moves to the other URL. */
+  const PAGE_LANG = root.getAttribute("data-page-lang");
+  const ALT = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => { ALT[l.hreflang] = l.href; });
+  const startLang = PAGE_LANG || (urlLang === "en" || urlLang === "ar" ? urlLang : (store.get() || DEFAULT_LANG));
 
   /* ---------- Toast ---------- */
   const toast = document.querySelector(".toast");
@@ -166,6 +171,7 @@ const DEFAULT_LANG = String(navigator.language || "").toLowerCase().indexOf("ar"
   document.querySelectorAll("[data-lang-toggle]").forEach((b) =>
     b.addEventListener("click", () => {
       const next = lang === "en" ? "ar" : "en";
+      if (PAGE_LANG && ALT[next]) { store.set(next); location.href = new URL(ALT[next]).pathname + location.hash; return; }
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setLang(next, true); return; }
       document.body.classList.add("t-lang-out");
       setTimeout(() => { setLang(next, true); void document.body.offsetWidth; document.body.classList.remove("t-lang-out"); }, 150);
@@ -273,7 +279,8 @@ const DEFAULT_LANG = String(navigator.language || "").toLowerCase().indexOf("ar"
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    document.querySelectorAll(".head, .bs-head").forEach((h) => { if (!h.closest(".hero, .bs-hero")) h.classList.add("reveal", "t-stagger"); });
+    /* headings already on screen at load are shown at once (no fade), so they count for the first paint */
+    document.querySelectorAll(".head, .bs-head").forEach((h) => { if (!h.closest(".hero, .bs-hero") && h.getBoundingClientRect().top > innerHeight) h.classList.add("reveal", "t-stagger"); });
     document.querySelectorAll(".card__img img, .proof__item img, .about__photo img").forEach((im) => {
       if (im.complete && im.naturalWidth) return;
       im.classList.add("t-img");

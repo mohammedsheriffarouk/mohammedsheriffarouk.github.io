@@ -1,25 +1,135 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mohamed-sherif.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/brand-set/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/mentoring/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/workshops/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/brand-identity/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/design-services/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/remote-art-director/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/design-department-setup/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/team-development/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/design-consultation/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/digital-products/</loc><lastmod>2026-12-13</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://mohamed-sherif.com/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/brand-set/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/brand-set/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/brand-set/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/brand-set/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/brand-set/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/brand-set/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/brand-set/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/brand-set/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/mentoring/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/mentoring/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/mentoring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/mentoring/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/mentoring/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/mentoring/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/mentoring/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/mentoring/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/workshops/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/workshops/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/workshops/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/workshops/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/brand-identity/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/brand-identity/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/brand-identity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/brand-identity/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/brand-identity/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/brand-identity/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/brand-identity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/brand-identity/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/design-services/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-services/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/design-services/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-services/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/remote-art-director/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/remote-art-director/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/remote-art-director/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/remote-art-director/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/remote-art-director/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/remote-art-director/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/remote-art-director/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/remote-art-director/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/design-department-setup/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-department-setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-department-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-department-setup/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/design-department-setup/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-department-setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-department-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-department-setup/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/team-development/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/team-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/team-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/team-development/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/team-development/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/team-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/team-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/team-development/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/design-consultation/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-consultation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-consultation/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/design-consultation/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/design-consultation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/design-consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/design-consultation/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/digital-products/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/digital-products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/digital-products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/digital-products/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/digital-products/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/digital-products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/digital-products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/digital-products/"/>
+  </url>
   <url><loc>https://mohamed-sherif.com/mockup-builder/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mohamed-sherif.com/dieline-lab/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/pricing-calculator/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/branding-brief/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/branding-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/branding-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/branding-brief/"/>
+  </url>
+  <url><loc>https://mohamed-sherif.com/en/branding-brief/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/branding-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/branding-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/branding-brief/"/>
+  </url>
   <url><loc>https://mohamed-sherif.com/blog/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/brand-architecture/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/brand-consistency-touchpoints/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/brand-guidelines-contents/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/design-brief-before-identity/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/logo-types/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/logo-vs-visual-identity-vs-brand/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/mood-board-concept-presentation/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://mohamed-sherif.com/blog/rebranding-or-brand-refresh/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/brand-architecture/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/brand-consistency-touchpoints/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/brand-guidelines-contents/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/design-brief-before-identity/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/logo-types/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/logo-vs-visual-identity-vs-brand/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/mood-board-concept-presentation/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mohamed-sherif.com/blog/rebranding-or-brand-refresh/</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

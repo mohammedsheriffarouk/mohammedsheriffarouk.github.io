@@ -3,7 +3,12 @@
 (function () {
   var me = document.currentScript;
   var ROOT = me ? new URL("../../", me.src).href : "/";
-  var u = function (p) { return new URL(p, ROOT).href; };
+  var ENP = (document.querySelector('meta[name="ms-en-pages"]') || {}).content;
+  var ENSET = ENP !== undefined ? ("," + ENP + ",") : null;
+  var u = function (p) {
+    if (ENSET && ENSET.indexOf("," + p.split("#")[0] + ",") !== -1) return new URL("en/" + p, ROOT).href;
+    return new URL(p, ROOT).href;
+  };
 
   var PAGES = [
     { p: "",               ar: "الرئيسية",          en: "Home" },

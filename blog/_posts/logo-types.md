@@ -1,6 +1,7 @@
 ---
 slug: logo-types
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: الهوية البصرية
 category_en: Visual Identity
 title_ar: أنواع الشعارات الخمسة، وكيف تعرف أيها يناسب شركتك
@@ -9,6 +10,9 @@ desc_ar: الشعار النصي، والحروف الأولى، والرمز، 
 desc_en: Wordmark, lettermark, symbol, combination mark and emblem, and when each one works.
 cover: assets/blog/logo-types.jpg
 cta: identity
+answer_ar: هناك خمسة أنواع أساسية من الشعارات: الشعار النصي (Wordmark)، وشعار الحروف الأولى (Lettermark)، والرمز (Symbol)، والشعار المركّب من رمز ونص (Combination Mark)، والختم (Emblem). يناسب الشعار النصي الأسماء القصيرة المميزة، والحروف الأولى الأسماء الطويلة المعروفة، أما الرمز وحده فيحتاج سنوات حتى يُعرف. لأغلب الشركات الجديدة، الشعار المركّب هو الاختيار الأكثر أمانًا.
+answer_en: There are five basic logo types: wordmark, lettermark, symbol, combination mark (symbol plus name) and emblem. A wordmark suits a short, distinctive name; a lettermark suits a long name that is already known; a symbol on its own takes years to be recognised. For most new companies, a combination mark is the safest choice.
+source1: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 حين يقول صاحب شركة «عايز لوجو»، فهو غالبًا يتخيل شكلًا محددًا في ذهنه دون أن يعرف أن هناك أنواعًا مختلفة من الشعارات، ولكل نوع منها وظيفة. اختيار النوع الصحيح قرار يسبق التصميم نفسه، ويؤثر في كل استخدام للشعار بعد ذلك.

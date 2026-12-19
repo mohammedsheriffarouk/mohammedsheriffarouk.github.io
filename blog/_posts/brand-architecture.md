@@ -1,6 +1,7 @@
 ---
 slug: brand-architecture
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: الهوية البصرية
 category_en: Visual Identity
 title_ar: شركتك لها أكثر من نشاط؟ كيف تنظّم علاماتك التجارية تحت مظلة واحدة
@@ -9,6 +10,10 @@ desc_ar: حين تتوسع الشركة إلى فروع وخدمات جديدة�
 desc_en: When a company expands, should each line carry the parent name or its own? Brand architecture and its three models.
 cover: assets/blog/brand-architecture.jpg
 cta: identity
+answer_ar: هيكل العلامة هو طريقة تنظيم أسماء الشركة وهوياتها حين يصبح لها أكثر من نشاط. أمامك ثلاثة نماذج: علامة واحدة لكل الأنشطة (Branded House)، أو علامات مستقلة تمامًا (House of Brands)، أو علامات بأسماء خاصة تدعمها الشركة الأم (Endorsed Brands). يحدد الاختيار تشابه الجمهور ومستوى السعر بين الأنشطة، وحجم الضرر لو تعثّر أحدها، والميزانية المتاحة لبناء اسم جديد.
+answer_en: Brand architecture is how a company organises its names and identities once it runs more than one business. There are three models: one brand for everything (Branded House), fully separate brands (House of Brands), or separately named brands backed by the parent (Endorsed Brands). The right one depends on how similar the audiences and price levels are, how much one business could hurt the others, and the budget for building a new name.
+source1: The Brand Relationship Spectrum — David Aaker & Erich Joachimsthaler, California Management Review (2000) | https://cmr-mig.berkeley.edu/2000/08/42-4-the-brand-relationship-spectrum-the-key-to-the-brand-architecture-challenge
+source2: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 تبدأ كثير من الشركات بنشاط واحد واسم واحد. ثم يأتي التوسع: فرع جديد، أو خدمة مختلفة، أو منتج لشريحة أخرى. وهنا يظهر سؤال يبدو بسيطًا لكنه يؤثر في كل شيء بعده: **هل يحمل النشاط الجديد اسم الشركة الأم، أم اسمًا وهوية مستقلين؟**

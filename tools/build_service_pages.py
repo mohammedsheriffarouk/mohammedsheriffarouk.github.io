@@ -84,6 +84,7 @@ def main():
     cards_src = open(CARDS, encoding="utf-8").read()
 
     head = src[: src.index("</head>") + len("</head>")]
+    head = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
     nav = cut(src, '<body class="bs">', "</nav>")
     tail = src[src.index("</main>") + len("</main>"):]
     meta = cut(src, '<p class="ds-intro__meta"', "</p>")

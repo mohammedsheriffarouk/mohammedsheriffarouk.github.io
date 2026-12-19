@@ -1,6 +1,7 @@
 ---
 slug: brand-guidelines-contents
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: الهوية البصرية
 category_en: Visual Identity
 title_ar: ماذا يتضمن دليل الهوية البصرية، وكيف تعرف أن دليلك يعمل فعلًا؟
@@ -9,6 +10,10 @@ desc_ar: دليل الهوية ليس ملف PDF يُحفظ في درج. هو ا
 desc_en: Brand guidelines are not a PDF for a drawer. The core sections, and the signs of a guide nobody uses.
 cover: assets/blog/brand-guidelines-contents.jpg
 cta: identity
+answer_ar: دليل الهوية البصرية هو المرجع الذي يجعل كل من يطبّق هويتك يطبّقها بالشكل نفسه. يتضمن عادةً: فكرة العلامة، والشعار ونسخه ومساحته الآمنة واستخداماته الممنوعة، والألوان بأكوادها للطباعة والشاشة، والخطوط، والعناصر المساعدة، وأمثلة تطبيق. يعمل الدليل فعلًا حين يستطيع شخص لم يحضر المشروع أن يصمم منه قطعة صحيحة دون أن يسألك.
+answer_en: Brand guidelines are the reference that makes everyone who applies your identity apply it the same way. They usually cover the brand idea, the logo with its versions, clear space and misuses, colours with print and screen codes, typography, supporting elements and application examples. A guide works when someone who was not on the project can produce a correct piece from it without asking you.
+source1: NASA Graphics Standards Manual (1976) — Danne & Blackburn | https://www.nasa.gov/wp-content/uploads/2015/01/nasa_graphics_manual_nhb_1430-2_jan_1976.pdf
+source2: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 تستلم كثير من الشركات هويتها في ملف واحد: الشعار بصيغ مختلفة، وربما لوحة ألوان. بعد شهور، تكتشف أن المطبعة استخدمت درجة أحمر مختلفة، وأن مصمم السوشيال ميديا وضع الشعار على صورة مزدحمة، وأن اللافتة الجديدة بخط لا علاقة له بالهوية.

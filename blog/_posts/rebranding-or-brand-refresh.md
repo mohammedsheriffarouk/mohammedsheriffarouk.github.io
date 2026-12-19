@@ -1,6 +1,7 @@
 ---
 slug: rebranding-or-brand-refresh
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: الهوية البصرية
 category_en: Visual Identity
 title_ar: هل تحتاج شركتك Rebranding أم مجرد تجديد للهوية؟
@@ -9,6 +10,11 @@ desc_ar: ليس كل شعار قديم يحتاج تغييرًا جذريًا. �
 desc_en: Not every old logo needs a radical change. The difference between a rebrand and a refresh, and the signs that tell you which one you need.
 cover: assets/blog/rebranding-or-brand-refresh.jpg
 cta: identity
+answer_ar: تجديد الهوية (Brand Refresh) تطوير للشكل مع الحفاظ على الجوهر والرصيد الذي بنته العلامة، مثل تغيير Google لخط شعارها عام 2015. إعادة بناء العلامة (Rebranding) تغيير في الجوهر والرسالة ثم الشكل، ولا تحتاجها إلا إذا تغيّر نشاطك أو جمهورك فعلًا. لو بقي النشاط والجمهور كما هما، فالتجديد غالبًا يكفي، وأحيانًا تكون المشكلة في تطبيق الهوية لا في الهوية نفسها.
+answer_en: A brand refresh updates the look while keeping the core and the equity the brand has built, like Google changing its logo typeface in 2015. A rebrand changes the core and the message, then the look, and you only need it when your business or audience has genuinely changed. If both stay the same, a refresh is usually enough, and sometimes the problem is how the identity is applied, not the identity itself.
+source1: Google’s look, evolved — Google (2015) | https://blog.google/technology/design/google-update/
+source2: Gap reverts to classic logo after outcry — CNN Money (2010) | https://money.cnn.com/2010/10/12/news/companies/gap_logo/index.htm
+source3: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 بعد سنوات من العمل، يشعر كثير من أصحاب الشركات أن هويتهم «كبرت» أو «لم تعد تشبههم». السؤال الطبيعي بعدها: هل نغيّر كل شيء؟ والإجابة غالبًا: ليس بالضرورة.

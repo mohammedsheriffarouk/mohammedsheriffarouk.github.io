@@ -1,6 +1,7 @@
 ---
 slug: mood-board-concept-presentation
 date: 2026-11-21
+updated: 2026-12-19
 category_ar: مهنة التصميم
 category_en: Design Practice
 title_ar: لوحة المزاج وعرض الكونسبت: كيف تقدّم هويتك للعميل وتتجنب «ده مش اللي في بالي»
@@ -9,6 +10,9 @@ desc_ar: نصف قبول التصميم يحدث قبل أن يراه العمي
 desc_en: Half of design approval happens before the client sees the design. Using mood boards and presenting concepts as reasoned decisions.
 cover: assets/blog/mood-board-concept-presentation.jpg
 cta: mentoring
+answer_ar: لوحة المزاج (Mood Board) مجموعة صور وألوان وخطوط مرجعية تتفق بها مع العميل على الاتجاه البصري قبل أن تبدأ التصميم، فتقلل فرصة «ده مش اللي في بالي». أما عرض الكونسبت فهو تقديم الهوية كقرار مدروس مربوط بالبريف، لا كذوق شخصي. اعرض اثنين أو ثلاثة كونسبتات على الأكثر، أو كونسبتًا واحدًا قويًا إذا كانت مرحلة البريف واضحة.
+answer_en: A mood board is a set of reference images, colours and type you use to agree on the visual direction with the client before designing, which reduces the risk of hearing "that's not what I had in mind". A concept presentation shows the identity as a reasoned decision tied to the brief, not as personal taste. Present two or three concepts at most, or a single strong one when the brief stage was clear.
+source1: Designing Brand Identity — Alina Wheeler & Rob Meyerson (Wiley, 6th ed. 2024) | https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8
 ---
 <!-- ar -->
 يعمل المصمم أيامًا على هوية، ثم يعرضها فيسمع: «حلوة، بس مش ده اللي في بالي». المشكلة في أغلب الأحيان ليست في التصميم، بل في أن الطرفين لم يتفقا على الاتجاه قبل البدء. وهنا يأتي دور أداتين: **لوحة المزاج**، و**عرض الكونسبت**.

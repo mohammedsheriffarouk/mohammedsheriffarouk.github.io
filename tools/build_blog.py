@@ -30,7 +30,7 @@ import markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://mohamed-sherif.com"
 POSTS_DIR = os.path.join(ROOT, "blog", "_posts")
-V = "20261121e"
+V = "20261219a"
 DRAFTS = "--drafts" in sys.argv
 
 AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
@@ -42,7 +42,7 @@ CTAS = {
   "mockup":    {"ar": ("شاهد هويتك على كل نقطة تواصل قبل التنفيذ", "Mockup Builder أداة مجانية تحوّل أي شعار إلى موكابات احترافية عبر برومبتات جاهزة لـ ChatGPT وGemini وMidjourney."), "en": ("See your identity on every touch point first", "Mockup Builder is a free tool that turns any logo into mockup prompts for ChatGPT, Gemini and Midjourney."), "href": "mockup-builder/", "btn": ("جرّب الأداة", "Try the tool")},
   "mentoring": {"ar": ("تحتاج من يراجع عملك؟", "جلسة منتورينج فردية تعرف فيها مستواك وتخرج بخطة عملية."), "en": ("Need someone to review your work?", "A one-to-one mentoring session to see where you stand and leave with a plan."), "href": "mentoring/", "btn": ("احجز جلستك", "Book your session")},
 }
-STATIC_PAGES = ["", "brand-set/", "mentoring/", "workshops/", "brand-identity/", "design-services/", "remote-art-director/", "design-department-setup/", "team-development/", "design-consultation/", "digital-products/", "mockup-builder/", "dieline-lab/", "blog/"]
+STATIC_PAGES = ["", "brand-set/", "mentoring/", "workshops/", "brand-identity/", "design-services/", "remote-art-director/", "design-department-setup/", "team-development/", "design-consultation/", "digital-products/", "mockup-builder/", "dieline-lab/", "pricing-calculator/", "branding-brief/", "blog/"]
 
 def esc(s): return html.escape(str(s or ""), quote=True)
 
@@ -70,6 +70,11 @@ def parse(path):
     meta.setdefault("desc_ar", "")
     meta.setdefault("category_ar", "")
     meta["cta"] = meta.get("cta") or "brandSet"
+    meta["sources"] = []
+    for k in sorted((k for k in meta if re.fullmatch(r"source\d+", k)), key=lambda k: int(k[6:])):
+        t, _, u = meta[k].rpartition("|")
+        if u.strip().startswith("http"): meta["sources"].append((t.strip(), u.strip()))
+    meta["upd"] = datetime.date.fromisoformat(meta["updated"]) if meta.get("updated") else meta["d"]
     return meta
 
 def md(text):
@@ -155,8 +160,8 @@ def foot(pre, en_dict, extra_js=""):
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>const EN = {json.dumps(en_dict, ensure_ascii=False)};</script>
-<script src="{pre}script.js?v=20261212a" defer></script>{extra_js}
-<script src="{pre}assets/js/drawer.js?v=20261212a" charset="utf-8" defer></script>
+<script src="{pre}script.js?v=20261219b" defer></script>{extra_js}
+<script src="{pre}assets/js/drawer.js?v=20261219a" charset="utf-8" defer></script>
 </body>
 </html>
 '''
@@ -222,14 +227,16 @@ def build():
         img = f'{SITE}/{p["cover"]}' if p.get("cover") else None
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title_ar"], "description": p["desc_ar"],
               "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "inLanguage": "ar",
-              "author": {"@type": "Person", "name": "Mohamed Sherif", "url": SITE + "/"},
-              "publisher": {"@type": "Person", "name": "Mohamed Sherif"}, "mainEntityOfPage": url}
+              "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Mohamed Sherif", "alternateName": "محمد شريف", "url": SITE + "/", "jobTitle": "Brand Identity Designer & Branding Educator"},
+              "publisher": {"@id": SITE + "/#person"}, "mainEntityOfPage": url}
+        if p.get("answer_ar"): ld["abstract"] = p["answer_ar"]
+        if p["sources"]: ld["citation"] = [{"@type": "CreativeWork", "name": t, "url": u} for t, u in p["sources"]]
         if img: ld["image"] = img
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "المدونة", "item": SITE + "/blog/"},
             {"@type": "ListItem", "position": 3, "name": p["title_ar"], "item": url}]}
-        extra = f'\n  <meta property="article:published_time" content="{p["date"]}">\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>'
+        extra = f'\n  <meta property="article:published_time" content="{p["date"]}">\n  <meta property="article:modified_time" content="{p["upd"].isoformat()}">\n  <meta property="article:author" content="Mohamed Sherif">\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>'
         if p["draft"]: extra += '\n  <meta name="robots" content="noindex">'
         h = head(f'{p["title_ar"]} — محمد شريف', p["desc_ar"], url, pre, "article", img, extra)
         cover = ""  # covers are used for cards and social sharing; the post page leads with its own title
@@ -241,6 +248,13 @@ def build():
       <div>{bi(cta['ar'][0], cta['en'][0], 'p', 'bl-cta__t')}{bi(cta['ar'][1], cta['en'][1], 'p', 'bl-cta__p')}</div>
       <a class="btn btn--primary" href="{pre}{cta['href']}" data-cta="blog_cta_{p['cta']}">{bi(cta['btn'][0], cta['btn'][1])}</a>
     </aside>'''
+        answer_html = ""
+        if p.get("answer_ar"):
+            answer_html = f'<aside class="bl-answer" aria-label="الإجابة باختصار">{bi("الإجابة باختصار", "The short answer", "p", "bl-answer__l")}{bi(esc(p["answer_ar"]), esc(p.get("answer_en") or p["answer_ar"]), "p", "bl-answer__t")}</aside>'
+        sources_html = ""
+        if p["sources"]:
+            items = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener" lang="en" dir="ltr">{esc(t)}</a></li>' for t, u in p["sources"])
+            sources_html = f'<section class="bl-sources" aria-labelledby="src-t"><h2 id="src-t" class="bl-sources__t"><span class="l-ar">المصادر والمراجع</span><span class="l-en" lang="en" dir="ltr">Sources</span></h2><ol>{items}</ol></section>'
         rel_html = ""
         if related:
             rel_html = f'''<section class="bl-related" aria-labelledby="rel-t"><div class="bs-wrap bs-wrap--wide">
@@ -255,12 +269,15 @@ def build():
       <p class="bl-meta">{bi(esc(p['category_ar']), esc(p['category_en']), cls='bl-meta__cat')}<span aria-hidden="true">·</span><i class="ms ms--read-time" aria-hidden="true"></i>{bi(f"{p['min_ar']} دقائق قراءة" if p['min_ar'] > 2 else f"{p['min_ar']} دقيقة قراءة", f"{p['min_en']} min read")}</p>
       <h1 class="bl-post__t"><span class="l-ar">{esc(p['title_ar'])}</span><span class="l-en" lang="en" dir="ltr">{esc(p['title_en'])}</span></h1>
       {bi(esc(p['desc_ar']), esc(p['desc_en']), 'p', 'bl-post__lead')}
+      <p class="bl-byline">{bi('بقلم', 'By')} <a href="{pre}#about" rel="author">{bi('محمد شريف', 'Mohamed Sherif')}</a><span aria-hidden="true">·</span>{bi('نُشر', 'Published')} <time datetime="{p['date']}">{bi(date_ar(p['d']), date_en(p['d']))}</time>{'' if p['upd'] == p['d'] else '<span aria-hidden="true">·</span>' + bi('آخر تحديث', 'Updated') + ' <time datetime="' + p['upd'].isoformat() + '">' + bi(date_ar(p['upd']), date_en(p['upd'])) + '</time>'}</p>
     </header>
     {cover}
     <div class="bl-post__wrap">
       {only_ar}
+      {answer_html}
       <div class="bl-prose l-ar">{toc_html(p['ar_toc'], 'ar')}{p['ar_html']}</div>
       <div class="bl-prose l-en{'' if p['has_en'] else ' bl-prose--ar'}" {'lang="en" dir="ltr"' if p['has_en'] else 'lang="ar" dir="rtl"'}>{toc_html(p['en_toc'], 'en' if p['has_en'] else 'ar')}{p['en_html']}</div>
+      {sources_html}
       <div class="bl-share">
         {bi('شارك المقال', 'Share', 'span', 'bl-share__l')}
         <a href="https://wa.me/?text={share_txt}%20{url}" target="_blank" rel="noopener" data-cta="blog_share_wa">WhatsApp</a>
@@ -298,7 +315,8 @@ def build():
         listing = f'<p class="bl-empty">{bi("أول مقال قريب.", "First article coming soon.")}</p>'
     live_count = len([p for p in posts if not p["draft"]])
     h = head("المدونة — محمد شريف", "مقالات تعليمية عن تصميم الهوية البصرية والبراندنج من محمد شريف: أفكار، أدوات، وأخطاء شائعة وطريقة تجنبها.", f"{SITE}/blog/", pre,
-             extra="" if live_count else '\n  <meta name="robots" content="noindex">')
+             extra=('\n  <script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Blog", "@id": f"{SITE}/blog/#blog", "name": "مدونة محمد شريف", "alternateName": "Mohamed Sherif — Blog", "url": f"{SITE}/blog/", "inLanguage": "ar", "author": {"@id": SITE + "/#person"}, "publisher": {"@id": SITE + "/#person"},
+                    "blogPost": [{"@type": "BlogPosting", "headline": q["title_ar"], "url": f'{SITE}/blog/{q["slug"]}/', "datePublished": q["date"], "dateModified": q["upd"].isoformat()} for q in posts if not q["draft"]]}, ensure_ascii=False) + '</script>') if live_count else '\n  <meta name="robots" content="noindex">')
     body = f'''<header class="bs-hero bl-hero" id="top">
   <div class="bs-wrap">
     <p class="bs-kicker caps" lang="en" dir="ltr">Blog</p>
@@ -332,7 +350,6 @@ def build():
     urls = [(f"{SITE}/{u}", lastmod((u or "") + "index.html")) for u in pages] + [(f'{SITE}/blog/{p["slug"]}/', p.get("updated", p["date"])) for p in live]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /blog/_posts/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n")
     items = "".join(f'''  <item><title>{esc(p["title_ar"])}</title><link>{SITE}/blog/{p["slug"]}/</link><guid>{SITE}/blog/{p["slug"]}/</guid><pubDate>{datetime.datetime.combine(p["d"], datetime.time(9)).strftime("%a, %d %b %Y %H:%M:%S +0200")}</pubDate><description>{esc(p["desc_ar"])}</description></item>\n''' for p in live)
     feed = f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n  <title>محمد شريف — المدونة</title><link>{SITE}/blog/</link><description>مقالات عن تصميم الهوية البصرية والبراندنج</description><language>ar</language>\n{items}</channel></rss>\n'
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(feed)

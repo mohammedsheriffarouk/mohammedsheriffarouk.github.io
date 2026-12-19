@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-content="BRAND-SET">
+<html data-content="BRAND-SET" lang="ar" dir="rtl" data-page-lang="ar">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,10 +30,14 @@
   </script>
 
   <title>BRAND-SET — كورس الهوية البصرية مع محمد شريف</title>
+  <script>/* Arabic page. English lives at /en/brand-set/. Humans with an English preference are sent there; crawlers are not. */(function(){var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("ms-lang")}catch(e){}if(q==="ar"){try{localStorage.setItem("ms-lang","ar")}catch(e){}return}var bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|whatsapp|telegram|lighthouse|headless|preview/i.test(navigator.userAgent),dev=String(navigator.language||"").toLowerCase().indexOf("ar")!==0;if(q==="en"||s==="en"||(!s&&!bot&&dev)){location.replace("/en/brand-set/"+location.hash)}})();</script>
   <meta name="description" content="BRAND-SET: كورس أونلاين من 6 محاضرات تبني فيه هوية بصرية كاملة بنفس خطوات المشاريع الحقيقية، من ملخص العميل حتى ملفات التسليم. مقاعد محدودة.">
   <meta name="author" content="Mohamed Sherif">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://mohamed-sherif.com/brand-set/">
+  <link rel="alternate" hreflang="ar" href="https://mohamed-sherif.com/brand-set/">
+  <link rel="alternate" hreflang="en" href="https://mohamed-sherif.com/en/brand-set/">
+  <link rel="alternate" hreflang="x-default" href="https://mohamed-sherif.com/brand-set/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
@@ -53,12 +57,6 @@
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 
   <link rel="preload" href="../assets/fonts/NotoSansArabic-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-  (function(){var q=new URLSearchParams(location.search).get("lang"),l=q;
-  if(l!=="en"&&l!=="ar"){try{l=localStorage.getItem("ms-lang")}catch(e){}}
-  if(l!=="en"&&l!=="ar"){l=String(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
-  if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
-  </script>
   <link rel="stylesheet" href="../style.css?v=20261213m">
   <link rel="stylesheet" href="../assets/service.css?v=20261025h">
 
@@ -355,7 +353,7 @@
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="content-en.js?v=20261121c" defer></script>
-<script src="../script.js?v=20261212a" defer></script>
+<script src="../script.js?v=20261219b" defer></script>
 <script defer>
 /* BRAND-SET page: renders price/dates/seats from window.BRANDSET (AR/EN), sets the Pixel value, mobile register bar.
    Pixel itself: ../assets/js/pixel.js (one ID for the whole site). */
@@ -394,6 +392,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
-<script src="../assets/js/drawer.js?v=20261212a" charset="utf-8" defer></script>
+<script src="../assets/js/drawer.js?v=20261219a" charset="utf-8" defer></script>
 </body>
 </html>
