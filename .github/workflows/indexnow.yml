@@ -16,7 +16,7 @@ jobs:
       - name: Submit changed pages
         run: |
           python3 - <<'PY'
-          import json, subprocess, urllib.request
+          import json, os, subprocess, urllib.request
           SITE = "https://mohamed-sherif.com"
           KEY = "5473a33347610357dfd1b7e50457219a"
           files = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
@@ -25,7 +25,9 @@ jobs:
               if f.endswith("index.html") and not f.startswith(("tools/", "blog/_posts/")):
                   urls.add(SITE + "/" + f[: -len("index.html")])
               elif f.endswith((".md",)) and f.startswith("blog/_posts/"):
-                  urls.add(SITE + "/blog/" + f.split("/")[-1][:-3] + "/")
+                  slug = f.split("/")[-1][:-3]
+                  if os.path.exists(f"blog/{slug}/index.html"):  # skip drafts (not built)
+                      urls.add(SITE + "/blog/" + slug + "/")
           if not urls:
               print("no page changes"); raise SystemExit
           body = json.dumps({"host": "mohamed-sherif.com", "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": sorted(urls)[:10000]}).encode()
